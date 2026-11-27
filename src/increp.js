@@ -42,7 +42,7 @@ function incParse(text,name){
     /* retenue étrangère en euros : écart entre le brut converti et le sous-total en euros après retenue */
     const subE=L.map(l=>l.match(/^Sous-total.*? (-?[\d.,]+) ?EUR$/i)).filter(Boolean).map(m=>incNum(m[1])).pop();if(w>0&&isFinite(subE)&&subE<=b)w=b-subE;
     return {k:'div',bank:'Trade Republic',d,ex,isin,name:nm,qty:q?incNum(q[1]):null,unit:q?incNum(q[2]):null,c0,g0:incR2(g0),fx:c0==='EUR'?null:fx,
-      b:incR2(b),w:incR2(isFinite(w)?w:0),ps:incR2(ps),ir:incR2(ir),n:incR2(net),doc}}
+      b:incR2(b),w:incR2(isFinite(w)?w:0),ps:incR2(ps),ir:incR2(ir),n:incR2(net),env:/\bPEA\b/.test(T)?'pea':/COMPTE.?TITRES/i.test(T)?'cto':'',doc}}
   return null}
 
 /* ---------- rapprochement avec les opérations de Vigie ---------- */
@@ -60,6 +60,11 @@ function incMatch(r){
   io.sort((x,y)=>Math.abs(iopNet(x)-r.n)-Math.abs(iopNet(y)-r.n));if(io[0])return {io:io[0]};
   const tx=D().txs.filter(x=>x.a>0&&x.c==='investIncome'&&Math.abs(x.a-r.n)<0.011&&near(x.d,7)&&!x.rep);if(tx[0])return {tx:tx[0]};
   return null}
+/* compte d'un avis de dividende : celui (Trade Republic d'abord) qui détient l'ISIN, sinon le PEA ou le compte-titres indiqué par l'avis */
+function incDivAcc(r){const L=D().accounts.filter(a=>!isClosed(a)&&['pea','peapme','cto'].includes(a.type));const tr=a=>/trade ?republic/i.test((a.inst||'')+' '+a.name);
+  const has=a=>(a.holdings||[]).some(h=>String(h.isin||'').toUpperCase()===r.isin)||iopsOf(a.id).some(o=>o.isin===r.isin);
+  const env=r.env?L.filter(a=>a.type===r.env||(r.env==='pea'&&a.type==='peapme')):L;
+  return env.filter(tr).find(has)||L.filter(tr).find(has)||env.find(has)||L.find(has)||(r.env?(env.find(tr)||env[0]):null)||null}
 /* applique une liste de rapports ; renvoie le nombre d'opérations complétées, ajoutées, en attente */
 function incApply(reps){const C=incCfg();let upd=0,add=0,same=0;const keep=[];const now=today();
   const all=[...C.wait,...reps];const seen=new Set();
@@ -67,6 +72,11 @@ function incApply(reps){const C=incCfg();let upd=0,add=0,same=0;const keep=[];co
     const m=incMatch(r);const s=incSlim(r);
     if(m&&m.io){const before=JSON.stringify(m.io.rep||null);m.io.rep=s;if(before===JSON.stringify(s))same++;else upd++;return}
     if(m&&m.tx){const before=JSON.stringify(m.tx.rep||null);m.tx.rep=s;if(m.tx.c==='uncat'||!m.tx.c)m.tx.c='investIncome';if(before===JSON.stringify(s))same++;else upd++;return}
+    /* V5.6.2 — dividende déjà versé mais absent de Vigie (export Trade Republic pas encore importé) : l'avis suffit à créer l'opération.
+       Même date, même ISIN, même net que la ligne de l'export : l'import du CSV la reconnaîtra ensuite comme doublon (iopSig). */
+    if(r.k==='div'&&r.isin&&r.d<=now&&daysBetween(r.d,now)<=400){const a=incDivAcc(r);if(a){const h=(a.holdings||[]).find(x=>String(x.isin||'').toUpperCase()===r.isin);
+      if(!Array.isArray(D().iops))D().iops=[];const s0=Math.max(0,...iopsOf(a.id).map(x=>+x.s||0));
+      D().iops.push({id:uid(),t:'div',d:r.d,acc:a.id,amt:r.b,fee:0,tax:incR2(r.b-r.n),n:(h&&h.name)||r.name||r.isin,isin:r.isin,cur:'EUR',q:0,px:0,cls:h&&h.kind==='stock'?'stock':'fund',rep:s,src:'pdf',s:s0+1});add++;return}}
     if(r.k==='int'&&m&&m.acc&&daysBetween(r.d,now)>=10){D().txs.push({id:'rep-'+m.acc.id.slice(-5)+'-'+r.d.replace(/-/g,''),d:r.d,a:r.n,l:t('ir.txL',{b:r.bank}),c:'investIncome',acc:m.acc.id,rep:s,src:'pdf'});add++;return}
     if(daysBetween(r.d,now)>45){if(!C.miss.some(x=>incKey(x)===k))C.miss.push(r);return}
     keep.push(r)});

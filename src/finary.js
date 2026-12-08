@@ -38,7 +38,8 @@ function finInst(a,idx){const c=a.relationships&&a.relationships.institution_con
 function finGuess(fa,info,used){
   const type=finType(fa);const cls=(TYP[type]||{}).cls;const bank=norm(info.name).split(' ').filter(w=>w.length>2)[0]||'';
   const fname=norm(fa.attributes.name||'');
-  const cand=D().accounts.filter(a=>!a.fid&&!used.has(a.id)&&(TYP[a.type]||{}).cls===cls&&(!(TYP[a.type]||{}).h===!(TYP[type]||{}).h));
+  /* un compte dont le lien Finary a disparu (connexion refaite côté Finary) redevient candidat : pas de doublon */
+  const cand=D().accounts.filter(a=>(!a.fid||(FIN.live&&!FIN.live.has(a.fid)))&&!used.has(a.id)&&(TYP[a.type]||{}).cls===cls&&(!(TYP[a.type]||{}).h===!(TYP[type]||{}).h));
   const sc=a=>{const s=norm((a.inst||'')+' '+a.name);let k=0;if(bank&&s.includes(bank))k+=3;if(a.type===type)k+=2;if(fname&&fname.length>4&&s.includes(fname))k+=2;
     if(/compte.?titres|portfolio/.test(fname)&&a.type==='cto')k+=1;return k};
   const ranked=cand.map(a=>({a,k:sc(a)})).filter(x=>x.k>=3).sort((x,y)=>y.k-x.k||Math.abs((+x.a.balance||0)-finNum(fa.attributes.balance))-Math.abs((+y.a.balance||0)-finNum(fa.attributes.balance)));
@@ -69,20 +70,23 @@ async function finSync(opt){
     const AP=await finCall('accounts',{},opt.manual);
     const idx=finIdx(AP);const list=(AP.data||[]).filter(x=>x.type==='assets');
     FIN.warn=(AP.sync_warnings||[]).map(w=>({inst:w.institution_name,reason:w.reason,ids:w.account_ids||[]}));
-    const used=new Set(Object.values(F.map).filter(v=>v&&v[0]!=='_'));
+    FIN.live=new Set(list.map(x=>x.id));
+    const used=new Set(Object.entries(F.map).filter(([k,v])=>v&&v[0]!=='_'&&FIN.live.has(k)).map(([k,v])=>v));
     let created=0,linked=0;const first=!F.at;const withPos=[];
     /* 1er passage : correspondances, création des comptes, soldes (aucun appel réseau) */
     for(const fa of list){
       const fid=fa.id;const info=finInst(fa,idx);const at=fa.attributes;const type=finType(fa);
       (F.names=F.names||{})[fid]=(at.name||'')+(info.name?' · '+info.name:'');
       let map=F.map[fid];
-      if(map===undefined||(map&&map[0]!=='_'&&!D().accounts.some(x=>x.id===map))){
+      const hasValue=at.balance!=null&&Math.abs(finNum(at.balance))>0.004;
+      /* V5.6.3 — un compte ignoré seulement parce qu'il était vide à sa première apparition (« __skip0 ») est réexaminé à chaque passage
+         (un « __skip » choisi par toi, ou posé par « détacher », reste ignoré) */
+      if(map===undefined||map==='__skip0'||(map&&map[0]!=='_'&&!D().accounts.some(x=>x.id===map))){
         const g=finGuess(fa,info,used);
-        const hasValue=at.balance!=null&&Math.abs(finNum(at.balance))>0.004;
-        if(g){map=g;linked++}else if(hasValue){map='__new'}else map='__skip';
+        if(g){map=g;linked++}else if(hasValue){map='__new'}else map='__skip0';
         F.map[fid]=map;if(map&&map[0]!=='_')used.add(map);
       }
-      if(map==='__skip')continue;
+      if(map==='__skip'||map==='__skip0')continue;
       let a=map==='__new'?null:D().accounts.find(x=>x.id===map);
       if(!a){const base=at.name||typL(type);a={id:uid(),name:info.name&&!norm(base).includes(norm(info.name).split(' ')[0])?info.name+' · '+base:base,inst:info.name||'',type,cur:at.currency||ST().cur,balance:0,holdings:[],include:true,createdAt:today(),updatedAt:today()};if((TYP[type]||{}).h)a.cash=0;D().accounts.push(a);F.map[fid]=a.id;created++}
       a.fid=fid;a.fname=at.name;if(info.name&&!a.inst)a.inst=info.name;if(info.logo)a.logo=info.logo;

@@ -1,7 +1,7 @@
 /* ================= V4.3 — logos des établissements, actions et ETF =================
    Établissement → logo intégré ; titre → logo du titre (collection « logos ») puis de la société de gestion ; sinon monogramme ou icône du type. */
 const INST_DOM=[
- [/bourso/,'boursobank.com'],[/trade ?republic/,'traderepublic.com'],[/fortuneo/,'fortuneo.fr'],[/revolut/,'revolut.com'],[/hello ?bank/,'hellobank.fr'],
+ [/bourso/,'boursobank.com'],[/bforbank|bfor bank/,'bforbank.com'],[/trade ?republic/,'traderepublic.com'],[/fortuneo/,'fortuneo.fr'],[/revolut/,'revolut.com'],[/hello ?bank/,'hellobank.fr'],
  [/paypal/,'paypal.com'],[/credit cooperatif/,'credit-cooperatif.coop'],[/linxea/,'linxea.com'],[/binance/,'binance.com'],[/crypto\.?com/,'crypto.com'],
  [/bnp/,'mabanque.bnpparibas'],[/societe generale|\bsg\b/,'particuliers.sg.fr'],[/credit agricole/,'credit-agricole.fr'],[/\blcl\b/,'lcl.fr'],[/caisse d.?epargne/,'caisse-epargne.fr'],
  [/banque populaire/,'banquepopulaire.fr'],[/credit mutuel/,'creditmutuel.fr'],[/\bcic\b/,'cic.fr'],[/la banque postale|banque postale/,'labanquepostale.fr'],[/hsbc/,'hsbc.fr'],

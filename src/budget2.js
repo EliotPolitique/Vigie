@@ -15,7 +15,7 @@ const KW2=[
  [/\b(francaise des jeux|fdj|betclic|winamax|unibet|parions sport|pmu)\b/,'leisure','otherIn']
 ];
 KW.unshift(...KW2);
-const BANKS_RE=/\b(qonto|revolut|fortuneo|boursobank|boursorama|hello bank|trade republic|n26|lydia|sumeria|paypal|shine|lcl|bnp|societe generale|credit agricole|caisse d epargne|banque populaire|credit mutuel|la banque postale)\b/;
+const BANKS_RE=/\b(qonto|revolut|fortuneo|bforbank|boursobank|boursorama|hello bank|trade republic|n26|lydia|sumeria|paypal|shine|lcl|bnp|societe generale|credit agricole|caisse d epargne|banque populaire|credit mutuel|la banque postale)\b/;
 function selfTok(d){return (((d||D()).settings||{}).selfNames||[]).map(s=>norm(s).split(' ').filter(w=>w.length>1)).filter(a=>a.length>=2)}
 function recat2(x,d){d=d||D();const n=' '+norm(x.l)+' ';const r=(d.rules||[]).find(z=>z.p&&n.includes(' '+norm(z.p)));if(r)return null;
   const sel=selfTok(d);if(sel.length){const self=sel.some(a=>a.every(w=>n.includes(' '+w+' ')));const first=sel.some(a=>n.includes(' '+a[0]+' ')||n.includes(' '+a[a.length-1]+' '));

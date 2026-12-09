@@ -994,3 +994,9 @@ input,select,textarea{border-radius:7px}
 .brl{min-width:0}.brl>summary .m{min-width:0;flex:1}.brpm{display:none}
 .brkp{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:760px){.brpd{display:none}.brpm{display:inline-flex}.brkp{grid-template-columns:repeat(2,minmax(0,1fr))}.brkp>.kpi:nth-child(3){grid-column:1/-1}}
+/* V5.7 — livrets */
+.lvint{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2)}
+.lvint>div:first-child{display:flex;flex-direction:column}.lvint>div:first-child b{font:600 20px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.lvsub{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:12.5px;color:var(--muted)}
+.lvd{margin-top:8px}.lvd summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:500}
+.lvt{min-width:0;font-size:12.5px}.lvt td,.lvt th{padding:6px 8px}.lvt td:first-child{min-width:0;white-space:nowrap}

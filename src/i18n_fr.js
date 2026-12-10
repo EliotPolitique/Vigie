@@ -2633,5 +2633,15 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "lv.ownRate":"* taux propre au livret (pas d'historique officiel pour ce produit).",
 "lv.inProg":"La quinzaine en cours (jusqu'au {d}) sera comptée une fois terminée.",
 "gsy.watch":"Tant que Vigie est ouvert, il vérifie chaque minute si une de tes feuilles a été modifiée et relit aussitôt celle-ci (une modification apparaît en une à deux minutes). Revenir sur l'onglet de Vigie déclenche aussi un contrôle.",
-"gsy.watchHit":"Dernière modification prise en compte {a} : {s}."
+"gsy.watchHit":"Dernière modification prise en compte {a} : {s}.",
+"fj.t":"Solde anormal annoncé par Finary",
+"fj.p":"Finary annonce {v} sur « {a} » ({d}), contre {p} juste avant, sans opération qui l'explique. Vigie a gardé {p} en attendant ta décision : vérifie le solde dans l'application de ta banque.",
+"fj.w":"Solde suspect sur {a} : {v} annoncé par Finary",
+"fj.ws":"Non appliqué : Vigie garde {p}. À vérifier.",
+"fj.ign":"Ignorer, garder {p}",
+"fj.ok":"C'est exact : appliquer {v}",
+"fj.okC":"Confirmer : ce solde est réel",
+"fj.okD":"Solde Finary appliqué.",
+"fj.ignD":"Valeur ignorée : elle ne sera plus appliquée tant que Finary l'annonce.",
+"fin.w.institution-error":"erreur signalée par la banque chez Finary : les montants peuvent être anciens"
 };

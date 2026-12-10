@@ -2632,5 +2632,15 @@ boot:'Opening your space…',noData:'No data yet',
 "lv.ownRate":"* account's own rate (no official history for this product).",
 "lv.inProg":"The current fortnight (until {d}) is counted once complete.",
 "gsy.watch":"While Vigie is open, it checks every minute whether one of your sheets has changed and immediately re-reads it (a change shows up within one to two minutes). Coming back to the Vigie tab also triggers a check.",
-"gsy.watchHit":"Last change picked up {a}: {s}."
+"gsy.watchHit":"Last change picked up {a}: {s}.",
+"fj.t":"Unusual balance reported by Finary",
+"fj.p":"Finary reports {v} on “{a}” ({d}), versus {p} just before, with no transaction explaining it. Vigie kept {p} until you decide: check the balance in your bank's app.",
+"fj.w":"Suspicious balance on {a}: {v} reported by Finary",
+"fj.ws":"Not applied: Vigie keeps {p}. Please check.",
+"fj.ign":"Ignore, keep {p}",
+"fj.ok":"It's correct: apply {v}",
+"fj.okC":"Confirm: this balance is real",
+"fj.okD":"Finary balance applied.",
+"fj.ignD":"Value ignored: it won't be applied while Finary keeps reporting it.",
+"fin.w.institution-error":"the bank reports an error in Finary: amounts may be out of date"
 };

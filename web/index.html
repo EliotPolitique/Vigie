@@ -4417,7 +4417,17 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "lv.ownRate":"* taux propre au livret (pas d'historique officiel pour ce produit).",
 "lv.inProg":"La quinzaine en cours (jusqu'au {d}) sera comptée une fois terminée.",
 "gsy.watch":"Tant que Vigie est ouvert, il vérifie chaque minute si une de tes feuilles a été modifiée et relit aussitôt celle-ci (une modification apparaît en une à deux minutes). Revenir sur l'onglet de Vigie déclenche aussi un contrôle.",
-"gsy.watchHit":"Dernière modification prise en compte {a} : {s}."
+"gsy.watchHit":"Dernière modification prise en compte {a} : {s}.",
+"fj.t":"Solde anormal annoncé par Finary",
+"fj.p":"Finary annonce {v} sur « {a} » ({d}), contre {p} juste avant, sans opération qui l'explique. Vigie a gardé {p} en attendant ta décision : vérifie le solde dans l'application de ta banque.",
+"fj.w":"Solde suspect sur {a} : {v} annoncé par Finary",
+"fj.ws":"Non appliqué : Vigie garde {p}. À vérifier.",
+"fj.ign":"Ignorer, garder {p}",
+"fj.ok":"C'est exact : appliquer {v}",
+"fj.okC":"Confirmer : ce solde est réel",
+"fj.okD":"Solde Finary appliqué.",
+"fj.ignD":"Valeur ignorée : elle ne sera plus appliquée tant que Finary l'annonce.",
+"fin.w.institution-error":"erreur signalée par la banque chez Finary : les montants peuvent être anciens"
 };
 
 I18N.en={
@@ -7054,7 +7064,17 @@ boot:'Opening your space…',noData:'No data yet',
 "lv.ownRate":"* account's own rate (no official history for this product).",
 "lv.inProg":"The current fortnight (until {d}) is counted once complete.",
 "gsy.watch":"While Vigie is open, it checks every minute whether one of your sheets has changed and immediately re-reads it (a change shows up within one to two minutes). Coming back to the Vigie tab also triggers a check.",
-"gsy.watchHit":"Last change picked up {a}: {s}."
+"gsy.watchHit":"Last change picked up {a}: {s}.",
+"fj.t":"Unusual balance reported by Finary",
+"fj.p":"Finary reports {v} on “{a}” ({d}), versus {p} just before, with no transaction explaining it. Vigie kept {p} until you decide: check the balance in your bank's app.",
+"fj.w":"Suspicious balance on {a}: {v} reported by Finary",
+"fj.ws":"Not applied: Vigie keeps {p}. Please check.",
+"fj.ign":"Ignore, keep {p}",
+"fj.ok":"It's correct: apply {v}",
+"fj.okC":"Confirm: this balance is real",
+"fj.okD":"Finary balance applied.",
+"fj.ignD":"Value ignored: it won't be applied while Finary keeps reporting it.",
+"fin.w.institution-error":"the bank reports an error in Finary: amounts may be out of date"
 };
 
 I18N.es={
@@ -9691,7 +9711,17 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "lv.ownRate":"* tipo propio del libreto.",
 "lv.inProg":"La quincena en curso se contará al terminar.",
 "gsy.watch":"Mientras Vigie está abierto, comprueba cada minuto si una de tus hojas ha cambiado y la vuelve a leer de inmediato (un cambio aparece en uno o dos minutos). Volver a la pestaña de Vigie también lanza una comprobación.",
-"gsy.watchHit":"Último cambio aplicado {a}: {s}."
+"gsy.watchHit":"Último cambio aplicado {a}: {s}.",
+"fj.t":"Saldo anómalo comunicado por Finary",
+"fj.p":"Finary comunica {v} en «{a}» ({d}), frente a {p} justo antes, sin ninguna operación que lo explique. Vigie ha mantenido {p} hasta que decidas: comprueba el saldo en la app de tu banco.",
+"fj.w":"Saldo sospechoso en {a}: {v} según Finary",
+"fj.ws":"No aplicado: Vigie mantiene {p}. Por comprobar.",
+"fj.ign":"Ignorar, mantener {p}",
+"fj.ok":"Es correcto: aplicar {v}",
+"fj.okC":"Confirmar: este saldo es real",
+"fj.okD":"Saldo de Finary aplicado.",
+"fj.ignD":"Valor ignorado: no se aplicará mientras Finary lo siga comunicando.",
+"fin.w.institution-error":"el banco señala un error en Finary: los importes pueden estar desactualizados"
 };
 
 I18N.de={
@@ -12328,7 +12358,17 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "lv.ownRate":"* eigener Zinssatz.",
 "lv.inProg":"Der laufende Halbmonat zählt nach Abschluss.",
 "gsy.watch":"Solange Vigie geöffnet ist, prüft es jede Minute, ob eines deiner Blätter geändert wurde, und liest es sofort neu ein (eine Änderung erscheint nach ein bis zwei Minuten). Die Rückkehr zum Vigie-Tab löst ebenfalls eine Prüfung aus.",
-"gsy.watchHit":"Letzte übernommene Änderung {a}: {s}."
+"gsy.watchHit":"Letzte übernommene Änderung {a}: {s}.",
+"fj.t":"Ungewöhnlicher Saldo von Finary",
+"fj.p":"Finary meldet {v} für „{a}“ ({d}), gegenüber {p} kurz zuvor, ohne erklärende Buchung. Vigie behält {p}, bis du entscheidest: prüfe den Saldo in der App deiner Bank.",
+"fj.w":"Verdächtiger Saldo bei {a}: {v} laut Finary",
+"fj.ws":"Nicht übernommen: Vigie behält {p}. Bitte prüfen.",
+"fj.ign":"Ignorieren, {p} behalten",
+"fj.ok":"Stimmt: {v} übernehmen",
+"fj.okC":"Bestätigen: dieser Saldo ist echt",
+"fj.okD":"Finary-Saldo übernommen.",
+"fj.ignD":"Wert ignoriert: Er wird nicht übernommen, solange Finary ihn meldet.",
+"fin.w.institution-error":"die Bank meldet in Finary einen Fehler: Beträge können veraltet sein"
 };
 
 I18N["it"]={
@@ -42452,7 +42492,7 @@ async function finSync(opt){
       const w=FIN.warn.find(x=>x.ids.includes(fid));a.fwarn=w?w.reason:null;
       if(at.opened_at&&!a.opened)a.opened=at.opened_at;
       const ty=TYP[a.type]||{};
-      if(!ty.h){if(at.balance!=null){const v=finNum(at.balance);a.balance=ty.cls==='debt'?Math.abs(v):v;a.balAt=(a.fsync||'').slice(0,10)||today()}a.updatedAt=today();continue}
+      if(!ty.h){if(at.balance!=null){const v=finNum(at.balance);if(finBalApply(a,ty.cls==='debt'?Math.abs(v):v))a.balAt=(a.fsync||'').slice(0,10)||today()}a.updatedAt=today();continue}
       withPos.push({a,fid,name:at.name||a.name,bal:at.balance!=null?finNum(at.balance):null});
     }
     save();finSoftRender();
@@ -46464,6 +46504,41 @@ function livCardHTML(a){const ty=TYP[a.type]||{};const C=livCompute(a);const rNo
 {const _er=envRules;envRules=function(k,accs){const h=_er(k,accs);if(k!=='livrets'||!h)return h;try{
   const i=h.indexOf('<div class="envacc">'),j=h.indexOf('<ul class="rules">');if(i<0||j<0)return h;
   return h.slice(0,i)+accs.map(livCardHTML).join('')+h.slice(j)}catch(e){return h}}}
+
+/* ================= V5.7.2 — garde-fous de cohérence =================
+   1. Solde Finary aberrant : un saut brutal (≥ 1 000 € et plus de 3 fois l'ancien solde) n'est pas appliqué d'office ;
+      l'ancien solde est gardé et Vigie te demande d'accepter ou d'ignorer la valeur annoncée.
+   2. Positions tenues par l'historique : quand un compte n'a pas d'autre source (ni Finary ni feuille) et que ses lignes
+      viennent de son journal, les lignes sont réalignées sur le journal (une ligne entièrement vendue disparaît). */
+function finBalApply(a,nv,force){
+  const prev=+a.balance||0;const d=Math.abs(nv-prev);
+  const sus=!force&&!!a.balAt&&d>=1000&&d>3*Math.max(Math.abs(prev),100);
+  if(sus){
+    if(a.fjumpOk!=null&&Math.abs(a.fjumpOk-nv)<0.005){delete a.fjump;a.balance=nv;return true}
+    if(a.fjumpIgn!=null&&Math.abs(a.fjumpIgn-nv)<0.005){delete a.fjump;return false}
+    if(!a.fjump||Math.abs(a.fjump.v-nv)>=0.005){a.fjump={v:nv,prev,at:new Date().toISOString()};try{pushNotif('alert',t('fj.w',{a:a.name,v:moneyT(nv,2)}),t('fj.ws',{p:moneyT(prev,2)}),'acc',a.id)}catch(e){}}
+    return false}
+  delete a.fjump;delete a.fjumpIgn;if(a.fjumpOk!=null&&Math.abs(a.fjumpOk-nv)>=0.005)delete a.fjumpOk;a.balance=nv;return true}
+EXT.A.fjOk=v=>{const a=D().accounts.find(x=>x.id===v);if(!a||!a.fjump)return;if(S.ui.confirm!=='fjok'+v){S.ui.confirm='fjok'+v;render();return}S.ui.confirm=null;
+  a.fjumpOk=a.fjump.v;a.balance=a.fjump.v;a.balAt=today();delete a.fjump;delete a.fjumpIgn;save();if(typeof recordSnapshot==='function')try{recordSnapshot()}catch(e){}render();toast(t('fj.okD'))};
+EXT.A.fjIgn=v=>{const a=D().accounts.find(x=>x.id===v);if(!a||!a.fjump)return;a.fjumpIgn=a.fjump.v;delete a.fjump;save();render();toast(t('fj.ignD'))};
+function fjBand(a){if(!a||!a.fjump)return '';const J=a.fjump;
+  return `<div class="callout" style="margin:0 0 14px"><b>${esc(t('fj.t'))}</b><p style="margin:6px 0 10px">${esc(t('fj.p',{a:a.name,v:moneyT(J.v,2),p:moneyT(J.prev,2),d:dateT(J.at.slice(0,10))}))}</p>
+  <div class="hrow" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-a="fjIgn" data-v="${a.id}">${esc(t('fj.ign',{p:moneyT(J.prev,2)}))}</button><button class="btn sm${S.ui.confirm==='fjok'+a.id?' danger':''}" data-a="fjOk" data-v="${a.id}">${esc(S.ui.confirm==='fjok'+a.id?t('fj.okC'):t('fj.ok',{v:moneyT(J.v,2)}))}</button></div></div>`}
+{const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);const b=fjBand(a);return b?h.replace('<div class="pgmain">','<div class="pgmain">'+b):h}}
+{const _wi=watchItems;watchItems=function(){const L=_wi();try{D().accounts.filter(a=>a.fjump).forEach(a=>L.push({lvl:'bad',ic:'alert',l:t('fj.w',{a:a.name,v:moneyT(a.fjump.v,2)}),s:t('fj.ws',{p:moneyT(a.fjump.prev,2)}),act:'acc',v:a.id,prio:10}));L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}
+
+/* ---------- 2. positions réalignées sur l'historique ---------- */
+function opsDriven(a){const ty=TYP[a.type]||{};if(!ty.h||a.fid||a.src==='gsheet'||a.gsPause||isClosed(a))return false;
+  const hs=(a.holdings||[]).filter(h=>h.kind!=='fe');return hs.length>0&&hs.every(h=>h.src==='ops')&&iopsOf(a.id).length>0}
+function opsSyncHoldings(){let n=0;const L=[];
+  D().accounts.forEach(a=>{if(!opsDriven(a))return;const before=a.holdings.map(h=>h.name+':'+h.qty).join('|');const k=recalcHoldings(a,{rm:true,cash:false});
+    if(k&&before!==a.holdings.map(h=>h.name+':'+h.qty).join('|')){n+=k;L.push(a.name)}});
+  if(n){(ST().opsFix=ST().opsFix||[]).unshift({at:new Date().toISOString(),acc:L});ST().opsFix=ST().opsFix.slice(0,10)}
+  return n}
+EXT.boot.push(d=>{setTimeout(()=>{if(S.data!==d||S.demo)return;try{if(opsSyncHoldings()){save();if(S.phase==='app'&&!S.ui.ovl)render()}}catch(e){console.error(e)}},5000)});
+{const _tr=w6TrApply;w6TrApply=function(L){const r=_tr(L);try{opsSyncHoldings()}catch(e){}return r}}
+{const _ti=doTimport;doTimport=function(){const r=_ti.apply(this,arguments);try{if(opsSyncHoldings()){save();render()}}catch(e){}return r}}
 
 /* ================= état ================= */
 const S={data:null,real:null,demo:false,phase:'boot',cap:{sample:undefined,downloads:undefined},

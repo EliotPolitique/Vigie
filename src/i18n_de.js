@@ -2632,5 +2632,15 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "lv.ownRate":"* eigener Zinssatz.",
 "lv.inProg":"Der laufende Halbmonat zählt nach Abschluss.",
 "gsy.watch":"Solange Vigie geöffnet ist, prüft es jede Minute, ob eines deiner Blätter geändert wurde, und liest es sofort neu ein (eine Änderung erscheint nach ein bis zwei Minuten). Die Rückkehr zum Vigie-Tab löst ebenfalls eine Prüfung aus.",
-"gsy.watchHit":"Letzte übernommene Änderung {a}: {s}."
+"gsy.watchHit":"Letzte übernommene Änderung {a}: {s}.",
+"fj.t":"Ungewöhnlicher Saldo von Finary",
+"fj.p":"Finary meldet {v} für „{a}“ ({d}), gegenüber {p} kurz zuvor, ohne erklärende Buchung. Vigie behält {p}, bis du entscheidest: prüfe den Saldo in der App deiner Bank.",
+"fj.w":"Verdächtiger Saldo bei {a}: {v} laut Finary",
+"fj.ws":"Nicht übernommen: Vigie behält {p}. Bitte prüfen.",
+"fj.ign":"Ignorieren, {p} behalten",
+"fj.ok":"Stimmt: {v} übernehmen",
+"fj.okC":"Bestätigen: dieser Saldo ist echt",
+"fj.okD":"Finary-Saldo übernommen.",
+"fj.ignD":"Wert ignoriert: Er wird nicht übernommen, solange Finary ihn meldet.",
+"fin.w.institution-error":"die Bank meldet in Finary einen Fehler: Beträge können veraltet sein"
 };

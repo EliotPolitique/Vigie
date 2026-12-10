@@ -2632,5 +2632,15 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "lv.ownRate":"* tipo propio del libreto.",
 "lv.inProg":"La quincena en curso se contará al terminar.",
 "gsy.watch":"Mientras Vigie está abierto, comprueba cada minuto si una de tus hojas ha cambiado y la vuelve a leer de inmediato (un cambio aparece en uno o dos minutos). Volver a la pestaña de Vigie también lanza una comprobación.",
-"gsy.watchHit":"Último cambio aplicado {a}: {s}."
+"gsy.watchHit":"Último cambio aplicado {a}: {s}.",
+"fj.t":"Saldo anómalo comunicado por Finary",
+"fj.p":"Finary comunica {v} en «{a}» ({d}), frente a {p} justo antes, sin ninguna operación que lo explique. Vigie ha mantenido {p} hasta que decidas: comprueba el saldo en la app de tu banco.",
+"fj.w":"Saldo sospechoso en {a}: {v} según Finary",
+"fj.ws":"No aplicado: Vigie mantiene {p}. Por comprobar.",
+"fj.ign":"Ignorar, mantener {p}",
+"fj.ok":"Es correcto: aplicar {v}",
+"fj.okC":"Confirmar: este saldo es real",
+"fj.okD":"Saldo de Finary aplicado.",
+"fj.ignD":"Valor ignorado: no se aplicará mientras Finary lo siga comunicando.",
+"fin.w.institution-error":"el banco señala un error en Finary: los importes pueden estar desactualizados"
 };

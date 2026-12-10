@@ -94,7 +94,7 @@ async function finSync(opt){
       const w=FIN.warn.find(x=>x.ids.includes(fid));a.fwarn=w?w.reason:null;
       if(at.opened_at&&!a.opened)a.opened=at.opened_at;
       const ty=TYP[a.type]||{};
-      if(!ty.h){if(at.balance!=null){const v=finNum(at.balance);a.balance=ty.cls==='debt'?Math.abs(v):v;a.balAt=(a.fsync||'').slice(0,10)||today()}a.updatedAt=today();continue}
+      if(!ty.h){if(at.balance!=null){const v=finNum(at.balance);if(finBalApply(a,ty.cls==='debt'?Math.abs(v):v))a.balAt=(a.fsync||'').slice(0,10)||today()}a.updatedAt=today();continue}
       withPos.push({a,fid,name:at.name||a.name,bal:at.balance!=null?finNum(at.balance):null});
     }
     save();finSoftRender();

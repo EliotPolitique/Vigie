@@ -2642,5 +2642,13 @@ boot:'Opening your space…',noData:'No data yet',
 "fj.okC":"Confirm: this balance is real",
 "fj.okD":"Finary balance applied.",
 "fj.ignD":"Value ignored: it won't be applied while Finary keeps reporting it.",
-"fin.w.institution-error":"the bank reports an error in Finary: amounts may be out of date"
+"fin.w.institution-error":"the bank reports an error in Finary: amounts may be out of date",
+"br2.t":"Balance to confirm",
+"br2.p":"This balance hasn't been updated by a source (Finary or sheet) since {d}. Last known balance: {v}; {n} transaction(s) since ({s}), i.e. {r}. But the sum of the account's whole history gives {h}. The two calculations disagree: pick the right balance (check your bank's app).",
+"br2.r":"Apply {v} (last balance + transactions)",
+"br2.h":"Apply {v} (full history)",
+"br2.ign":"Keep {v}",
+"br2.done":"Balance updated: {v}.",
+"br2.w":"Balance to confirm: {a}",
+"br2.ws":"Two calculations disagree: {r} or {h}."
 };

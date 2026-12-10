@@ -2642,5 +2642,13 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "fj.okC":"Bestätigen: dieser Saldo ist echt",
 "fj.okD":"Finary-Saldo übernommen.",
 "fj.ignD":"Wert ignoriert: Er wird nicht übernommen, solange Finary ihn meldet.",
-"fin.w.institution-error":"die Bank meldet in Finary einen Fehler: Beträge können veraltet sein"
+"fin.w.institution-error":"die Bank meldet in Finary einen Fehler: Beträge können veraltet sein",
+"br2.t":"Saldo bestätigen",
+"br2.p":"Dieser Saldo wird seit dem {d} von keiner Quelle (Finary oder Tabelle) mehr aktualisiert. Letzter bekannter Saldo: {v}; {n} Buchung(en) seitdem ({s}), also {r}. Die Summe der gesamten Kontohistorie ergibt jedoch {h}. Die beiden Berechnungen stimmen nicht überein: Wähle den richtigen Saldo (prüfe die App deiner Bank).",
+"br2.r":"{v} übernehmen (letzter Saldo + Buchungen)",
+"br2.h":"{v} übernehmen (gesamte Historie)",
+"br2.ign":"{v} behalten",
+"br2.done":"Saldo aktualisiert: {v}.",
+"br2.w":"Saldo bestätigen: {a}",
+"br2.ws":"Zwei Berechnungen weichen ab: {r} oder {h}."
 };

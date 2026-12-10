@@ -2642,5 +2642,13 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "fj.okC":"Confirmar: este saldo es real",
 "fj.okD":"Saldo de Finary aplicado.",
 "fj.ignD":"Valor ignorado: no se aplicará mientras Finary lo siga comunicando.",
-"fin.w.institution-error":"el banco señala un error en Finary: los importes pueden estar desactualizados"
+"fin.w.institution-error":"el banco señala un error en Finary: los importes pueden estar desactualizados",
+"br2.t":"Saldo por confirmar",
+"br2.p":"Este saldo ya no lo actualiza ninguna fuente (Finary u hoja) desde el {d}. Último saldo conocido: {v}; {n} operación(es) desde entonces ({s}), es decir {r}. Pero la suma de todo el historial da {h}. Los dos cálculos no coinciden: elige el saldo correcto (compruébalo en la app de tu banco).",
+"br2.r":"Aplicar {v} (último saldo + operaciones)",
+"br2.h":"Aplicar {v} (historial completo)",
+"br2.ign":"Mantener {v}",
+"br2.done":"Saldo actualizado: {v}.",
+"br2.w":"Saldo por confirmar: {a}",
+"br2.ws":"Dos cálculos no coinciden: {r} o {h}."
 };

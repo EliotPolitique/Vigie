@@ -2643,5 +2643,13 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "fj.okC":"Confirmer : ce solde est réel",
 "fj.okD":"Solde Finary appliqué.",
 "fj.ignD":"Valeur ignorée : elle ne sera plus appliquée tant que Finary l'annonce.",
-"fin.w.institution-error":"erreur signalée par la banque chez Finary : les montants peuvent être anciens"
+"fin.w.institution-error":"erreur signalée par la banque chez Finary : les montants peuvent être anciens",
+"br2.t":"Solde à confirmer",
+"br2.p":"Ce solde n'est plus mis à jour par une source (Finary ou feuille) depuis le {d}. Dernier solde connu : {v} ; {n} opération(s) depuis ({s}), soit {r}. Mais la somme de tout l'historique du compte donne {h}. Les deux calculs ne concordent pas : choisis le bon solde (vérifie dans l'application de ta banque).",
+"br2.r":"Appliquer {v} (dernier solde + opérations)",
+"br2.h":"Appliquer {v} (historique complet)",
+"br2.ign":"Garder {v}",
+"br2.done":"Solde mis à jour : {v}.",
+"br2.w":"Solde à confirmer : {a}",
+"br2.ws":"Deux calculs divergent : {r} ou {h}."
 };

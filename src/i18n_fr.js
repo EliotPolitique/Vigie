@@ -2631,5 +2631,7 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "lv.bankOk":"conforme au montant versé par ta banque ({v})",
 "lv.bankDiff":"ta banque a versé {v}",
 "lv.ownRate":"* taux propre au livret (pas d'historique officiel pour ce produit).",
-"lv.inProg":"La quinzaine en cours (jusqu'au {d}) sera comptée une fois terminée."
+"lv.inProg":"La quinzaine en cours (jusqu'au {d}) sera comptée une fois terminée.",
+"gsy.watch":"Tant que Vigie est ouvert, il vérifie chaque minute si une de tes feuilles a été modifiée et relit aussitôt celle-ci (une modification apparaît en une à deux minutes). Revenir sur l'onglet de Vigie déclenche aussi un contrôle.",
+"gsy.watchHit":"Dernière modification prise en compte {a} : {s}."
 };

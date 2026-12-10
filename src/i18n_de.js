@@ -2630,5 +2630,7 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "lv.bankOk":"stimmt mit der Bank überein ({v})",
 "lv.bankDiff":"Bank gutgeschrieben: {v}",
 "lv.ownRate":"* eigener Zinssatz.",
-"lv.inProg":"Der laufende Halbmonat zählt nach Abschluss."
+"lv.inProg":"Der laufende Halbmonat zählt nach Abschluss.",
+"gsy.watch":"Solange Vigie geöffnet ist, prüft es jede Minute, ob eines deiner Blätter geändert wurde, und liest es sofort neu ein (eine Änderung erscheint nach ein bis zwei Minuten). Die Rückkehr zum Vigie-Tab löst ebenfalls eine Prüfung aus.",
+"gsy.watchHit":"Letzte übernommene Änderung {a}: {s}."
 };

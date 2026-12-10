@@ -2630,5 +2630,7 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "lv.bankOk":"coincide con tu banco ({v})",
 "lv.bankDiff":"tu banco abonó {v}",
 "lv.ownRate":"* tipo propio del libreto.",
-"lv.inProg":"La quincena en curso se contará al terminar."
+"lv.inProg":"La quincena en curso se contará al terminar.",
+"gsy.watch":"Mientras Vigie está abierto, comprueba cada minuto si una de tus hojas ha cambiado y la vuelve a leer de inmediato (un cambio aparece en uno o dos minutos). Volver a la pestaña de Vigie también lanza una comprobación.",
+"gsy.watchHit":"Último cambio aplicado {a}: {s}."
 };

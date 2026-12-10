@@ -4415,7 +4415,9 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "lv.bankOk":"conforme au montant versé par ta banque ({v})",
 "lv.bankDiff":"ta banque a versé {v}",
 "lv.ownRate":"* taux propre au livret (pas d'historique officiel pour ce produit).",
-"lv.inProg":"La quinzaine en cours (jusqu'au {d}) sera comptée une fois terminée."
+"lv.inProg":"La quinzaine en cours (jusqu'au {d}) sera comptée une fois terminée.",
+"gsy.watch":"Tant que Vigie est ouvert, il vérifie chaque minute si une de tes feuilles a été modifiée et relit aussitôt celle-ci (une modification apparaît en une à deux minutes). Revenir sur l'onglet de Vigie déclenche aussi un contrôle.",
+"gsy.watchHit":"Dernière modification prise en compte {a} : {s}."
 };
 
 I18N.en={
@@ -7050,7 +7052,9 @@ boot:'Opening your space…',noData:'No data yet',
 "lv.bankOk":"matches your bank's credit ({v})",
 "lv.bankDiff":"your bank credited {v}",
 "lv.ownRate":"* account's own rate (no official history for this product).",
-"lv.inProg":"The current fortnight (until {d}) is counted once complete."
+"lv.inProg":"The current fortnight (until {d}) is counted once complete.",
+"gsy.watch":"While Vigie is open, it checks every minute whether one of your sheets has changed and immediately re-reads it (a change shows up within one to two minutes). Coming back to the Vigie tab also triggers a check.",
+"gsy.watchHit":"Last change picked up {a}: {s}."
 };
 
 I18N.es={
@@ -9685,7 +9689,9 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "lv.bankOk":"coincide con tu banco ({v})",
 "lv.bankDiff":"tu banco abonó {v}",
 "lv.ownRate":"* tipo propio del libreto.",
-"lv.inProg":"La quincena en curso se contará al terminar."
+"lv.inProg":"La quincena en curso se contará al terminar.",
+"gsy.watch":"Mientras Vigie está abierto, comprueba cada minuto si una de tus hojas ha cambiado y la vuelve a leer de inmediato (un cambio aparece en uno o dos minutos). Volver a la pestaña de Vigie también lanza una comprobación.",
+"gsy.watchHit":"Último cambio aplicado {a}: {s}."
 };
 
 I18N.de={
@@ -12320,7 +12326,9 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "lv.bankOk":"stimmt mit der Bank überein ({v})",
 "lv.bankDiff":"Bank gutgeschrieben: {v}",
 "lv.ownRate":"* eigener Zinssatz.",
-"lv.inProg":"Der laufende Halbmonat zählt nach Abschluss."
+"lv.inProg":"Der laufende Halbmonat zählt nach Abschluss.",
+"gsy.watch":"Solange Vigie geöffnet ist, prüft es jede Minute, ob eines deiner Blätter geändert wurde, und liest es sofort neu ein (eine Änderung erscheint nach ein bis zwei Minuten). Die Rückkehr zum Vigie-Tab löst ebenfalls eine Prüfung aus.",
+"gsy.watchHit":"Letzte übernommene Änderung {a}: {s}."
 };
 
 I18N["it"]={
@@ -45220,21 +45228,49 @@ function gsyApply(R){const rep={ops:[],pos:[],rm:[],created:[],liv:[],gap:[]};
   rep.changed=rep.ops.length+rep.pos.length+rep.rm.length+rep.created.length+rep.liv.filter(x=>Math.abs(x.b0-x.b1)>0.004||x.tx).length;return rep}
 
 /* ---------- synchronisation ---------- */
-async function gsySync(manual){
-  if(GSY.busy||!S.data||S.demo)return;const mcp=S.cap.mcp;const g=gsyCfg();if(!mcp||!GSY_SRC.some(k=>g.files[k]))return;
+async function gsySync(manual,o){o=o||{};const fresh=!!(manual||o.fresh);
+  if(GSY.busy||!S.data||S.demo)return false;const mcp=S.cap.mcp;const g=gsyCfg();if(!mcp||!GSY_SRC.some(k=>g.files[k]))return false;
   GSY.busy=true;GSY.msg='';if(manual)render();const R={};
-  for(const src of GSY_SRC){const id=g.files[src];if(!id)continue;
-    if(GSY_CSV.includes(src)){try{await mkLoad(src,id,manual);delete GSY.err[src]}catch(e){GSY.err[src]=e&&LIVE_AUTH.includes(e.code)?'auth':e&&e.code==='format'?'format':'fail'}continue}
-    try{const x=await gsyFetch(id,manual);GSY.titles[src]=x.title;const B=await xlBook(x.b64);R[src]=await GSY_PARSE[src](B);if(R[src])delete GSY.err[src];else GSY.err[src]='format'}
+  for(const src of GSY_SRC){const id=g.files[src];if(!id||(o.only&&!o.only.includes(src)))continue;
+    if(GSY_CSV.includes(src)){try{await mkLoad(src,id,fresh);delete GSY.err[src]}catch(e){GSY.err[src]=e&&LIVE_AUTH.includes(e.code)?'auth':e&&e.code==='format'?'format':'fail'}continue}
+    try{const x=await gsyFetch(id,fresh);GSY.titles[src]=x.title;const B=await xlBook(x.b64);R[src]=await GSY_PARSE[src](B);if(R[src])delete GSY.err[src];else GSY.err[src]='format'}
     catch(e){GSY.err[src]=e&&LIVE_AUTH.includes(e.code)?'auth':e&&e.code==='nozip'?'nozip':'fail'}}
   let rep=null;try{rep=gsyApply(R)}catch(e){console.error(e);GSY.msg=t('gsy.applyErr')}
-  GSY.res=R;GSY.rep=rep;GSY.at=Date.now();g.at=new Date().toISOString();
+  GSY.res=o.only?{...GSY.res,...R}:R;GSY.rep=rep;GSY.at=Date.now();g.at=new Date().toISOString();
   if(rep&&rep.changed){g.last={at:g.at,ops:rep.ops.length,pos:rep.pos.length,rm:rep.rm.length,cr:rep.created.length,liv:rep.liv.length};save();if(typeof recordSnapshot==='function')try{recordSnapshot()}catch(e){}}
   else if(Object.keys(R).length)save();
   GSY.busy=false;if(manual)GSY.msg=rep?(rep.changed?t('gsy.done',{n:rep.changed}):t('gsy.same')):GSY.msg;
-  if(S.phase==='app'&&!S.ui.ovl)render();
+  if(S.phase==='app'&&!S.ui.ovl)render();return true;
 }
-function gsyStart(){if(GSY.started)return;if(!S.data||!S.cap.mcp||S.phase!=='app'){if((GSY.tries=(GSY.tries||0)+1)<40)setTimeout(gsyStart,3000);return}if(S.demo)return;GSY.started=true;setTimeout(()=>gsySync(false),2500);setInterval(()=>{if(document.visibilityState==='visible')gsySync(false)},30*60000)}
+function gsyStart(){if(GSY.started)return;if(!S.data||!S.cap.mcp||S.phase!=='app'){if((GSY.tries=(GSY.tries||0)+1)<40)setTimeout(gsyStart,3000);return}if(S.demo)return;GSY.started=true;
+  setTimeout(()=>gsySync(false,{fresh:true}),2500);
+  setInterval(()=>{if(document.visibilityState==='visible')gsySync(false,{fresh:true})},30*60000);
+  setInterval(()=>gsyWatch('tick'),GSW_EVERY);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gsyWatch('focus')});
+  window.addEventListener('focus',()=>gsyWatch('focus'))}
+/* V5.7.1 — modifications des feuilles prises en compte en une minute :
+   une requête Drive légère (fichiers Sheets modifiés depuis le dernier contrôle) ; seule la feuille modifiée est relue, sans cache. */
+const GSW_EVERY=60000;const GSW={since:0,mod:{},busy:false,last:0,csvAt:{},hit:null,err:0,at:0};
+function gsyWatchList(r){let p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){p=null}}
+  if(!p&&r&&Array.isArray(r.content)){const b=r.content.find(x=>x.type==='text');if(b){try{p=JSON.parse(b.text)}catch(e){}}}
+  return p&&Array.isArray(p.files)?p.files:[]}
+async function gsyWatch(why){
+  if(GSW.busy||GSY.busy||!GSY.started||!S.data||S.demo||!S.cap.mcp||document.visibilityState!=='visible')return;
+  const g=gsyCfg();const ids={};GSY_SRC.forEach(k=>{const id=g.files[k];if(id)(ids[id]=ids[id]||[]).push(k)});if(!Object.keys(ids).length)return;
+  const now=Date.now();if(why!=='tick'&&now-GSW.last<15000)return;
+  GSW.busy=true;GSW.last=now;
+  try{const since=new Date((GSW.since||now)-180000).toISOString().replace(/\.\d+Z$/,'Z');
+    const r=await S.cap.mcp.callTool(GS_SERVER,'search_files',{query:`mimeType = 'application/vnd.google-apps.spreadsheet' and modifiedTime > '${since}'`,orderBy:'modifiedTime desc',pageSize:30,excludeContentSnippets:true},{cache:false});
+    const ch=new Set(),seen=[];
+    for(const f of gsyWatchList(r)){const ks=ids[f.id];if(!ks||!f.modifiedTime)continue;const prev=GSW.mod[f.id];
+      if(prev===f.modifiedTime)continue;
+      if(!prev&&Date.parse(f.modifiedTime)<GSY.at-120000){GSW.mod[f.id]=f.modifiedTime;continue}
+      seen.push([f.id,f.modifiedTime,prev]);GSW.mod[f.id]=f.modifiedTime;
+      ks.forEach(k=>{if(GSY_CSV.includes(k)){if(now-(GSW.csvAt[k]||0)<300000)return;GSW.csvAt[k]=now}ch.add(k)})}
+    GSW.since=now;GSW.err=0;GSW.at=now;
+    if(ch.size){const ok=await gsySync(false,{fresh:true,only:[...ch]});
+      if(ok)GSW.hit={at:Date.now(),src:[...ch]};else seen.forEach(([id,,p])=>{if(p)GSW.mod[id]=p;else delete GSW.mod[id]})}
+  }catch(e){GSW.err++}finally{GSW.busy=false}}
 {const _sb4=startBase;startBase=function(){_sb4();gsyStart()}}
 /* Finvygo devient facultatif : les cours viennent de la base (Google Finance, Moteur de cotations, Crypto.com) */
 {const _sfv=startFV;startFV=function(){if(S.data&&ST().fvOff)return;_sfv()}}
@@ -45282,7 +45318,7 @@ function sourcesView(){
     <div class="hr"></div><div class="row" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><b style="font-weight:500;white-space:normal">${esc(t('fin.auto'))}</b><span style="white-space:normal">${esc(t('gsy.finAutoH'))}</span></div><label class="tgl"><input type="checkbox" data-f="finAuto" ${finSet().auto!==false?'checked':''} aria-label="${esc(t('fin.auto'))}"><i></i></label></div>
     <div class="row" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><b style="font-weight:500;white-space:normal">${esc(t('gsy.fv'))}</b><span style="white-space:normal">${esc(t('gsy.fvH'))}</span></div><label class="tgl"><input type="checkbox" data-f="fvOn" ${ST().fvOff?'':'checked'} aria-label="${esc(t('gsy.fv'))}"><i></i></label></div></div>`;
   const head=`<div class="pghead" style="margin-bottom:14px"><span class="av" style="--c:var(--accent)">${ico('sheet')}</span><div class="m"><div class="eyebrow">${esc(t('gsy.eyebrow'))}</div><h2>${esc(t('gsy.h'))}</h2></div><div class="act"><button class="btn sm" data-a="gsySync" ${GSY.busy||!has||!S.cap.mcp?'disabled':''}>${ico('refresh')}${esc(t(GSY.busy?'gsy.busy':'gsy.now'))}</button></div></div>
-    <p class="note" style="margin:-4px 0 14px;max-width:820px">${esc(t('gsy.intro'))}</p>${!S.cap.mcp?`<div class="callout" style="margin-bottom:14px">${esc(t('gs.needClaude'))}</div>`:''}${GSY.msg?`<div class="callout" style="margin-bottom:14px;border-left-color:var(--accent)">${esc(GSY.msg)}</div>`:''}`;
+    <p class="note" style="margin:-4px 0 6px;max-width:820px">${esc(t('gsy.intro'))}</p><p class="note" style="margin:0 0 14px;max-width:820px">${esc(t('gsy.watch'))}${GSW.hit?' '+esc(t('gsy.watchHit',{a:liveAgoAt(GSW.hit.at),s:GSW.hit.src.map(k=>GSY.titles[k]||t('gsy.src.'+k)).join(', ')})):''}</p>${!S.cap.mcp?`<div class="callout" style="margin-bottom:14px">${esc(t('gs.needClaude'))}</div>`:''}${GSY.msg?`<div class="callout" style="margin-bottom:14px;border-left-color:var(--accent)">${esc(GSY.msg)}</div>`:''}`;
   return head+kp+`<div class="grid g2" style="align-items:start"><div class="grid" style="gap:16px">${GSY_SRC.map(srcCard).join('')}</div><div class="grid" style="gap:16px">${gapC}${logC}${depC}</div></div>`;
 }
 EXT.V.sources=sourcesView;

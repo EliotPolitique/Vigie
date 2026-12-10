@@ -2630,5 +2630,7 @@ boot:'Opening your space…',noData:'No data yet',
 "lv.bankOk":"matches your bank's credit ({v})",
 "lv.bankDiff":"your bank credited {v}",
 "lv.ownRate":"* account's own rate (no official history for this product).",
-"lv.inProg":"The current fortnight (until {d}) is counted once complete."
+"lv.inProg":"The current fortnight (until {d}) is counted once complete.",
+"gsy.watch":"While Vigie is open, it checks every minute whether one of your sheets has changed and immediately re-reads it (a change shows up within one to two minutes). Coming back to the Vigie tab also triggers a check.",
+"gsy.watchHit":"Last change picked up {a}: {s}."
 };

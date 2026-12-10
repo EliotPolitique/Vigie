@@ -1006,6 +1006,9 @@ input,select,textarea{border-radius:7px}
 .lvsub{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:12.5px;color:var(--muted)}
 .lvd{margin-top:8px}.lvd summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:500}
 .lvt{min-width:0;font-size:12.5px}.lvt td,.lvt th{padding:6px 8px}.lvt td:first-child{min-width:0;white-space:nowrap}
+
+.civ table{font-size:12.5px}.civ th,.civ td{padding:6px 7px;white-space:nowrap}.cint .kpis .s{font-size:12px}
+@media (max-width:560px){.cint .cx{display:none}.cint .civ td,.cint .civ th{padding:6px 5px}}
 </style></head><body>
 <div id="app"></div>
 <div id="ovl" class="ovl" hidden></div>
@@ -4435,7 +4438,61 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "br2.ign":"Garder {v}",
 "br2.done":"Solde mis à jour : {v}.",
 "br2.w":"Solde à confirmer : {a}",
-"br2.ws":"Deux calculs divergent : {r} ou {h}."
+"br2.ws":"Deux calculs divergent : {r} ou {h}.",
+"ci.t":"Rémunération du compte",
+"ci.rate":"Taux actuel : {r} brut par an",
+"ci.src.rep":"d'après ton dernier rapport d'intérêts",
+"ci.src.man":"taux saisi par toi",
+"ci.src.ecb":"taux de dépôt de la BCE",
+"ci.src.last":"dernier taux de tes rapports (BCE inchangée depuis)",
+"ci.src.none":"taux inconnu",
+"ci.sub":"Intérêt du jour = solde de fin de journée × taux annuel ÷ 365. Les intérêts du mois sont versés le 1er du mois suivant.",
+"ci.k.cur":"Courus en {m}",
+"ci.k.curS":"brut, au {d} · ≈ {n} net",
+"ci.k.pay":"Versement prévu le {d}",
+"ci.k.payS":"brut, si ton solde ne bouge plus · ≈ {n} net",
+"ci.k.y":"Sur 12 mois",
+"ci.k.yS":"brut, au solde moyen des 90 derniers jours ({v})",
+"ci.k.chk":"Versements vérifiés",
+"ci.k.chkV":"{o} / {n} exacts",
+"ci.k.chkOk":"calcul = versement, au centime près",
+"ci.k.chkGap":"{n} mois avec un écart : voir la vérification",
+"ci.mT":"Calcul de {m}, jour par jour",
+"ci.rule":"Chaque jour terminé : solde de fin de journée × taux du jour ÷ 365. Un solde négatif ne rapporte rien. Le jour en cours n'est compté qu'une fois terminé.",
+"ci.th.bal":"Solde fin de journée",
+"ci.th.r":"Taux",
+"ci.th.i":"Intérêt du jour",
+"ci.tot":"Total",
+"ci.avg":"moyenne {v}",
+"ci.noDay":"Aucun jour terminé ce mois-ci.",
+"ci.fc":"Estimation du versement : ton solde actuel ({b}) × {r} ÷ 365 pendant les {n} jours restants jusqu'au {e}, soit ≈ {v} brut au total, versé le {p}.",
+"ci.vT":"Vérification des {n} versements reçus",
+"ci.vP":"Pour chaque versement, Vigie refait le calcul avec ton solde de fin de journée et les taux de ton rapport, puis le compare au brut versé (ou au net quand le rapport manque).",
+"ci.th.per":"Période",
+"ci.th.avg":"Solde moyen (Vigie)",
+"ci.th.calc":"Calculé (brut)",
+"ci.th.paidB":"Versé brut",
+"ci.th.paidN":"Versé net",
+"ci.th.st":"Contrôle",
+"ci.st.ok":"exact",
+"ci.st.nohist":"pas d'historique",
+"ci.gapL":"{m} : Trade Republic t'a versé {p}, ce qui correspond à un solde moyen d'environ {i} ; Vigie reconstitue {v}. Il manque probablement des opérations ce mois-là (relevé ou export à importer).",
+"ci.gapNeg":"({n} jour(s) à solde reconstitué négatif.)",
+"ci.miss":"{m} : aucun versement trouvé alors que le calcul donne {v}.",
+"ci.tol":"Un écart d'un centime est normal (arrondi). Le solde de fin de journée est reconstitué à partir de tes opérations : un écart plus grand signale le plus souvent une opération manquante, pas une erreur de Trade Republic.",
+"ci.noPay":"Aucun versement d'intérêts trouvé sur ce compte.",
+"ci.rT":"Taux utilisés",
+"ci.rP":"Pour le passé, Vigie prend les taux inscrits dans tes rapports d'intérêts ({n} périodes lues). Après ton dernier rapport : le taux saisi ci-dessous s'il existe, sinon le taux de dépôt de la BCE à chaque date.",
+"ci.rMan":"Taux actuel (facultatif)",
+"ci.rManS":"À remplir seulement si la BCE change son taux avant ton prochain rapport. Laisse vide pour suivre automatiquement.",
+"ci.wMiss":"Intérêts de {m} non reçus sur {a}",
+"ci.wMissS":"Le calcul donne {v} brut.",
+"ci.wGap":"Intérêts de {m} sur {a} : écart avec le calcul",
+"ci.wGapS":"Calculé {c}, versé {p}.",
+"ci.st.hist":"historique incomplet",
+"ci.k.chkHist":"les autres : historique incomplet (voir la vérification)",
+"ci.histL":"{n} mois entre {a} et {b} ne peuvent pas être vérifiés : ton solde reconstitué y passe sous zéro, donc des opérations manquent dans l'historique de Vigie (importe les relevés de cette période pour les vérifier).",
+"ci.th.paid":"Versé brut / net"
 };
 
 I18N.en={
@@ -7090,7 +7147,61 @@ boot:'Opening your space…',noData:'No data yet',
 "br2.ign":"Keep {v}",
 "br2.done":"Balance updated: {v}.",
 "br2.w":"Balance to confirm: {a}",
-"br2.ws":"Two calculations disagree: {r} or {h}."
+"br2.ws":"Two calculations disagree: {r} or {h}.",
+"ci.t":"Account interest",
+"ci.rate":"Current rate: {r} gross per year",
+"ci.src.rep":"from your latest interest report",
+"ci.src.man":"rate you entered",
+"ci.src.ecb":"ECB deposit facility rate",
+"ci.src.last":"latest rate from your reports (ECB unchanged since)",
+"ci.src.none":"unknown rate",
+"ci.sub":"Daily interest = end-of-day balance × annual rate ÷ 365. The month's interest is paid on the 1st of the following month.",
+"ci.k.cur":"Accrued in {m}",
+"ci.k.curS":"gross, as of {d} · ≈ {n} net",
+"ci.k.pay":"Expected payment on {d}",
+"ci.k.payS":"gross, if your balance stays the same · ≈ {n} net",
+"ci.k.y":"Over 12 months",
+"ci.k.yS":"gross, at the 90-day average balance ({v})",
+"ci.k.chk":"Payments checked",
+"ci.k.chkV":"{o} / {n} exact",
+"ci.k.chkOk":"calculation = payment, to the cent",
+"ci.k.chkGap":"{n} month(s) with a gap: see the check",
+"ci.mT":"{m} calculation, day by day",
+"ci.rule":"Each completed day: end-of-day balance × that day's rate ÷ 365. A negative balance earns nothing. Today is only counted once it's over.",
+"ci.th.bal":"End-of-day balance",
+"ci.th.r":"Rate",
+"ci.th.i":"Daily interest",
+"ci.tot":"Total",
+"ci.avg":"average {v}",
+"ci.noDay":"No completed day this month yet.",
+"ci.fc":"Payment estimate: your current balance ({b}) × {r} ÷ 365 for the {n} remaining days until {e}, i.e. ≈ {v} gross in total, paid on {p}.",
+"ci.vT":"Check of the {n} payments received",
+"ci.vP":"For each payment, Vigie redoes the calculation with your end-of-day balance and the rates in your report, then compares it with the gross paid (or the net when the report is missing).",
+"ci.th.per":"Period",
+"ci.th.avg":"Average balance (Vigie)",
+"ci.th.calc":"Calculated (gross)",
+"ci.th.paidB":"Paid gross",
+"ci.th.paidN":"Paid net",
+"ci.th.st":"Check",
+"ci.st.ok":"exact",
+"ci.st.nohist":"no history",
+"ci.gapL":"{m}: Trade Republic paid {p}, which corresponds to an average balance of about {i}; Vigie rebuilds {v}. Some transactions are probably missing that month (statement or export to import).",
+"ci.gapNeg":"({n} day(s) with a negative rebuilt balance.)",
+"ci.miss":"{m}: no payment found although the calculation gives {v}.",
+"ci.tol":"A one-cent gap is normal (rounding). The end-of-day balance is rebuilt from your transactions: a larger gap usually means a missing transaction, not a Trade Republic error.",
+"ci.noPay":"No interest payment found on this account.",
+"ci.rT":"Rates used",
+"ci.rP":"For the past, Vigie uses the rates written in your interest reports ({n} periods read). After your latest report: the rate entered below if any, otherwise the ECB deposit rate at each date.",
+"ci.rMan":"Current rate (optional)",
+"ci.rManS":"Fill in only if the ECB changes its rate before your next report. Leave empty to follow automatically.",
+"ci.wMiss":"{m} interest not received on {a}",
+"ci.wMissS":"The calculation gives {v} gross.",
+"ci.wGap":"{m} interest on {a}: gap with the calculation",
+"ci.wGapS":"Calculated {c}, paid {p}.",
+"ci.st.hist":"incomplete history",
+"ci.k.chkHist":"the others: incomplete history (see the check)",
+"ci.histL":"{n} months between {a} and {b} can't be checked: your rebuilt balance goes below zero there, so transactions are missing from Vigie's history (import the statements for that period to check them).",
+"ci.th.paid":"Paid gross / net"
 };
 
 I18N.es={
@@ -9745,7 +9856,61 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "br2.ign":"Mantener {v}",
 "br2.done":"Saldo actualizado: {v}.",
 "br2.w":"Saldo por confirmar: {a}",
-"br2.ws":"Dos cálculos no coinciden: {r} o {h}."
+"br2.ws":"Dos cálculos no coinciden: {r} o {h}.",
+"ci.t":"Remuneración de la cuenta",
+"ci.rate":"Tipo actual: {r} bruto anual",
+"ci.src.rep":"según tu último informe de intereses",
+"ci.src.man":"tipo introducido por ti",
+"ci.src.ecb":"tipo de la facilidad de depósito del BCE",
+"ci.src.last":"último tipo de tus informes (BCE sin cambios desde entonces)",
+"ci.src.none":"tipo desconocido",
+"ci.sub":"Interés del día = saldo al final del día × tipo anual ÷ 365. Los intereses del mes se abonan el día 1 del mes siguiente.",
+"ci.k.cur":"Devengados en {m}",
+"ci.k.curS":"bruto, al {d} · ≈ {n} neto",
+"ci.k.pay":"Abono previsto el {d}",
+"ci.k.payS":"bruto, si tu saldo no cambia · ≈ {n} neto",
+"ci.k.y":"En 12 meses",
+"ci.k.yS":"bruto, al saldo medio de los últimos 90 días ({v})",
+"ci.k.chk":"Abonos verificados",
+"ci.k.chkV":"{o} / {n} exactos",
+"ci.k.chkOk":"cálculo = abono, al céntimo",
+"ci.k.chkGap":"{n} mes(es) con diferencia: ver la verificación",
+"ci.mT":"Cálculo de {m}, día a día",
+"ci.rule":"Cada día terminado: saldo al final del día × tipo del día ÷ 365. Un saldo negativo no genera nada. El día en curso solo cuenta cuando termina.",
+"ci.th.bal":"Saldo al final del día",
+"ci.th.r":"Tipo",
+"ci.th.i":"Interés del día",
+"ci.tot":"Total",
+"ci.avg":"media {v}",
+"ci.noDay":"Ningún día terminado este mes.",
+"ci.fc":"Estimación del abono: tu saldo actual ({b}) × {r} ÷ 365 durante los {n} días restantes hasta el {e}, es decir ≈ {v} bruto en total, abonado el {p}.",
+"ci.vT":"Verificación de los {n} abonos recibidos",
+"ci.vP":"Para cada abono, Vigie rehace el cálculo con tu saldo al final del día y los tipos de tu informe, y lo compara con el bruto abonado (o el neto si falta el informe).",
+"ci.th.per":"Periodo",
+"ci.th.avg":"Saldo medio (Vigie)",
+"ci.th.calc":"Calculado (bruto)",
+"ci.th.paidB":"Abonado bruto",
+"ci.th.paidN":"Abonado neto",
+"ci.th.st":"Control",
+"ci.st.ok":"exacto",
+"ci.st.nohist":"sin historial",
+"ci.gapL":"{m}: Trade Republic te abonó {p}, lo que corresponde a un saldo medio de unos {i}; Vigie reconstruye {v}. Probablemente faltan operaciones ese mes (extracto o exportación por importar).",
+"ci.gapNeg":"({n} día(s) con saldo reconstruido negativo.)",
+"ci.miss":"{m}: no se encontró ningún abono aunque el cálculo da {v}.",
+"ci.tol":"Una diferencia de un céntimo es normal (redondeo). El saldo al final del día se reconstruye a partir de tus operaciones: una diferencia mayor suele indicar una operación que falta, no un error de Trade Republic.",
+"ci.noPay":"No se encontró ningún abono de intereses en esta cuenta.",
+"ci.rT":"Tipos utilizados",
+"ci.rP":"Para el pasado, Vigie usa los tipos de tus informes de intereses ({n} periodos leídos). Después de tu último informe: el tipo introducido abajo si existe, si no el tipo de depósito del BCE en cada fecha.",
+"ci.rMan":"Tipo actual (opcional)",
+"ci.rManS":"Rellénalo solo si el BCE cambia su tipo antes de tu próximo informe. Déjalo vacío para seguirlo automáticamente.",
+"ci.wMiss":"Intereses de {m} no recibidos en {a}",
+"ci.wMissS":"El cálculo da {v} bruto.",
+"ci.wGap":"Intereses de {m} en {a}: diferencia con el cálculo",
+"ci.wGapS":"Calculado {c}, abonado {p}.",
+"ci.st.hist":"historial incompleto",
+"ci.k.chkHist":"los demás: historial incompleto (ver la verificación)",
+"ci.histL":"{n} meses entre {a} y {b} no se pueden verificar: tu saldo reconstruido cae por debajo de cero, así que faltan operaciones en el historial de Vigie (importa los extractos de ese periodo para verificarlos).",
+"ci.th.paid":"Abonado bruto / neto"
 };
 
 I18N.de={
@@ -12400,7 +12565,61 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "br2.ign":"{v} behalten",
 "br2.done":"Saldo aktualisiert: {v}.",
 "br2.w":"Saldo bestätigen: {a}",
-"br2.ws":"Zwei Berechnungen weichen ab: {r} oder {h}."
+"br2.ws":"Zwei Berechnungen weichen ab: {r} oder {h}.",
+"ci.t":"Kontoverzinsung",
+"ci.rate":"Aktueller Zinssatz: {r} brutto p. a.",
+"ci.src.rep":"laut deinem letzten Zinsbericht",
+"ci.src.man":"von dir eingegebener Satz",
+"ci.src.ecb":"EZB-Einlagesatz",
+"ci.src.last":"letzter Satz aus deinen Berichten (EZB seitdem unverändert)",
+"ci.src.none":"Satz unbekannt",
+"ci.sub":"Tageszins = Tagesendsaldo × Jahreszins ÷ 365. Die Zinsen des Monats werden am 1. des Folgemonats gutgeschrieben.",
+"ci.k.cur":"Aufgelaufen im {m}",
+"ci.k.curS":"brutto, Stand {d} · ≈ {n} netto",
+"ci.k.pay":"Erwartete Gutschrift am {d}",
+"ci.k.payS":"brutto, wenn dein Saldo gleich bleibt · ≈ {n} netto",
+"ci.k.y":"Über 12 Monate",
+"ci.k.yS":"brutto, beim Durchschnittssaldo der letzten 90 Tage ({v})",
+"ci.k.chk":"Geprüfte Gutschriften",
+"ci.k.chkV":"{o} / {n} exakt",
+"ci.k.chkOk":"Berechnung = Gutschrift, auf den Cent",
+"ci.k.chkGap":"{n} Monat(e) mit Abweichung: siehe Prüfung",
+"ci.mT":"Berechnung {m}, Tag für Tag",
+"ci.rule":"Jeder abgeschlossene Tag: Tagesendsaldo × Tageszinssatz ÷ 365. Ein negativer Saldo bringt nichts. Der laufende Tag zählt erst, wenn er vorbei ist.",
+"ci.th.bal":"Tagesendsaldo",
+"ci.th.r":"Satz",
+"ci.th.i":"Tageszins",
+"ci.tot":"Summe",
+"ci.avg":"Schnitt {v}",
+"ci.noDay":"Noch kein abgeschlossener Tag in diesem Monat.",
+"ci.fc":"Schätzung: dein aktueller Saldo ({b}) × {r} ÷ 365 für die {n} verbleibenden Tage bis {e}, also insgesamt ≈ {v} brutto, Gutschrift am {p}.",
+"ci.vT":"Prüfung der {n} erhaltenen Gutschriften",
+"ci.vP":"Für jede Gutschrift rechnet Vigie mit deinem Tagesendsaldo und den Sätzen deines Berichts nach und vergleicht mit dem gutgeschriebenen Brutto (oder Netto, wenn der Bericht fehlt).",
+"ci.th.per":"Zeitraum",
+"ci.th.avg":"Durchschnittssaldo (Vigie)",
+"ci.th.calc":"Berechnet (brutto)",
+"ci.th.paidB":"Gutgeschrieben brutto",
+"ci.th.paidN":"Gutgeschrieben netto",
+"ci.th.st":"Prüfung",
+"ci.st.ok":"exakt",
+"ci.st.nohist":"keine Historie",
+"ci.gapL":"{m}: Trade Republic hat {p} gutgeschrieben, was einem Durchschnittssaldo von etwa {i} entspricht; Vigie rekonstruiert {v}. Wahrscheinlich fehlen Buchungen in diesem Monat (Auszug oder Export importieren).",
+"ci.gapNeg":"({n} Tag(e) mit negativem rekonstruiertem Saldo.)",
+"ci.miss":"{m}: keine Gutschrift gefunden, obwohl die Berechnung {v} ergibt.",
+"ci.tol":"Ein Cent Abweichung ist normal (Rundung). Der Tagesendsaldo wird aus deinen Buchungen rekonstruiert: Eine größere Abweichung bedeutet meist eine fehlende Buchung, keinen Fehler von Trade Republic.",
+"ci.noPay":"Keine Zinsgutschrift auf diesem Konto gefunden.",
+"ci.rT":"Verwendete Sätze",
+"ci.rP":"Für die Vergangenheit nutzt Vigie die Sätze aus deinen Zinsberichten ({n} Zeiträume gelesen). Nach deinem letzten Bericht: den unten eingegebenen Satz, sonst den EZB-Einlagesatz zum jeweiligen Datum.",
+"ci.rMan":"Aktueller Satz (optional)",
+"ci.rManS":"Nur ausfüllen, wenn die EZB ihren Satz vor deinem nächsten Bericht ändert. Leer lassen für automatische Übernahme.",
+"ci.wMiss":"Zinsen für {m} auf {a} nicht erhalten",
+"ci.wMissS":"Die Berechnung ergibt {v} brutto.",
+"ci.wGap":"Zinsen für {m} auf {a}: Abweichung zur Berechnung",
+"ci.wGapS":"Berechnet {c}, gutgeschrieben {p}.",
+"ci.st.hist":"Historie unvollständig",
+"ci.k.chkHist":"die übrigen: Historie unvollständig (siehe Prüfung)",
+"ci.histL":"{n} Monate zwischen {a} und {b} lassen sich nicht prüfen: Dein rekonstruierter Saldo fällt dort unter null, es fehlen also Buchungen in Vigies Historie (importiere die Auszüge dieses Zeitraums, um sie zu prüfen).",
+"ci.th.paid":"Gutgeschrieben brutto / netto"
 };
 
 I18N["it"]={
@@ -44261,7 +44480,7 @@ function dailyAcc(a){
     ${pts.length>1?chart({h:170,series:[{pts,c:'var(--k2)'}],xl:i=>dateT(pts[i].d,'short'),tip:i=>`<b>${esc(moneyT(pts[i].v,2))}</b><br>${esc(dateT(pts[i].d,'long'))}`}):''}<p class="note">${esc(t('dy.histS'))}</p></div>
     <div class="kpis k2" style="margin:0;align-content:start">${kpi(t('dy.in30'),`<span class="good">${money(inn,0)}</span>`)}${kpi(t('dy.out30'),money(out,0))}${kpi(t('dy.net30'),`<span class="${cls(inn-out)}">${moneyS(inn-out,0)}</span>`)}${kpi(t('dy.n30'),String(l30.length))}</div></div>`;
   S.ui.bAcc=a.id;let body='';try{body=_budV({embed:true})}finally{S.ui.bAcc=prev}
-  return head+body;
+  return head+(typeof ciCardHTML==='function'?ciCardHTML(a):'')+body;
 }
 
 /* ================= V4 — exposition réelle (transparence des fonds, estimation) ================= */
@@ -44707,7 +44926,7 @@ EXT.ovl.piMonth=o=>{const m=o.m;const pi=passiveIncome();
   ${miss.length?`<p class="note" style="margin-top:8px">${esc(t('pi.mMiss',{n:miss.length}))} <button class="link" data-a="close">${esc(t('pi.complete'))}</button></p>`:''}
   <div class="sec-t" style="margin-top:16px"><h2>${esc(t('pi.mGotT',{m:monthT(ym)}))}</h2></div><div class="list">${got.map(r=>row(r.name,dateT(r.d)+' · '+(r.acc?r.acc.name:'—')+' · '+t('inc.'+r.type),r.v,'good')).join('')||`<p class="note">${esc(t('pi.noneGot'))}</p>`}</div>`}};
 /* intérêts versés sur un compte espèces rémunéré (ex. Trade Republic) : moyenne des 3 derniers mois, versés chaque mois */
-EXT.passive.push((a,months,lines)=>{if(accCls(a)!=='cash'||a.include===false)return;const from=dAdd(today(),-92);
+EXT.passive.push((a,months,lines)=>{if(accCls(a)!=='cash'||a.include===false)return;if(typeof ciOn==='function'&&ciOn(a))return;const from=dAdd(today(),-92);
   const L=receivedList(from,today()).filter(r=>r.acc&&r.acc.id===a.id&&r.type==='int');if(L.length<2)return;const y=sum(L.map(r=>r.v))/3*12;if(!(y>0))return;
   for(let m=0;m<12;m++)months[m].int+=y/12;lines.push({type:'int',name:t('pi.cashInt',{a:a.name}),acc:a,amount:y,months:[1,2,3,4,5,6,7,8,9,10,11,12],yield:null,src:'cash'})});
 
@@ -46536,6 +46755,115 @@ function livCardHTML(a){const ty=TYP[a.type]||{};const C=livCompute(a);const rNo
 {const _er=envRules;envRules=function(k,accs){const h=_er(k,accs);if(k!=='livrets'||!h)return h;try{
   const i=h.indexOf('<div class="envacc">'),j=h.indexOf('<ul class="rules">');if(i<0||j<0)return h;
   return h.slice(0,i)+accs.map(livCardHTML).join('')+h.slice(j)}catch(e){return h}}}
+
+/* ================= V5.8 — compte espèces rémunéré au jour le jour (ex. Trade Republic) =================
+   Règle : intérêt du jour = solde de fin de journée × taux annuel ÷ 365 ; intérêts du mois versés le 1er du mois suivant.
+   Taux d'un jour : (1) périodes lues dans tes rapports d'intérêts (rep.rt) ; (2) au-delà du dernier rapport, taux saisi par toi ;
+   (3) sinon historique de la facilité de dépôt de la BCE (dates d'effet). Le solde de fin de journée vient du moteur
+   d'historique (solde actuel moins les opérations postérieures, achats et ventes du compte-titres partagé compris). */
+/* facilité de dépôt BCE, date d'effet → taux (%) ; 2026 : dates d'effet confirmées par les rapports Trade Republic */
+const CI_ECB=[['2023-09-20',4],['2024-06-12',3.75],['2024-09-18',3.5],['2024-10-23',3.25],['2024-12-18',3],['2025-02-05',2.75],['2025-03-12',2.5],['2025-04-23',2.25],['2025-06-11',2],['2026-06-17',2.25],['2026-09-16',2.5]];
+const CI={res:{}};
+const ciMonthEnd=ym=>{const y=+ym.slice(0,4),m=+ym.slice(5,7);return ym+'-'+pad(new Date(y,m,0).getDate())};
+function ciIsInt(x){return !!(x.rep&&Array.isArray(x.rep.rt))||(x.c==='investIncome'&&/interest|intér[eê]t/i.test(x.l||''))}
+function ciOn(a){if(!a||accCls(a)!=='cash'||a.include===false||isClosed(a))return false;
+  if(a.dint&&a.dint.on===false)return false;if(a.dint&&a.dint.on)return true;
+  return D().txs.some(x=>x.acc===a.id&&x.rep&&Array.isArray(x.rep.rt)&&x.rep.rt.length)}
+function ciSegs(a){const L=[];D().txs.forEach(x=>{if(x.acc===a.id&&x.rep&&Array.isArray(x.rep.rt))x.rep.rt.forEach(s=>{if(Array.isArray(s)&&isFinite(+s[0])&&/^\d{4}-\d\d-\d\d$/.test(s[1]||'')&&/^\d{4}-\d\d-\d\d$/.test(s[2]||''))L.push({r:+s[0],from:s[1],to:s[2]})})});
+  return L.sort((p,q)=>p.from.localeCompare(q.from))}
+function ciManual(a){const v=a.dint&&a.dint.rate;return v!=null&&v!==''&&isFinite(+v)?+v:null}
+function ciRateFn(a){const S=ciSegs(a);const lastTo=S.length?S[S.length-1].to:'';const man=ciManual(a);
+  return d=>{for(let i=S.length-1;i>=0;i--){const s=S[i];if(d>=s.from&&d<=s.to)return {r:s.r,src:'rep'}}
+    if(man!=null&&(!lastTo||d>lastTo))return {r:man,src:'man'};
+    if(lastTo&&d>lastTo){let e=null;for(const [f,v] of CI_ECB){if(f>lastTo&&f<=d)e=v}return e!=null?{r:e,src:'ecb'}:{r:S[S.length-1].r,src:'last'}}
+    let r=null;for(const [f,v] of CI_ECB){if(d>=f)r=v}return r!=null?{r,src:'ecb'}:{r:0,src:'none'}}}
+function ciCompute(a){
+  const k=hbKey()+'|'+JSON.stringify(a.dint||{})+'|'+today()+'|'+(+a.balance||0);const c=CI.res[a.id];if(c&&c.k===k)return c;
+  const E=histEngine();const Sr=E.series[a.id];if(!Sr)return null;const days=E.days,arr=Sr.arr;const rate=ciRateFn(a);const td=today();
+  const day=new Map();let iT=-1;
+  for(let i=0;i<days.length;i++){const d=days[i];if(d===td){iT=i;break}const R=rate(d);const B=arr[i];day.set(d,{B,r:R.r,src:R.src,i:Math.max(0,B)*R.r/100/365})}
+  if(iT<0)iT=days.length-1;
+  const range=(f,to)=>{let g=0,n=0,bs=0,rs=0,neg=0;const rr=new Set();for(let d=f;d<=to;d=dAdd(d,1)){const x=day.get(d);if(!x)continue;g+=x.i;n++;bs+=x.B;rs+=x.r/100/365;if(x.B<-0.004)neg++;rr.add(x.r)}return {g,n,avg:n?bs/n:0,rs,neg,rates:[...rr]}};
+  /* versements reçus et vérification */
+  const ints=D().txs.filter(x=>x.acc===a.id&&ciIsInt(x)).sort((p,q)=>p.d.localeCompare(q.d));
+  const rows=ints.map(x=>{const per=x.rep&&Array.isArray(x.rep.per)&&x.rep.per[0]&&x.rep.per[1]?x.rep.per:[ymAdd(x.d.slice(0,7),-1)+'-01',ciMonthEnd(ymAdd(x.d.slice(0,7),-1))];
+    const R=range(per[0],per[1]);const b=x.rep&&isFinite(+x.rep.b)?+x.rep.b:null;const cg=r2(R.g);
+    const rates=x.rep&&Array.isArray(x.rep.rt)?[...new Set(x.rep.rt.map(s=>+s[0]))]:R.rates;
+    const ref=b!=null?b:+x.a;const dd=Math.abs(cg-ref);const st=R.n===0?'nohist':(dd<=0.011&&(R.neg===0||dd<0.005))?'ok':R.neg>0?'hist':'gap';
+    return {d:x.d,per,g:R.g,cg,b,net:+x.a,ps:x.rep?+x.rep.ps||0:null,ir:x.rep?+x.rep.ir||0:null,diff:r2(cg-ref),ref,avg:R.avg,impl:R.rs>0?ref/R.rs:null,n:R.n,neg:R.neg,rates,st,gross:b!=null}});
+  /* mois terminés sans versement */
+  const covered=new Set(rows.map(r=>r.per[0].slice(0,7)));const miss=[];
+  const first=rows.length?rows[0].per[0].slice(0,7):null;
+  if(first){for(let ym=first;ym<td.slice(0,7);ym=ymAdd(ym,1)){if(covered.has(ym))continue;if(td<ymAdd(ym,1)+'-06')continue;const R=range(ym+'-01',ciMonthEnd(ym));if(r2(R.g)>=0.01)miss.push({ym,cg:r2(R.g),avg:R.avg})}}
+  /* mois en cours */
+  const ym=td.slice(0,7);const cur=range(ym+'-01',dAdd(td,-1));const end=ciMonthEnd(ym);const rem=daysBetween(td,end)+1;
+  const Bt=arr[iT]||0;const rNow=rate(td);const fc=cur.g+Math.max(0,Bt)*rNow.r/100/365*rem;
+  /* projection sur 12 mois au solde moyen des 90 derniers jours */
+  let s90=0,n90=0;for(let i=Math.max(0,iT-90);i<iT;i++){s90+=Math.max(0,arr[i]);n90++}const avg90=n90?s90/n90:Math.max(0,Bt);
+  const y12=avg90*rNow.r/100,yNow=Math.max(0,Bt)*rNow.r/100;
+  /* prélèvements : ceux de ton dernier rapport (Trade Republic retient les prélèvements sociaux depuis l'automne 2026) */
+  const lastRep=[...ints].reverse().find(x=>x.rep);const tx=ST().tax||{};
+  const psR=lastRep&&+lastRep.rep.ps>0?(+tx.ps||18.6):0,irR=lastRep&&+lastRep.rep.ir>0?(+tx.ir||12.8):0;const netOf=g=>g*(1-(psR+irR)/100);
+  const days30=[];for(let d=ym+'-01';d<td;d=dAdd(d,1)){const x=day.get(d);if(x)days30.push({d,...x})}
+  const res={k,rows,miss,cur:{g:cur.g,n:cur.n,avg:cur.avg,days:days30,to:dAdd(td,-1)},fc,end,pay:dAdd(end,1),rem,Bt,rNow,y12,yNow,avg90,psR,irR,netOf,
+    ok:rows.filter(r=>r.st==='ok').length,gap:rows.filter(r=>r.st==='gap').length,hist:rows.filter(r=>r.st==='hist').length,segs:ciSegs(a).length};
+  CI.res[a.id]=res;return res}
+
+/* ---------- affichage ---------- */
+const ciM=(v,d)=>moneyT(v,d==null?2:d);
+/* montants inférieurs au centime (intérêt d'un jour) : moneyT les arrondit à 0 */
+const ciX=(v,d)=>{if(priv())return moneyT(v,2);if(!isFinite(v))return '—';return nfmt('m'+d+ST().cur,{style:'currency',currency:ST().cur,minimumFractionDigits:d,maximumFractionDigits:d}).format(v)};
+const ciSrcT=s=>t('ci.src.'+s);
+function ciCardHTML(a){if(!ciOn(a))return '';let C;try{C=ciCompute(a)}catch(e){console.error(e);return ''}if(!C)return '';
+  const open=S.ui.ciOpen||{};const td=today();
+  const kp=`<div class="kpis k4" style="margin:12px 0 0">
+    ${kpi(t('ci.k.cur',{m:monthT(td.slice(0,7))}),esc(ciM(C.cur.g,2)),esc(t('ci.k.curS',{d:dateT(C.cur.to,'short'),n:ciM(C.netOf(C.cur.g),2)})))}
+    ${kpi(t('ci.k.pay',{d:dateT(C.pay,'short')}),esc('≈ '+ciM(C.fc,2)),esc(t('ci.k.payS',{n:ciM(C.netOf(C.fc),2)})))}
+    ${kpi(t('ci.k.y'),esc(ciM(C.y12,2)),esc(t('ci.k.yS',{v:ciM(C.avg90,2)})))}
+    ${kpi(t('ci.k.chk'),`<span class="${C.gap?'warn':C.hist?'':'good'}">${esc(t('ci.k.chkV',{o:C.ok,n:C.rows.length}))}</span>`,esc(C.gap?t('ci.k.chkGap',{n:C.gap}):C.hist?t('ci.k.chkHist',{n:C.hist}):t('ci.k.chkOk')))}</div>`;
+  /* calcul du mois en cours, jour par jour */
+  const dRows=C.cur.days.map(x=>`<tr><td>${esc(dateT(x.d,'short'))}</td><td>${esc(ciM(x.B,2))}${x.B<-0.004?' <span class="warn">*</span>':''}</td><td class="cx">${esc(pctT(x.r/100,2))}</td><td>${esc(ciX(x.i,5))}</td></tr>`).join('');
+  const mDet=`<details class="lvd"${open.m?' open':''} data-ci="m"><summary>${esc(t('ci.mT',{m:monthT(td.slice(0,7))}))}</summary>
+    <p class="note" style="margin:8px 0">${esc(t('ci.rule'))}</p>
+    ${dRows?`<div class="lvt"><table><thead><tr><th>${esc(t('ti.col.date'))}</th><th>${esc(t('ci.th.bal'))}</th><th class="cx">${esc(t('ci.th.r'))}</th><th>${esc(t('ci.th.i'))}</th></tr></thead><tbody>${dRows}</tbody>
+    <tfoot><tr><td><b>${esc(t('ci.tot'))}</b></td><td>${esc(t('ci.avg',{v:ciM(C.cur.avg,2)}))}</td><td class="cx"></td><td><b>${esc(ciX(C.cur.g,5))}</b></td></tr></tfoot></table></div>`:`<p class="note">${esc(t('ci.noDay'))}</p>`}
+    <p class="note" style="margin:8px 0 0">${esc(t('ci.fc',{b:ciM(C.Bt,2),r:pctT(C.rNow.r/100,2),n:C.rem,e:dateT(C.end,'short'),v:ciM(C.fc,2),p:dateT(C.pay,'short')}))}</p></details>`;
+  /* vérification de chaque versement */
+  const vr=[...C.rows].reverse().map(r=>{const stc=r.st==='ok'?'good':r.st==='gap'?'warn':'muted';
+    const full=r.per[0].slice(8)==='01'&&r.per[1]===ciMonthEnd(r.per[0].slice(0,7));
+    return `<tr><td>${esc(full?monthT(r.per[0].slice(0,7)):dateT(r.per[0],'short')+' → '+dateT(r.per[1],'short')+' '+r.per[1].slice(0,4))}</td><td class="cx">${esc(r.rates.map(v=>pctT(v/100,2)).join(' / '))}</td><td class="cx">${esc(ciM(r.avg,2))}</td><td>${esc(ciX(r.g,3))}</td><td>${r.b!=null?esc(ciM(r.b,2))+' / ':''}${esc(ciM(r.net,2))}</td><td class="${stc}">${esc(r.st==='ok'?t('ci.st.ok'):r.st==='gap'?(r.diff>0?'+':'−')+ciM(Math.abs(r.diff),2):r.st==='hist'?t('ci.st.hist'):t('ci.st.nohist'))}</td></tr>`}).join('');
+  const gaps=C.rows.filter(r=>r.st==='gap'&&r.impl!=null).slice(-4).reverse().map(r=>`<li>${esc(t('ci.gapL',{m:monthT(r.per[0].slice(0,7)),p:ciM(r.ref,2),i:ciM(r.impl,2),v:ciM(r.avg,2)}))}${r.neg?' '+esc(t('ci.gapNeg',{n:r.neg})):''}</li>`).join('');
+  const hl=C.rows.filter(r=>r.st==='hist');const histL=hl.length?`<li>${esc(t('ci.histL',{n:hl.length,a:monthT(hl[0].per[0].slice(0,7)),b:monthT(hl[hl.length-1].per[0].slice(0,7))}))}</li>`:'';
+  const miss=C.miss.map(m=>`<li class="warn">${esc(t('ci.miss',{m:monthT(m.ym),v:ciM(m.cg,2)}))}</li>`).join('');
+  const sumB=C.rows.filter(r=>r.gross).reduce((s,r)=>s+r.b,0),sumC=C.rows.filter(r=>r.gross).reduce((s,r)=>s+r.g,0);
+  const vDet=`<details class="lvd"${open.v?' open':''} data-ci="v"><summary>${esc(t('ci.vT',{n:C.rows.length}))}</summary>
+    <p class="note" style="margin:8px 0">${esc(t('ci.vP'))}</p>
+    ${vr?`<div class="lvt civ"><table><thead><tr><th>${esc(t('ci.th.per'))}</th><th class="cx">${esc(t('ci.th.r'))}</th><th class="cx">${esc(t('ci.th.avg'))}</th><th>${esc(t('ci.th.calc'))}</th><th>${esc(t('ci.th.paid'))}</th><th>${esc(t('ci.th.st'))}</th></tr></thead><tbody>${vr}</tbody>
+    <tfoot><tr><td><b>${esc(t('ci.tot'))}</b></td><td class="cx"></td><td class="cx"></td><td><b>${esc(ciX(sumC,3))}</b></td><td><b>${esc(ciM(sumB,2))} / ${esc(ciM(C.rows.reduce((s,r)=>s+r.net,0),2))}</b></td><td></td></tr></tfoot></table></div>`:`<p class="note">${esc(t('ci.noPay'))}</p>`}
+    ${gaps||miss||histL?`<ul class="note" style="margin:10px 0 0;padding-left:18px">${miss}${gaps}${histL}</ul>`:''}
+    <p class="note" style="margin:8px 0 0">${esc(t('ci.tol'))}</p></details>`;
+  /* taux */
+  const man=ciManual(a);
+  const rDet=`<details class="lvd"${open.r?' open':''} data-ci="r"><summary>${esc(t('ci.rT'))}</summary>
+    <p class="note" style="margin:8px 0">${esc(t('ci.rP',{n:C.segs}))}</p>
+    <div class="hrow" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="note" for="ci-rate-${a.id}">${esc(t('ci.rMan'))}</label>
+    <input id="ci-rate-${a.id}" type="text" inputmode="decimal" data-f="ciRate" data-v="${a.id}" value="${man!=null?esc(String(man).replace('.',',')):''}" placeholder="${esc(String(C.rNow.r).replace('.',','))}" style="width:90px;min-height:34px"> <span class="note">%</span></div>
+    <p class="note" style="margin:6px 0 0">${esc(t('ci.rManS'))}</p></details>`;
+  return `<div class="card cint" style="margin:0 0 16px"><div class="hrow" style="justify-content:space-between;gap:6px 12px;flex-wrap:wrap"><div><div class="eyebrow">${esc(t('ci.t'))}</div>
+    <b style="font-size:17px">${esc(t('ci.rate',{r:pctT(C.rNow.r/100,2)}))}</b> <span class="muted">· ${esc(ciSrcT(C.rNow.src))}</span></div></div>
+    <p class="note" style="margin:6px 0 0">${esc(t('ci.sub'))}</p>${kp}${mDet}${vDet}${rDet}</div>`}
+EXT.field.ciRate=(el,v)=>{const a=D().accounts.find(x=>x.id===el.dataset.v);if(!a)return;const s=String(v||'').trim().replace(',','.');a.dint=a.dint||{};
+  if(s===''){delete a.dint.rate}else{const n=+s;if(!isFinite(n)||n<0||n>20)return;a.dint.rate=n}save();render()};
+/* garder les volets ouverts d'un rendu à l'autre */
+document.addEventListener('toggle',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.ci)return;S.ui.ciOpen=S.ui.ciOpen||{};S.ui.ciOpen[el.dataset.ci]=el.open},true);
+{const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);const c=a&&ciOn(a)?ciCardHTML(a):'';return c?h.replace('<div class="pgmain">','<div class="pgmain">'+c):h}}
+/* revenus passifs : projection exacte au lieu de la moyenne des 3 derniers mois */
+EXT.passive.push((a,months,lines)=>{if(!ciOn(a))return;let C;try{C=ciCompute(a)}catch(e){return}if(!C||!(C.y12>0))return;
+  for(let m=0;m<12;m++)months[m].int+=C.y12/12;lines.push({type:'int',name:t('pi.cashInt',{a:a.name}),acc:a,amount:C.y12,months:[1,2,3,4,5,6,7,8,9,10,11,12],yield:C.rNow.r,src:'cash'})});
+/* alerte : versement du mois précédent absent ou différent du calcul */
+{const _wi=watchItems;watchItems=function(){const L=_wi();try{D().accounts.filter(ciOn).forEach(a=>{const C=ciCompute(a);if(!C)return;const td=today();const pm=ymAdd(td.slice(0,7),-1);
+  const m=C.miss.find(x=>x.ym===pm);if(m)L.push({lvl:'warn',ic:'coins',l:t('ci.wMiss',{a:a.name,m:monthT(pm)}),s:t('ci.wMissS',{v:ciM(m.cg,2)}),act:'acc',v:a.id,prio:5});
+  const r=C.rows.find(x=>x.per[0].slice(0,7)===pm&&x.st==='gap');if(r&&Math.abs(r.diff)>=0.02)L.push({lvl:'info',ic:'coins',l:t('ci.wGap',{a:a.name,m:monthT(pm)}),s:t('ci.wGapS',{c:ciM(r.cg,2),p:ciM(r.ref,2)}),act:'acc',v:a.id,prio:3})});L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}
 
 /* ================= V5.7.2 — garde-fous de cohérence =================
    1. Solde Finary aberrant : un saut brutal (≥ 1 000 € et plus de 3 fois l'ancien solde) n'est pas appliqué d'office ;

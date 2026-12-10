@@ -111,5 +111,5 @@ function dailyAcc(a){
     ${pts.length>1?chart({h:170,series:[{pts,c:'var(--k2)'}],xl:i=>dateT(pts[i].d,'short'),tip:i=>`<b>${esc(moneyT(pts[i].v,2))}</b><br>${esc(dateT(pts[i].d,'long'))}`}):''}<p class="note">${esc(t('dy.histS'))}</p></div>
     <div class="kpis k2" style="margin:0;align-content:start">${kpi(t('dy.in30'),`<span class="good">${money(inn,0)}</span>`)}${kpi(t('dy.out30'),money(out,0))}${kpi(t('dy.net30'),`<span class="${cls(inn-out)}">${moneyS(inn-out,0)}</span>`)}${kpi(t('dy.n30'),String(l30.length))}</div></div>`;
   S.ui.bAcc=a.id;let body='';try{body=_budV({embed:true})}finally{S.ui.bAcc=prev}
-  return head+body;
+  return head+(typeof ciCardHTML==='function'?ciCardHTML(a):'')+body;
 }

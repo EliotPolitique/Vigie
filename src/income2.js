@@ -51,7 +51,7 @@ EXT.ovl.piMonth=o=>{const m=o.m;const pi=passiveIncome();
   ${miss.length?`<p class="note" style="margin-top:8px">${esc(t('pi.mMiss',{n:miss.length}))} <button class="link" data-a="close">${esc(t('pi.complete'))}</button></p>`:''}
   <div class="sec-t" style="margin-top:16px"><h2>${esc(t('pi.mGotT',{m:monthT(ym)}))}</h2></div><div class="list">${got.map(r=>row(r.name,dateT(r.d)+' · '+(r.acc?r.acc.name:'—')+' · '+t('inc.'+r.type),r.v,'good')).join('')||`<p class="note">${esc(t('pi.noneGot'))}</p>`}</div>`}};
 /* intérêts versés sur un compte espèces rémunéré (ex. Trade Republic) : moyenne des 3 derniers mois, versés chaque mois */
-EXT.passive.push((a,months,lines)=>{if(accCls(a)!=='cash'||a.include===false)return;const from=dAdd(today(),-92);
+EXT.passive.push((a,months,lines)=>{if(accCls(a)!=='cash'||a.include===false)return;if(typeof ciOn==='function'&&ciOn(a))return;const from=dAdd(today(),-92);
   const L=receivedList(from,today()).filter(r=>r.acc&&r.acc.id===a.id&&r.type==='int');if(L.length<2)return;const y=sum(L.map(r=>r.v))/3*12;if(!(y>0))return;
   for(let m=0;m<12;m++)months[m].int+=y/12;lines.push({type:'int',name:t('pi.cashInt',{a:a.name}),acc:a,amount:y,months:[1,2,3,4,5,6,7,8,9,10,11,12],yield:null,src:'cash'})});
 

@@ -1000,3 +1000,6 @@ input,select,textarea{border-radius:7px}
 .lvsub{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:12.5px;color:var(--muted)}
 .lvd{margin-top:8px}.lvd summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:500}
 .lvt{min-width:0;font-size:12.5px}.lvt td,.lvt th{padding:6px 8px}.lvt td:first-child{min-width:0;white-space:nowrap}
+
+.civ table{font-size:12.5px}.civ th,.civ td{padding:6px 7px;white-space:nowrap}.cint .kpis .s{font-size:12px}
+@media (max-width:560px){.cint .cx{display:none}.cint .civ td,.cint .civ th{padding:6px 5px}}

@@ -36,7 +36,7 @@ function finInst(a,idx){const c=a.relationships&&a.relationships.institution_con
   return {name:inst?inst.attributes.name:'',logo:inst&&inst.attributes.logo_url,conn:conn?conn.attributes:null}}
 /* proposition de correspondance avec un compte Vigie existant */
 function finGuess(fa,info,used){
-  const type=finType(fa);const cls=(TYP[type]||{}).cls;const bank=norm(info.name).split(' ').filter(w=>w.length>2)[0]||'';
+  const type=/spiko/i.test(info.name||'')?'savingsOther':finType(fa);const cls=(TYP[type]||{}).cls;const bank=norm(info.name).split(' ').filter(w=>w.length>2)[0]||'';
   const fname=norm(fa.attributes.name||'');
   /* un compte dont le lien Finary a disparu (connexion refaite côté Finary) redevient candidat : pas de doublon */
   const cand=D().accounts.filter(a=>(!a.fid||(FIN.live&&!FIN.live.has(a.fid)))&&!used.has(a.id)&&(TYP[a.type]||{}).cls===cls&&(!(TYP[a.type]||{}).h===!(TYP[type]||{}).h));
@@ -75,7 +75,7 @@ async function finSync(opt){
     let created=0,linked=0;const first=!F.at;const withPos=[];
     /* 1er passage : correspondances, création des comptes, soldes (aucun appel réseau) */
     for(const fa of list){
-      const fid=fa.id;const info=finInst(fa,idx);const at=fa.attributes;const type=finType(fa);
+      const fid=fa.id;const info=finInst(fa,idx);const at=fa.attributes;/* V5.8.2 : Spiko = liquidités placées en fonds monétaire → épargne, pas compte-titres */const type=/spiko/i.test(info.name||'')?'savingsOther':finType(fa);
       (F.names=F.names||{})[fid]=(at.name||'')+(info.name?' · '+info.name:'');
       /* V5.8.1 : les « Comptes historiques archivés » de Finary (positions supprimées) ne sont jamais importés */
       if(finIsArch(at.name)){if(F.map[fid]!=='__skip')F.map[fid]='__skip';continue}

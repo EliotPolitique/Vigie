@@ -1,7 +1,7 @@
 /* ================= V4.3 — logos des établissements, actions et ETF =================
    Établissement → logo intégré ; titre → logo du titre (collection « logos ») puis de la société de gestion ; sinon monogramme ou icône du type. */
 const INST_DOM=[
- [/bourso/,'boursobank.com'],[/bforbank|bfor bank/,'bforbank.com'],[/trade ?republic/,'traderepublic.com'],[/fortuneo/,'fortuneo.fr'],[/revolut/,'revolut.com'],[/hello ?bank/,'hellobank.fr'],
+ [/bourso/,'boursobank.com'],[/bforbank|bfor bank/,'bforbank.com'],[/spiko/,'spiko.io'],[/trade ?republic/,'traderepublic.com'],[/fortuneo/,'fortuneo.fr'],[/revolut/,'revolut.com'],[/hello ?bank/,'hellobank.fr'],
  [/paypal/,'paypal.com'],[/credit cooperatif/,'credit-cooperatif.coop'],[/linxea/,'linxea.com'],[/binance/,'binance.com'],[/crypto\.?com/,'crypto.com'],
  [/bnp/,'mabanque.bnpparibas'],[/societe generale|\bsg\b/,'particuliers.sg.fr'],[/credit agricole/,'credit-agricole.fr'],[/\blcl\b/,'lcl.fr'],[/caisse d.?epargne/,'caisse-epargne.fr'],
  [/banque populaire/,'banquepopulaire.fr'],[/credit mutuel/,'creditmutuel.fr'],[/\bcic\b/,'cic.fr'],[/la banque postale|banque postale/,'labanquepostale.fr'],[/hsbc/,'hsbc.fr'],
@@ -24,7 +24,7 @@ const LGDB={map:new Map(),unsub:null};
 function startLogos(){const db=S.cap.db;if(!db||LGDB.unsub)return;try{LGDB.unsub=db.collection('logos').onSnapshot(snap=>{LGDB.map.clear();snap.docs.forEach(d=>{const v=(d.data()||{}).d;if(typeof v==='string'&&/^data:image\/(png|webp|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(v))LGDB.map.set(d.id.toUpperCase(),v)});if(S.phase==='app'&&!S.ui.ovl)render()},()=>{LGDB.unsub=null})}catch(e){LGDB.unsub=null}}
 {const _sb2=startBase;startBase=function(){_sb2();startLogos()}}
 const slugOf=d=>d.replace(/^(www\.|mabanque\.|particuliers\.|home\.)/,'').replace(/\.(com|fr|eu|coop|capital|co|saxo)$/,'').replace(/\./g,'-');
-const INST_SLUG={'boursobank.com':'boursobank','traderepublic.com':'traderepublic','credit-cooperatif.coop':'credit-cooperatif','labanquepostale.fr':'banque-postale','interactivebrokers.com':'interactive-brokers','home.saxo':'saxo','crypto.com':'crypto-com','particuliers.sg.fr':'societe-generale','creditmutuel.fr':'credit-mutuel','lapremierebrique.fr':'la-premiere-brique','sumeria.eu':'sumeria','amundi.fr':'amundi-ee','hellobank.fr':'hellobank','credit-agricole.fr':'credit-agricole'};
+const INST_SLUG={'spiko.io':'spiko','boursobank.com':'boursobank','traderepublic.com':'traderepublic','credit-cooperatif.coop':'credit-cooperatif','labanquepostale.fr':'banque-postale','interactivebrokers.com':'interactive-brokers','home.saxo':'saxo','crypto.com':'crypto-com','particuliers.sg.fr':'societe-generale','creditmutuel.fr':'credit-mutuel','lapremierebrique.fr':'la-premiere-brique','sumeria.eu':'sumeria','amundi.fr':'amundi-ee','hellobank.fr':'hellobank','credit-agricole.fr':'credit-agricole'};
 function instLogo(a){const d=instDomain(a);if(!d)return '';const k='bank-'+(INST_SLUG[d]||slugOf(d));return LOGOS[k]||''}
 function holdLogo(h){if(!h||h.kind==='crypto'||h.kind==='fe')return '';const isin=String(h.isin||'').toUpperCase();if(isin&&LGDB.map.has(isin))return LGDB.map.get(isin);
   const n=' '+norm(h.name||'')+' ';for(const [re,s] of ISSUERS)if(re.test(n))return LOGOS['iss-'+s]||'';return ''}

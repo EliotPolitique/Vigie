@@ -4492,7 +4492,12 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "ci.st.hist":"historique incomplet",
 "ci.k.chkHist":"les autres : historique incomplet (voir la vérification)",
 "ci.histL":"{n} mois entre {a} et {b} ne peuvent pas être vérifiés : ton solde reconstitué y passe sous zéro, donc des opérations manquent dans l'historique de Vigie (importe les relevés de cette période pour les vérifier).",
-"ci.th.paid":"Versé brut / net"
+"ci.th.paid":"Versé brut / net",
+"fa.done":"{n} comptes « historique archivé » de Finary retirés ({v})",
+"fa.doneS":"Ces comptes ne contenaient que des positions supprimées : ils gonflaient ton patrimoine. Ils ne seront plus importés.",
+"fa.t":"Comptes archivés de Finary retirés",
+"fa.p":"Le {d}, Vigie a retiré {n} comptes « Compte historique archivé » créés par Finary ({v} de positions supprimées, qui n'existent plus). L'historique des jours concernés a été corrigé, et ces comptes ne seront plus importés.",
+"fa.undo":"Annuler : remettre ces comptes"
 };
 
 I18N.en={
@@ -7201,7 +7206,12 @@ boot:'Opening your space…',noData:'No data yet',
 "ci.st.hist":"incomplete history",
 "ci.k.chkHist":"the others: incomplete history (see the check)",
 "ci.histL":"{n} months between {a} and {b} can't be checked: your rebuilt balance goes below zero there, so transactions are missing from Vigie's history (import the statements for that period to check them).",
-"ci.th.paid":"Paid gross / net"
+"ci.th.paid":"Paid gross / net",
+"fa.done":"{n} Finary “archived history” accounts removed ({v})",
+"fa.doneS":"These accounts only held deleted positions: they inflated your net worth. They won't be imported again.",
+"fa.t":"Finary archived accounts removed",
+"fa.p":"On {d}, Vigie removed {n} “archived history” accounts created by Finary ({v} of deleted positions that no longer exist). The history of the affected days was corrected, and these accounts won't be imported again.",
+"fa.undo":"Undo: restore these accounts"
 };
 
 I18N.es={
@@ -9910,7 +9920,12 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "ci.st.hist":"historial incompleto",
 "ci.k.chkHist":"los demás: historial incompleto (ver la verificación)",
 "ci.histL":"{n} meses entre {a} y {b} no se pueden verificar: tu saldo reconstruido cae por debajo de cero, así que faltan operaciones en el historial de Vigie (importa los extractos de ese periodo para verificarlos).",
-"ci.th.paid":"Abonado bruto / neto"
+"ci.th.paid":"Abonado bruto / neto",
+"fa.done":"{n} cuentas «historial archivado» de Finary eliminadas ({v})",
+"fa.doneS":"Estas cuentas solo contenían posiciones eliminadas: inflaban tu patrimonio. No se volverán a importar.",
+"fa.t":"Cuentas archivadas de Finary eliminadas",
+"fa.p":"El {d}, Vigie eliminó {n} cuentas «historial archivado» creadas por Finary ({v} en posiciones eliminadas que ya no existen). Se corrigió el historial de los días afectados y no se volverán a importar.",
+"fa.undo":"Deshacer: restaurar estas cuentas"
 };
 
 I18N.de={
@@ -12619,7 +12634,12 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "ci.st.hist":"Historie unvollständig",
 "ci.k.chkHist":"die übrigen: Historie unvollständig (siehe Prüfung)",
 "ci.histL":"{n} Monate zwischen {a} und {b} lassen sich nicht prüfen: Dein rekonstruierter Saldo fällt dort unter null, es fehlen also Buchungen in Vigies Historie (importiere die Auszüge dieses Zeitraums, um sie zu prüfen).",
-"ci.th.paid":"Gutgeschrieben brutto / netto"
+"ci.th.paid":"Gutgeschrieben brutto / netto",
+"fa.done":"{n} Finary-Konten „archivierte Historie“ entfernt ({v})",
+"fa.doneS":"Diese Konten enthielten nur gelöschte Positionen und blähten dein Vermögen auf. Sie werden nicht mehr importiert.",
+"fa.t":"Archivierte Finary-Konten entfernt",
+"fa.p":"Am {d} hat Vigie {n} von Finary angelegte Konten „archivierte Historie“ entfernt ({v} an gelöschten, nicht mehr existierenden Positionen). Die Historie der betroffenen Tage wurde korrigiert, und diese Konten werden nicht mehr importiert.",
+"fa.undo":"Rückgängig: Konten wiederherstellen"
 };
 
 I18N["it"]={
@@ -42726,6 +42746,8 @@ async function finSync(opt){
     for(const fa of list){
       const fid=fa.id;const info=finInst(fa,idx);const at=fa.attributes;const type=finType(fa);
       (F.names=F.names||{})[fid]=(at.name||'')+(info.name?' · '+info.name:'');
+      /* V5.8.1 : les « Comptes historiques archivés » de Finary (positions supprimées) ne sont jamais importés */
+      if(finIsArch(at.name)){if(F.map[fid]!=='__skip')F.map[fid]='__skip';continue}
       let map=F.map[fid];
       const hasValue=at.balance!=null&&Math.abs(finNum(at.balance))>0.004;
       /* V5.6.3 — un compte ignoré seulement parce qu'il était vide à sa première apparition (« __skip0 ») est réexaminé à chaque passage
@@ -46931,6 +46953,25 @@ function balBand(a){if(!a||!a.balAsk)return '';const B=a.balAsk;
 {const _wi=watchItems;watchItems=function(){const L=_wi();try{D().accounts.filter(a=>a.balAsk).forEach(a=>L.push({lvl:'warn',ic:'alert',l:t('br2.w',{a:a.name}),s:t('br2.ws',{r:moneyT(a.balAsk.R,2),h:moneyT(a.balAsk.H,2)}),act:'acc',v:a.id,prio:7}));L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}
 function balRollTick(){if(!S.data||S.demo||S.phase!=='app')return;try{if(balRoll()){save();if(!S.ui.ovl)render()}}catch(e){console.error(e)}}
 EXT.boot.push(d=>{setTimeout(balRollTick,6000);if(!window.__balRollIv)window.__balRollIv=setInterval(balRollTick,30000)});
+
+/* ---------- 4. comptes « historique archivé » créés par Finary ----------
+   Finary a ajouté le 13/12/2026 des dizaines de comptes « Compte historique archivé JJ.MM.AAAA » remplis de « Position supprimée » :
+   ce sont des vestiges de comptes fermés, pas de l'argent. Vigie ne les importe plus (finary.js) et retire ceux déjà créés,
+   en corrigeant les jours d'historique qu'ils ont gonflés. Une copie est gardée dans ST().finArch pour pouvoir annuler. */
+function finIsArch(n){return /^\s*compte\s+historique\s+archiv/i.test(String(n||''))}
+function finArchPurge(){const L=D().accounts.filter(a=>finIsArch(a.name)&&(a.fid||(a.holdings||[]).every(h=>/^position supprim/i.test(h.name||''))));if(!L.length)return 0;
+  const ids=new Set(L.map(a=>a.id));if(D().txs.some(x=>ids.has(x.acc))||(D().iops||[]).some(x=>ids.has(x.acc)))return 0;
+  const F=ST().finary||{};F.map=F.map||{};const byCls={};let tot=0;let from='9999';
+  L.forEach(a=>{const v=accValue(a)||0;const c=accCls(a);byCls[c]=(byCls[c]||0)+v;tot+=v;if(a.fid)F.map[a.fid]='__skip';const d0=(a.createdAt||a.fsync||today()).slice(0,10);if(d0<from)from=d0});
+  const bk=ST().finArch=ST().finArch||[];bk.unshift({at:new Date().toISOString(),n:L.length,v:r2(tot),from,acc:L});ST().finArch=bk.slice(0,1);
+  D().accounts=D().accounts.filter(a=>!ids.has(a.id));
+  /* historique : retirer la valeur fantôme des jours où ces comptes existaient */
+  (D().history||[]).forEach(h=>{if(h.d<from)return;h.nw=r2((h.nw||0)-tot);h.g=r2((h.g||0)-tot);for(const c in byCls){if(h[c]!=null)h[c]=r2(h[c]-byCls[c])}});
+  return L.length}
+EXT.A.finArchUndo=()=>{const b=(ST().finArch||[])[0];if(!b)return;const F=ST().finary||{};b.acc.forEach(a=>{if(!D().accounts.some(x=>x.id===a.id))D().accounts.push(a);if(a.fid&&F.map)F.map[a.fid]=a.id});ST().finArchKeep=true;ST().finArch.shift();save();render()};
+EXT.boot.push(d=>{setTimeout(()=>{if(S.data!==d||S.demo||ST().finArchKeep)return;try{const n=finArchPurge();if(n){save();try{pushNotif('info',t('fa.done',{n,v:moneyT((ST().finArch[0]||{}).v||0,0)}),t('fa.doneS'),'go','sources')}catch(e){}if(S.phase==='app'&&!S.ui.ovl)render()}}catch(e){console.error(e)}},4000)});
+{const _sv=EXT.V.sources;EXT.V.sources=function(){const h=_sv();const b=(ST().finArch||[])[0];if(!b)return h;
+  return `<div class="callout" style="margin:0 0 14px"><b>${esc(t('fa.t'))}</b><p style="margin:6px 0 10px">${esc(t('fa.p',{n:b.n,v:moneyT(b.v,0),d:dateT(b.at.slice(0,10))}))}</p><button class="btn ghost sm" data-a="finArchUndo">${esc(t('fa.undo'))}</button></div>`+h}}
 
 /* ================= état ================= */
 const S={data:null,real:null,demo:false,phase:'boot',cap:{sample:undefined,downloads:undefined},

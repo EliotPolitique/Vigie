@@ -2705,5 +2705,10 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "ci.st.hist":"historique incomplet",
 "ci.k.chkHist":"les autres : historique incomplet (voir la vérification)",
 "ci.histL":"{n} mois entre {a} et {b} ne peuvent pas être vérifiés : ton solde reconstitué y passe sous zéro, donc des opérations manquent dans l'historique de Vigie (importe les relevés de cette période pour les vérifier).",
-"ci.th.paid":"Versé brut / net"
+"ci.th.paid":"Versé brut / net",
+"fa.done":"{n} comptes « historique archivé » de Finary retirés ({v})",
+"fa.doneS":"Ces comptes ne contenaient que des positions supprimées : ils gonflaient ton patrimoine. Ils ne seront plus importés.",
+"fa.t":"Comptes archivés de Finary retirés",
+"fa.p":"Le {d}, Vigie a retiré {n} comptes « Compte historique archivé » créés par Finary ({v} de positions supprimées, qui n'existent plus). L'historique des jours concernés a été corrigé, et ces comptes ne seront plus importés.",
+"fa.undo":"Annuler : remettre ces comptes"
 };

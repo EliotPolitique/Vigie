@@ -2704,5 +2704,10 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "ci.st.hist":"Historie unvollständig",
 "ci.k.chkHist":"die übrigen: Historie unvollständig (siehe Prüfung)",
 "ci.histL":"{n} Monate zwischen {a} und {b} lassen sich nicht prüfen: Dein rekonstruierter Saldo fällt dort unter null, es fehlen also Buchungen in Vigies Historie (importiere die Auszüge dieses Zeitraums, um sie zu prüfen).",
-"ci.th.paid":"Gutgeschrieben brutto / netto"
+"ci.th.paid":"Gutgeschrieben brutto / netto",
+"fa.done":"{n} Finary-Konten „archivierte Historie“ entfernt ({v})",
+"fa.doneS":"Diese Konten enthielten nur gelöschte Positionen und blähten dein Vermögen auf. Sie werden nicht mehr importiert.",
+"fa.t":"Archivierte Finary-Konten entfernt",
+"fa.p":"Am {d} hat Vigie {n} von Finary angelegte Konten „archivierte Historie“ entfernt ({v} an gelöschten, nicht mehr existierenden Positionen). Die Historie der betroffenen Tage wurde korrigiert, und diese Konten werden nicht mehr importiert.",
+"fa.undo":"Rückgängig: Konten wiederherstellen"
 };

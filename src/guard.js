@@ -64,3 +64,22 @@ function balBand(a){if(!a||!a.balAsk)return '';const B=a.balAsk;
 {const _wi=watchItems;watchItems=function(){const L=_wi();try{D().accounts.filter(a=>a.balAsk).forEach(a=>L.push({lvl:'warn',ic:'alert',l:t('br2.w',{a:a.name}),s:t('br2.ws',{r:moneyT(a.balAsk.R,2),h:moneyT(a.balAsk.H,2)}),act:'acc',v:a.id,prio:7}));L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}
 function balRollTick(){if(!S.data||S.demo||S.phase!=='app')return;try{if(balRoll()){save();if(!S.ui.ovl)render()}}catch(e){console.error(e)}}
 EXT.boot.push(d=>{setTimeout(balRollTick,6000);if(!window.__balRollIv)window.__balRollIv=setInterval(balRollTick,30000)});
+
+/* ---------- 4. comptes « historique archivé » créés par Finary ----------
+   Finary a ajouté le 13/12/2026 des dizaines de comptes « Compte historique archivé JJ.MM.AAAA » remplis de « Position supprimée » :
+   ce sont des vestiges de comptes fermés, pas de l'argent. Vigie ne les importe plus (finary.js) et retire ceux déjà créés,
+   en corrigeant les jours d'historique qu'ils ont gonflés. Une copie est gardée dans ST().finArch pour pouvoir annuler. */
+function finIsArch(n){return /^\s*compte\s+historique\s+archiv/i.test(String(n||''))}
+function finArchPurge(){const L=D().accounts.filter(a=>finIsArch(a.name)&&(a.fid||(a.holdings||[]).every(h=>/^position supprim/i.test(h.name||''))));if(!L.length)return 0;
+  const ids=new Set(L.map(a=>a.id));if(D().txs.some(x=>ids.has(x.acc))||(D().iops||[]).some(x=>ids.has(x.acc)))return 0;
+  const F=ST().finary||{};F.map=F.map||{};const byCls={};let tot=0;let from='9999';
+  L.forEach(a=>{const v=accValue(a)||0;const c=accCls(a);byCls[c]=(byCls[c]||0)+v;tot+=v;if(a.fid)F.map[a.fid]='__skip';const d0=(a.createdAt||a.fsync||today()).slice(0,10);if(d0<from)from=d0});
+  const bk=ST().finArch=ST().finArch||[];bk.unshift({at:new Date().toISOString(),n:L.length,v:r2(tot),from,acc:L});ST().finArch=bk.slice(0,1);
+  D().accounts=D().accounts.filter(a=>!ids.has(a.id));
+  /* historique : retirer la valeur fantôme des jours où ces comptes existaient */
+  (D().history||[]).forEach(h=>{if(h.d<from)return;h.nw=r2((h.nw||0)-tot);h.g=r2((h.g||0)-tot);for(const c in byCls){if(h[c]!=null)h[c]=r2(h[c]-byCls[c])}});
+  return L.length}
+EXT.A.finArchUndo=()=>{const b=(ST().finArch||[])[0];if(!b)return;const F=ST().finary||{};b.acc.forEach(a=>{if(!D().accounts.some(x=>x.id===a.id))D().accounts.push(a);if(a.fid&&F.map)F.map[a.fid]=a.id});ST().finArchKeep=true;ST().finArch.shift();save();render()};
+EXT.boot.push(d=>{setTimeout(()=>{if(S.data!==d||S.demo||ST().finArchKeep)return;try{const n=finArchPurge();if(n){save();try{pushNotif('info',t('fa.done',{n,v:moneyT((ST().finArch[0]||{}).v||0,0)}),t('fa.doneS'),'go','sources')}catch(e){}if(S.phase==='app'&&!S.ui.ovl)render()}}catch(e){console.error(e)}},4000)});
+{const _sv=EXT.V.sources;EXT.V.sources=function(){const h=_sv();const b=(ST().finArch||[])[0];if(!b)return h;
+  return `<div class="callout" style="margin:0 0 14px"><b>${esc(t('fa.t'))}</b><p style="margin:6px 0 10px">${esc(t('fa.p',{n:b.n,v:moneyT(b.v,0),d:dateT(b.at.slice(0,10))}))}</p><button class="btn ghost sm" data-a="finArchUndo">${esc(t('fa.undo'))}</button></div>`+h}}

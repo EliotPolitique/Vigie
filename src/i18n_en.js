@@ -2704,5 +2704,10 @@ boot:'Opening your space…',noData:'No data yet',
 "ci.st.hist":"incomplete history",
 "ci.k.chkHist":"the others: incomplete history (see the check)",
 "ci.histL":"{n} months between {a} and {b} can't be checked: your rebuilt balance goes below zero there, so transactions are missing from Vigie's history (import the statements for that period to check them).",
-"ci.th.paid":"Paid gross / net"
+"ci.th.paid":"Paid gross / net",
+"fa.done":"{n} Finary “archived history” accounts removed ({v})",
+"fa.doneS":"These accounts only held deleted positions: they inflated your net worth. They won't be imported again.",
+"fa.t":"Finary archived accounts removed",
+"fa.p":"On {d}, Vigie removed {n} “archived history” accounts created by Finary ({v} of deleted positions that no longer exist). The history of the affected days was corrected, and these accounts won't be imported again.",
+"fa.undo":"Undo: restore these accounts"
 };

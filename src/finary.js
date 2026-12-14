@@ -77,6 +77,8 @@ async function finSync(opt){
     for(const fa of list){
       const fid=fa.id;const info=finInst(fa,idx);const at=fa.attributes;const type=finType(fa);
       (F.names=F.names||{})[fid]=(at.name||'')+(info.name?' · '+info.name:'');
+      /* V5.8.1 : les « Comptes historiques archivés » de Finary (positions supprimées) ne sont jamais importés */
+      if(finIsArch(at.name)){if(F.map[fid]!=='__skip')F.map[fid]='__skip';continue}
       let map=F.map[fid];
       const hasValue=at.balance!=null&&Math.abs(finNum(at.balance))>0.004;
       /* V5.6.3 — un compte ignoré seulement parce qu'il était vide à sa première apparition (« __skip0 ») est réexaminé à chaque passage

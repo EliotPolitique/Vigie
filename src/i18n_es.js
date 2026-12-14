@@ -2704,5 +2704,10 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "ci.st.hist":"historial incompleto",
 "ci.k.chkHist":"los demás: historial incompleto (ver la verificación)",
 "ci.histL":"{n} meses entre {a} y {b} no se pueden verificar: tu saldo reconstruido cae por debajo de cero, así que faltan operaciones en el historial de Vigie (importa los extractos de ese periodo para verificarlos).",
-"ci.th.paid":"Abonado bruto / neto"
+"ci.th.paid":"Abonado bruto / neto",
+"fa.done":"{n} cuentas «historial archivado» de Finary eliminadas ({v})",
+"fa.doneS":"Estas cuentas solo contenían posiciones eliminadas: inflaban tu patrimonio. No se volverán a importar.",
+"fa.t":"Cuentas archivadas de Finary eliminadas",
+"fa.p":"El {d}, Vigie eliminó {n} cuentas «historial archivado» creadas por Finary ({v} en posiciones eliminadas que ya no existen). Se corrigió el historial de los días afectados y no se volverán a importar.",
+"fa.undo":"Deshacer: restaurar estas cuentas"
 };

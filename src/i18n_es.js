@@ -2748,5 +2748,7 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "spk.due.over":"Depósito de {a} del {d}: debería haberse validado el {v} antes de las {h}. Mira en Spiko; si está validado, pon su fila en «Liquidado».",
 "spk.due.late":"Depósito de {a} del {d}: sigue en curso, con retraso incluso para una transferencia SEPA estándar (previsto el {v}). Comprueba en Spiko que llegó.",
 "spk.dueS":"{p}: recibido antes de las {c} → tramitado el mismo día hábil, si no el siguiente; validado antes de las {h}.",
-"spk.w.late":"{a}: un depósito Spiko tarda en validarse"
+"spk.w.late":"{a}: un depósito Spiko tarda en validarse",
+"spk.rate.sheet":"Rendimiento usado: {v} % (rendimiento Spiko de los últimos 31 días, neto de comisiones, anotado el {d}).",
+"spk.rate.nav":"Rendimiento usado: {v} % anual, calculado con el valor liquidativo anotado ({n} días hasta el {d}). Para la cifra exacta de Spiko, anótala en la columna de tasa observada."
 };

@@ -2748,5 +2748,7 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "spk.due.over":"Einzahlung von {a} vom {d}: Sie hätte am {v} vor {h} bestätigt sein sollen. Prüfe Spiko; falls bestätigt, Zeile auf „Abgewickelt“ setzen.",
 "spk.due.late":"Einzahlung von {a} vom {d}: noch offen, selbst für eine SEPA-Standardüberweisung verspätet (erwartet {v}). Prüfe in Spiko den Eingang.",
 "spk.dueS":"{p}: vor {c} eingegangen → am selben Werktag verarbeitet, sonst am nächsten; bestätigt vor {h}.",
-"spk.w.late":"{a}: eine Spiko-Einzahlung ist verspätet"
+"spk.w.late":"{a}: eine Spiko-Einzahlung ist verspätet",
+"spk.rate.sheet":"Verwendete Rendite: {v} % (Spiko-Rendite der letzten 31 Tage, nach Kosten, erfasst am {d}).",
+"spk.rate.nav":"Verwendete Rendite: {v} % p. a., berechnet aus dem erfassten NAV ({n} Tage bis {d}). Für den genauen Spiko-Wert trage ihn in die Spalte „beobachteter Jahreszins“ ein."
 };

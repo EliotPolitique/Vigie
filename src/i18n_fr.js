@@ -2749,5 +2749,7 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "spk.due.over":"Dépôt de {a} du {d} : il aurait dû être validé le {v} avant {h}. Regarde dans Spiko ; s'il est validé, passe sa ligne du Journal à « Réglé ».",
 "spk.due.late":"Dépôt de {a} du {d} : toujours en cours, en retard même pour un virement SEPA standard (validation attendue le {v}). Vérifie dans Spiko qu'il a bien été reçu.",
 "spk.dueS":"{p} : reçu avant {c} → pris en compte le jour ouvré même, sinon le suivant ; validé avant {h}.",
-"spk.w.late":"{a} : un dépôt Spiko tarde à être validé"
+"spk.w.late":"{a} : un dépôt Spiko tarde à être validé",
+"spk.rate.sheet":"Rendement retenu : {v} % (rendement Spiko des 31 derniers jours, net de frais, relevé le {d} dans ton Suivi).",
+"spk.rate.nav":"Rendement retenu : {v} % par an, calculé sur l'évolution de la valeur liquidative relevée dans ton Suivi ({n} jours jusqu'au {d}). Pour le chiffre exact de Spiko, note son rendement dans la colonne « Taux annualisé observé »."
 };

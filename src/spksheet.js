@@ -12,7 +12,7 @@
 const SPK_FLOW={depot:1,retrait:-1,virementinternesortant:-1,virementinterneentrant:1,echangedefonds:0,interets:0};
 async function spkParse(B){
   const C=await xlSheet(B,k=>k==='comptes'),J=await xlSheet(B,k=>k==='journal'),V=await xlSheet(B,k=>k==='suivi');
-  if(!C&&!J&&!V)return null;const acc={},ops=[],sv={};
+  if(!C&&!J&&!V)return null;const acc={},ops=[],sv={},navs=[];let rt=null;
   const A=n=>{const k=gsyK(n);return acc[k]=acc[k]||{k,n,st:'',inv:NaN,pend:NaN,val:NaN,int:NaN,d:null}};
   if(C){const H=gsyHdr(C.rows,['nom','statut']);if(H){const c=k=>H.m[k];
     for(let i=H.i+1;i<C.rows.length;i++){const r=C.rows[i]||[];const n=String(r[c('nom')]??'').trim();if(!n)continue;const x=A(n);
@@ -21,14 +21,14 @@ async function spkParse(B){
     for(let i=H.i+1;i<J.rows.length;i++){const r=J.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const ty=gsyK(r[c('typedoperation')]||'');const a=Math.abs(xNum(r[c('montant')]));
       if(!d||!n||!ty||!isFinite(a)||!(ty in SPK_FLOW))continue;const st=gsyK(r[c('statut')]||'');if(/^annul|^rejet|^echou/.test(st))continue;
       ops.push({d,n,k:gsyK(n),ty,a,fund:String(r[c('fonds')]??'').trim(),f:SPK_FLOW[ty]*a,st:/^regl/.test(st)?'ok':'pend',ref:String(r[c('referencespiko')]??'').trim(),i})}}}
-  if(V){const H=gsyHdr(V.rows,['date','compte','valeur']);if(H){const c=k=>H.m[k];
-    for(let i=H.i+1;i<V.rows.length;i++){const r=V.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const v=xNum(r[c('valeur')]);if(!d||!n||!isFinite(v))continue;
+  if(V){const H=gsyHdr(V.rows,['date','compte','valeur']);if(H){const c=k=>H.m[k];const tc=Object.keys(H.m).find(k=>/^(taux|rendement)/.test(k));
+    for(let i=H.i+1;i<V.rows.length;i++){const r=V.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const v=xNum(r[c('valeur')]);const nv=xNum(r[c('valeurliquidative')]);if(d&&isFinite(nv)&&nv>0)navs.push({d,nav:nv});const tx=tc?xNum(r[H.m[tc]]):NaN;if(d&&isFinite(tx)&&tx!==0&&(!rt||rt.d<=d))rt={d,v:Math.abs(tx)<0.5?tx*100:tx};if(!d||!n||!isFinite(v))continue;
       const k=gsyK(n);if(!sv[k]||sv[k].d<=d)sv[k]={d,n,v,q:xNum(r[c('nbdeparts')]),nav:xNum(r[c('valeurliquidative')]),int:xNum(r[c('interetscumules')])}}}}
   /* si l'onglet Comptes n'a pas ses colonnes calculées, on les refait à partir du Suivi et du Journal */
   Object.values(sv).forEach(s=>{const x=A(s.n);if(!isFinite(x.val)){x.val=s.v;x.d=s.d}if(!isFinite(x.int)&&isFinite(s.int))x.int=s.int;x.nav=s.nav;x.q=s.q;x.sd=s.d});
   ops.forEach(o=>{const x=A(o.n);x._p=(x._p||0)+(o.st==='pend'?o.f:0);x._i=(x._i||0)+(o.st==='ok'?o.f:0)});
   Object.values(acc).forEach(x=>{if(!isFinite(x.pend))x.pend=x._p||0;if(!isFinite(x.inv))x.inv=x._i||0;if(!isFinite(x.val))x.val=0;x.tot=r2((x.val||0)+(x.pend||0));x.arch=/^archiv|^clos|^ferm/.test(x.st)});
-  return {acc:Object.values(acc),ops}}
+  return {acc:Object.values(acc),ops,rt,navs}}
 GSY_PARSE.spk=spkParse;
 /* V5.9.1 — délais de traitement Spiko (centre d'aide Spiko, « Effectuer un dépôt par virement bancaire », lu le 15/12/2026) :
    un virement reçu avant l'heure limite est pris en compte le jour ouvré même (sinon le suivant, et il reste « En cours »),
@@ -73,7 +73,8 @@ function spkApply(R,rep){const g=gsyCfg();const mode=spkMode();const grp={};
     else if(spkStale(a)){bal=C.S;st=a.fid?'fb':'solo'}
     else{const fv=isFinite(+a.fval)?+a.fval:b0;J=spkJudge(a,fv,C);if(!isFinite(+a.fval))J.settled=false;st=J.st;bal=J.bal}
     if(Math.abs(bal-b0)>=0.005){a.balance=r2(bal);a.balAt=today();a.updatedAt=today()}
-    a.spk={st,S:C.S,Sv:C.Sv,Sp:C.Sp,I:C.I,d:C.d,n:C.n,fv:isFinite(+a.fval)?+a.fval:null,tol:J?r2(J.tol):null,settled:!!(J&&J.settled),at:today()};
+    const RT=spkRate(R);if(RT&&Math.abs((+a.rate||0)-RT.v)>=0.005){a.rate=RT.v;a.updatedAt=today()}
+    a.spk={rt:RT,st,S:C.S,Sv:C.Sv,Sp:C.Sp,I:C.I,d:C.d,n:C.n,fv:isFinite(+a.fval)?+a.fval:null,tol:J?r2(J.tol):null,settled:!!(J&&J.settled),at:today()};
     rep.liv.push({n:a.name,b0,b1:+a.balance||0,tx:added})});
   /* comptes Spiko qui ne sont plus rattachés : on retire le contrôle */
   D().accounts.forEach(a=>{if(a.spk&&!grp[a.id])delete a.spk})}
@@ -102,10 +103,18 @@ function spkExtra(){const R=GSY.res.spk;const g=gsyCfg();const mode=spkMode();
 /* V5.9.2 — l'interface Spiko (et donc Finary) affiche déjà le dépôt « En cours » dans le solde : tant que l'heure de validation
    n'est pas passée, un solde Finary égal à valeur + en cours ne prouve pas que le dépôt est réglé → pas de suggestion « Réglé » trop tôt. */
 function spkSetNow(a){const s=a&&a.spk;if(!s||!s.settled)return false;const P=(GSY.res.spk&&GSY.res.spk.ops||[]).filter(o=>o.st==='pend'&&o.f>0&&(s.n||[]).includes(o.n));return !P.length||P.some(o=>spkDue(o).st!=='wait')}
+
+/* V5.9.3 — rendement : Spiko affiche le rendement annualisé des 31 derniers jours, net de frais, recalculé chaque jour.
+   Vigie prend la dernière valeur de la colonne « Taux annualisé observé » du Suivi ; à défaut, il le recalcule à partir
+   de deux valeurs liquidatives relevées à au moins 7 jours d'écart (la paire la plus proche de 31 jours) : (VL1 ÷ VL0)^(365 ÷ jours) − 1. */
+function spkRate(R){if(R.rt&&isFinite(R.rt.v)){const x=Math.abs(R.rt.v)<0.5?R.rt.v*100:R.rt.v;return {v:+x.toFixed(2),src:'sheet',d:R.rt.d}}
+  const by={};(R.navs||[]).forEach(x=>{by[x.d]=x.nav});const L=Object.entries(by).sort((x,y)=>x[0].localeCompare(y[0]));if(L.length<2)return null;
+  const [d1,n1]=L[L.length-1];let best=null;L.slice(0,-1).forEach(([d0,n0])=>{const j=daysBetween(d0,d1);if(j>=7&&(!best||Math.abs(j-31)<Math.abs(best.j-31)))best={d0,n0,j}});
+  if(!best||!(best.n0>0))return null;const v=(Math.pow(n1/best.n0,365/best.j)-1)*100;return isFinite(v)?{v:+v.toFixed(2),src:'nav',d:d1,days:best.j}:null}
 function spkMsg(a){const s=a.spk;if(!s)return '';const M=v=>moneyT(v,2);
   const L=s.st==='ok'?t('spk.m.ok',{a:a.name,v:M(s.fv!=null?s.fv:a.balance)}):s.st==='pend'?t('spk.m.pend',{a:a.name,f:M(s.fv||0),p:M(s.Sp),v:M(a.balance)}):s.st==='gap'?t('spk.m.gap',{a:a.name,f:M(s.fv||0),s:M(s.S),g:moneyT(Math.abs((s.fv||0)-s.S),2)}):s.st==='fb'?t('spk.m.fb',{a:a.name,v:M(s.S)}):s.st==='solo'?t('spk.m.solo',{a:a.name,v:M(s.S)}):t('spk.m.sheetS',{a:a.name,v:M(s.S)});
   const P=(GSY.res.spk&&GSY.res.spk.ops||[]).filter(o=>o.st==='pend'&&o.f>0&&(s.n||[]).includes(o.n));
-  return `<b>${esc(t('spk.ctlT'))}</b> ${spkPill(a)}<p style="margin:6px 0 0">${esc(L)}${spkSetNow(a)?' '+esc(t('spk.settled')):''}</p>${P.map(o=>`<p class="note" style="margin:4px 0 0">${esc(spkDueT(o))}</p>`).join('')}`}
+  return `<b>${esc(t('spk.ctlT'))}</b> ${spkPill(a)}<p style="margin:6px 0 0">${esc(L)}${spkSetNow(a)?' '+esc(t('spk.settled')):''}</p>${s.rt?`<p class="note" style="margin:4px 0 0">${esc(t('spk.rate.'+s.rt.src,{v:numT(s.rt.v,2),d:dateT(s.rt.d,'short'),n:s.rt.days||''}))}</p>`:''}${P.map(o=>`<p class="note" style="margin:4px 0 0">${esc(spkDueT(o))}</p>`).join('')}`}
 {const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);if(!a||!a.spk)return h;return h.replace('<div class="pgmain">','<div class="pgmain"><div class="callout" style="margin:0 0 14px">'+spkMsg(a)+'</div>')}}
 {const _wi=watchItems;watchItems=function(){const L=_wi();try{if(gsyCfg().files.spk)D().accounts.filter(a=>a.spk).forEach(a=>{const s=a.spk;
   if(s.st==='gap')L.push({lvl:'warn',ic:'alert',l:t('spk.w.gap',{a:a.name}),s:t('spk.w.gapS',{f:moneyT(s.fv||0,2),s:moneyT(s.S,2)}),act:'acc',v:a.id,prio:7});

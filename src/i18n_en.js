@@ -2748,5 +2748,7 @@ boot:'Opening your space…',noData:'No data yet',
 "spk.due.over":"{a} deposit of {d}: it should have settled on {v} before {h}. Check Spiko; if settled, set its Journal row to “Settled”.",
 "spk.due.late":"{a} deposit of {d}: still pending, late even for a standard SEPA transfer (expected {v}). Check in Spiko that it arrived.",
 "spk.dueS":"{p}: received before {c} → processed the same business day, otherwise the next; settled before {h}.",
-"spk.w.late":"{a}: a Spiko deposit is late to settle"
+"spk.w.late":"{a}: a Spiko deposit is late to settle",
+"spk.rate.sheet":"Yield used: {v}% (Spiko's last-31-day yield, net of fees, recorded on {d} in your tracking tab).",
+"spk.rate.nav":"Yield used: {v}% a year, computed from the NAV recorded in your tracking tab ({n} days to {d}). For Spiko's exact figure, enter it in the “observed annual rate” column."
 };

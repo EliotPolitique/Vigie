@@ -33,7 +33,9 @@ GSY_PARSE.spk=spkParse;
 /* V5.9.1 — délais de traitement Spiko (centre d'aide Spiko, « Effectuer un dépôt par virement bancaire », lu le 15/12/2026) :
    un virement reçu avant l'heure limite est pris en compte le jour ouvré même (sinon le suivant, et il reste « En cours »),
    puis validé avant l'heure indiquée. Virement SEPA standard : 0 à 2 jours ouvrés avant réception. Jours ouvrés : calendrier TARGET. */
-const SPK_CUT=[{re:/smart ?cash/,cut:'15 h',val:'19 h',d:0,l:'Spiko Smart Cash'},{re:/cash ?(and |et |& ?)?carry/,cut:'11 h',val:'19 h',d:1,l:'Spiko Cash & Carry'},{re:/dollar|usd|pound|gbp|sterling/,cut:'11 h 30',val:'19 h',d:0,l:'Spiko bons du Trésor Dollar / Pound'},{re:/./,cut:'11 h 30',val:'14 h',d:0,l:'Spiko bons du Trésor Euro'}];
+/* V5.9.5 — « Spiko Euro » (parts eurSAFO, fonds Spiko Amundi Overnight Swap) = produit Spiko Smart Cash, confirmé par la fiche produit
+   Spiko (capture d'Eliot du 15/12/2026) : déposé avant 15 h un jour ouvré → validé le jour même avant 19 h, rapporte dès le jour ouvré suivant. */
+const SPK_CUT=[{re:/smart ?cash|spiko euro|safo|overnight swap/,cut:'15 h',val:'19 h',d:0,e:1,l:'Spiko Smart Cash'},{re:/cash ?(and |et |& ?)?carry/,cut:'11 h',val:'19 h',d:1,l:'Spiko Cash & Carry'},{re:/dollar|usd|pound|gbp|sterling/,cut:'11 h 30',val:'19 h',d:0,l:'Spiko bons du Trésor Dollar / Pound'},{re:/bons du tresor|t ?bills|tresor euro/,cut:'11 h 30',val:'14 h',d:0,l:'Spiko bons du Trésor Euro'},{re:/./,cut:'15 h',val:'19 h',d:0,e:1,l:'Spiko Smart Cash'}];
 const spkCut=f=>SPK_CUT.find(x=>x.re.test(norm(f||'euro')))||SPK_CUT[SPK_CUT.length-1];
 function spkEaster(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0')}
 function spkBiz(d){const w=new Date(d+'T12:00:00Z').getUTCDay();if(w===0||w===6)return false;const y=+d.slice(0,4),md=d.slice(5),E=spkEaster(y);return !['01-01','05-01','12-25','12-26'].includes(md)&&d!==dAdd(E,-2)&&d!==dAdd(E,1)}
@@ -41,7 +43,7 @@ function spkAddBiz(d,n){let x=d;while(n>0){x=dAdd(x,1);if(spkBiz(x))n--}return x
 /* au plus tard : reçu après l'heure limite → pris en compte le jour ouvré suivant ; en retard au-delà de 2 jours ouvrés de plus (virement SEPA standard) */
 function spkDue(o){const C=spkCut(o.fund);const due=spkAddBiz(o.d,1+C.d);const late=spkAddBiz(due,2);const now=new Date();const hm=now.getHours()*60+now.getMinutes();const vm=C.val==='14 h'?840:1140;const td=today();
   return {C,due,late,st:td>late||(td===late&&hm>=vm)?'late':td>due||(td===due&&hm>=vm)?'over':'wait'}}
-function spkDueT(o){const D=spkDue(o);return t('spk.due.'+D.st,{a:moneyT(o.a,2),d:dateT(o.d,'short'),v:dateT(D.due,'short'),h:D.C.val,c:D.C.cut})}
+function spkDueT(o){const D=spkDue(o);return t('spk.due.'+D.st,{a:moneyT(o.a,2),d:dateT(o.d,'short'),v:dateT(D.due,'short'),h:D.C.val,c:D.C.cut})+(D.C.e&&D.st!=='late'?' '+t('spk.earn',{d:dateT(spkAddBiz(D.due,D.C.e),'short')}):'')}
 
 function spkMode(){return gsyCfg().spkMode==='sheet'?'sheet':'check'}
 const spkIs=a=>/spiko/i.test((a.inst||'')+' '+(a.name||''));

@@ -2767,5 +2767,6 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "spk.sp.parts":"{q} participaciones",
 "spk.sp.mon":"Intereses por mes",
 "spk.sp.monS":"última lectura el {d}",
-"spk.sp.n":"Intereses capitalizados = columna «Intereses acumulados» de tu hoja, al céntimo. Spiko no paga nada en tu banco: los intereses suben el valor de tus participaciones. Cuentan en Ingresos pasivos y solo tributan al reembolso."
+"spk.sp.n":"Intereses capitalizados = columna «Intereses acumulados» de tu hoja, al céntimo. Spiko no paga nada en tu banco: los intereses suben el valor de tus participaciones. Cuentan en Ingresos pasivos y solo tributan al reembolso.",
+"spk.earn":"Empieza a rendir el {d}."
 };

@@ -2767,5 +2767,6 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "spk.sp.parts":"{q} Anteile",
 "spk.sp.mon":"Zinsen pro Monat",
 "spk.sp.monS":"letzte Erfassung {d}",
-"spk.sp.n":"Thesaurierte Zinsen = Spalte „kumulierte Zinsen“ deines Blatts, auf den Cent. Spiko zahlt nichts aus: Die Zinsen erhöhen den Anteilswert. Sie zählen im passiven Einkommen und werden erst beim Verkauf besteuert."
+"spk.sp.n":"Thesaurierte Zinsen = Spalte „kumulierte Zinsen“ deines Blatts, auf den Cent. Spiko zahlt nichts aus: Die Zinsen erhöhen den Anteilswert. Sie zählen im passiven Einkommen und werden erst beim Verkauf besteuert.",
+"spk.earn":"Er bringt ab dem {d} Zinsen."
 };

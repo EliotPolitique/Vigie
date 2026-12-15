@@ -2767,5 +2767,6 @@ boot:'Opening your space…',noData:'No data yet',
 "spk.sp.parts":"{q} units",
 "spk.sp.mon":"Interest by month",
 "spk.sp.monS":"last reading {d}",
-"spk.sp.n":"Accumulated interest = the “accumulated interest” column of your sheet (Accounts tab), to the cent. Spiko pays nothing out: interest raises the value of your units. It counts in Passive income (month by month) and is only taxed when units are redeemed."
+"spk.sp.n":"Accumulated interest = the “accumulated interest” column of your sheet (Accounts tab), to the cent. Spiko pays nothing out: interest raises the value of your units. It counts in Passive income (month by month) and is only taxed when units are redeemed.",
+"spk.earn":"It starts earning on {d}."
 };

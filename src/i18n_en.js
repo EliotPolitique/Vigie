@@ -2743,5 +2743,10 @@ boot:'Opening your space…',noData:'No data yet',
 "spk.w.gapS":"Finary {f} · sheet {s}",
 "spk.w.fb":"{a}: your Spiko sheet is standing in for Finary",
 "spk.w.fbS":"Balance used {v}",
-"spk.w.set":"{a}: a deposit may be settled"
+"spk.w.set":"{a}: a deposit may be settled",
+"spk.due.wait":"{a} deposit of {d}: settlement expected by {v} before {h} at the latest.",
+"spk.due.over":"{a} deposit of {d}: it should have settled on {v} before {h}. Check Spiko; if settled, set its Journal row to “Settled”.",
+"spk.due.late":"{a} deposit of {d}: still pending, late even for a standard SEPA transfer (expected {v}). Check in Spiko that it arrived.",
+"spk.dueS":"{p}: received before {c} → processed the same business day, otherwise the next; settled before {h}.",
+"spk.w.late":"{a}: a Spiko deposit is late to settle"
 };

@@ -2743,5 +2743,10 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "spk.w.gapS":"Finary {f} · Blatt {s}",
 "spk.w.fb":"{a}: dein Spiko-Blatt ersetzt Finary",
 "spk.w.fbS":"Verwendeter Saldo {v}",
-"spk.w.set":"{a}: eine Einzahlung ist evtl. abgewickelt"
+"spk.w.set":"{a}: eine Einzahlung ist evtl. abgewickelt",
+"spk.due.wait":"Einzahlung von {a} vom {d}: Bestätigung spätestens am {v} vor {h} erwartet.",
+"spk.due.over":"Einzahlung von {a} vom {d}: Sie hätte am {v} vor {h} bestätigt sein sollen. Prüfe Spiko; falls bestätigt, Zeile auf „Abgewickelt“ setzen.",
+"spk.due.late":"Einzahlung von {a} vom {d}: noch offen, selbst für eine SEPA-Standardüberweisung verspätet (erwartet {v}). Prüfe in Spiko den Eingang.",
+"spk.dueS":"{p}: vor {c} eingegangen → am selben Werktag verarbeitet, sonst am nächsten; bestätigt vor {h}.",
+"spk.w.late":"{a}: eine Spiko-Einzahlung ist verspätet"
 };

@@ -20,7 +20,7 @@ async function spkParse(B){
   if(J){const H=gsyHdr(J.rows,['date','compte','typedoperation','montant']);if(H){const c=k=>H.m[k];
     for(let i=H.i+1;i<J.rows.length;i++){const r=J.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const ty=gsyK(r[c('typedoperation')]||'');const a=Math.abs(xNum(r[c('montant')]));
       if(!d||!n||!ty||!isFinite(a)||!(ty in SPK_FLOW))continue;const st=gsyK(r[c('statut')]||'');if(/^annul|^rejet|^echou/.test(st))continue;
-      ops.push({d,n,k:gsyK(n),ty,a,f:SPK_FLOW[ty]*a,st:/^regl/.test(st)?'ok':'pend',ref:String(r[c('referencespiko')]??'').trim(),i})}}}
+      ops.push({d,n,k:gsyK(n),ty,a,fund:String(r[c('fonds')]??'').trim(),f:SPK_FLOW[ty]*a,st:/^regl/.test(st)?'ok':'pend',ref:String(r[c('referencespiko')]??'').trim(),i})}}}
   if(V){const H=gsyHdr(V.rows,['date','compte','valeur']);if(H){const c=k=>H.m[k];
     for(let i=H.i+1;i<V.rows.length;i++){const r=V.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const v=xNum(r[c('valeur')]);if(!d||!n||!isFinite(v))continue;
       const k=gsyK(n);if(!sv[k]||sv[k].d<=d)sv[k]={d,n,v,q:xNum(r[c('nbdeparts')]),nav:xNum(r[c('valeurliquidative')]),int:xNum(r[c('interetscumules')])}}}}
@@ -30,6 +30,19 @@ async function spkParse(B){
   Object.values(acc).forEach(x=>{if(!isFinite(x.pend))x.pend=x._p||0;if(!isFinite(x.inv))x.inv=x._i||0;if(!isFinite(x.val))x.val=0;x.tot=r2((x.val||0)+(x.pend||0));x.arch=/^archiv|^clos|^ferm/.test(x.st)});
   return {acc:Object.values(acc),ops}}
 GSY_PARSE.spk=spkParse;
+/* V5.9.1 — délais de traitement Spiko (centre d'aide Spiko, « Effectuer un dépôt par virement bancaire », lu le 15/12/2026) :
+   un virement reçu avant l'heure limite est pris en compte le jour ouvré même (sinon le suivant, et il reste « En cours »),
+   puis validé avant l'heure indiquée. Virement SEPA standard : 0 à 2 jours ouvrés avant réception. Jours ouvrés : calendrier TARGET. */
+const SPK_CUT=[{re:/smart ?cash/,cut:'15 h',val:'19 h',d:0,l:'Spiko Smart Cash'},{re:/cash ?(and |et |& ?)?carry/,cut:'11 h',val:'19 h',d:1,l:'Spiko Cash & Carry'},{re:/dollar|usd|pound|gbp|sterling/,cut:'11 h 30',val:'19 h',d:0,l:'Spiko bons du Trésor Dollar / Pound'},{re:/./,cut:'11 h 30',val:'14 h',d:0,l:'Spiko bons du Trésor Euro'}];
+const spkCut=f=>SPK_CUT.find(x=>x.re.test(norm(f||'euro')))||SPK_CUT[SPK_CUT.length-1];
+function spkEaster(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0')}
+function spkBiz(d){const w=new Date(d+'T12:00:00Z').getUTCDay();if(w===0||w===6)return false;const y=+d.slice(0,4),md=d.slice(5),E=spkEaster(y);return !['01-01','05-01','12-25','12-26'].includes(md)&&d!==dAdd(E,-2)&&d!==dAdd(E,1)}
+function spkAddBiz(d,n){let x=d;while(n>0){x=dAdd(x,1);if(spkBiz(x))n--}return x}
+/* au plus tard : reçu après l'heure limite → pris en compte le jour ouvré suivant ; en retard au-delà de 2 jours ouvrés de plus (virement SEPA standard) */
+function spkDue(o){const C=spkCut(o.fund);const due=spkAddBiz(o.d,1+C.d);const late=spkAddBiz(due,2);const now=new Date();const hm=now.getHours()*60+now.getMinutes();const vm=C.val==='14 h'?840:1140;const td=today();
+  return {C,due,late,st:td>late||(td===late&&hm>=vm)?'late':td>due||(td===due&&hm>=vm)?'over':'wait'}}
+function spkDueT(o){const D=spkDue(o);return t('spk.due.'+D.st,{a:moneyT(o.a,2),d:dateT(o.d,'short'),v:dateT(D.due,'short'),h:D.C.val,c:D.C.cut})}
+
 function spkMode(){return gsyCfg().spkMode==='sheet'?'sheet':'check'}
 const spkIs=a=>/spiko/i.test((a.inst||'')+' '+(a.name||''));
 function spkAccFor(x,R){const g=gsyCfg();const mk='spk:'+x.k;const id=g.map[mk];let a=id&&D().accounts.find(y=>y.id===id);if(a)return a;
@@ -83,14 +96,16 @@ function spkExtra(){const R=GSY.res.spk;const g=gsyCfg();const mode=spkMode();
     const det=[t('spk.val',{v:moneyT(x.val||0,2)}),x.pend>0.004?t('spk.pend',{v:moneyT(x.pend,2)}):'',isFinite(x.int)&&x.int>0?t('spk.int',{v:moneyT(x.int,2)}):'',x.d?t('spk.at',{d:dateT(x.d,'short')}):''].filter(Boolean).join(' · ');
     const opts=D().accounts.filter(y=>!TYP[y.type]||!TYP[y.type].h||spkIs(y));
     return `<div class="row" style="flex-wrap:wrap;align-items:flex-start;gap:8px"><div class="m" style="min-width:180px;flex:1"><b>${esc(x.n)}</b><span style="white-space:normal">${esc(det)}</span></div>
-      <div class="hrow" style="gap:8px;flex-wrap:wrap">${a?spkPill(a):''}<select data-f="gsyMap" data-k="spk:${esc(x.k)}" style="width:auto;max-width:220px;min-height:34px" aria-label="${esc(t('gsy.target'))}"><option value="">${esc(t('gsy.auto'))}</option>${opts.map(y=>`<option value="${y.id}"${y.id===id?' selected':''}>${esc(y.name)}</option>`).join('')}</select>${!a&&x.tot>0.004?`<button class="btn sec sm" data-a="spkNew" data-v="${esc(x.k)}">${ico('plus')}${esc(t('gsy.debtNew'))}</button>`:''}</div></div>`}).join('');
+      <div class="hrow" style="gap:8px;flex-wrap:wrap">${a?spkPill(a):''}<select data-f="gsyMap" data-k="spk:${esc(x.k)}" style="width:auto;max-width:220px;min-height:34px" aria-label="${esc(t('gsy.target'))}"><option value="">${esc(t('gsy.auto'))}</option>${opts.map(y=>`<option value="${y.id}"${y.id===id?' selected':''}>${esc(y.name)}</option>`).join('')}</select>${!a&&x.tot>0.004?`<button class="btn sec sm" data-a="spkNew" data-v="${esc(x.k)}">${ico('plus')}${esc(t('gsy.debtNew'))}</button>`:''}</div></div>${R.ops.filter(o=>o.k===x.k&&o.st==='pend'&&o.f>0).map(o=>{const D=spkDue(o);return `<div class="row" style="padding-left:14px"><span class="av sm" style="--c:var(${D.st==='late'?'--warn':'--k1'})">${ico('cal')}</span><div class="m"><b style="font-weight:500;white-space:normal">${esc(spkDueT(o))}</b><span style="white-space:normal">${esc(t('spk.dueS',{p:D.C.l,c:D.C.cut,h:D.C.val}))}</span></div></div>`}).join('')}`}).join('');
   const accs=D().accounts.filter(a=>a.spk);
   return head+`<div class="list" style="margin-top:8px">${rows}</div>`+accs.map(a=>`<div class="callout" style="margin-top:10px">${spkMsg(a)}</div>`).join('')}
 function spkMsg(a){const s=a.spk;if(!s)return '';const M=v=>moneyT(v,2);
   const L=s.st==='ok'?t('spk.m.ok',{a:a.name,v:M(s.fv!=null?s.fv:a.balance)}):s.st==='pend'?t('spk.m.pend',{a:a.name,f:M(s.fv||0),p:M(s.Sp),v:M(a.balance)}):s.st==='gap'?t('spk.m.gap',{a:a.name,f:M(s.fv||0),s:M(s.S),g:moneyT(Math.abs((s.fv||0)-s.S),2)}):s.st==='fb'?t('spk.m.fb',{a:a.name,v:M(s.S)}):s.st==='solo'?t('spk.m.solo',{a:a.name,v:M(s.S)}):t('spk.m.sheetS',{a:a.name,v:M(s.S)});
-  return `<b>${esc(t('spk.ctlT'))}</b> ${spkPill(a)}<p style="margin:6px 0 0">${esc(L)}${s.settled?' '+esc(t('spk.settled')):''}</p>`}
+  const P=(GSY.res.spk&&GSY.res.spk.ops||[]).filter(o=>o.st==='pend'&&o.f>0&&(s.n||[]).includes(o.n));
+  return `<b>${esc(t('spk.ctlT'))}</b> ${spkPill(a)}<p style="margin:6px 0 0">${esc(L)}${s.settled?' '+esc(t('spk.settled')):''}</p>${P.map(o=>`<p class="note" style="margin:4px 0 0">${esc(spkDueT(o))}</p>`).join('')}`}
 {const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);if(!a||!a.spk)return h;return h.replace('<div class="pgmain">','<div class="pgmain"><div class="callout" style="margin:0 0 14px">'+spkMsg(a)+'</div>')}}
 {const _wi=watchItems;watchItems=function(){const L=_wi();try{if(gsyCfg().files.spk)D().accounts.filter(a=>a.spk).forEach(a=>{const s=a.spk;
   if(s.st==='gap')L.push({lvl:'warn',ic:'alert',l:t('spk.w.gap',{a:a.name}),s:t('spk.w.gapS',{f:moneyT(s.fv||0,2),s:moneyT(s.S,2)}),act:'acc',v:a.id,prio:7});
   else if(s.st==='fb')L.push({lvl:'info',ic:'sheet',l:t('spk.w.fb',{a:a.name}),s:t('spk.w.fbS',{v:moneyT(s.S,2)}),act:'acc',v:a.id,prio:4});
-  else if(s.settled)L.push({lvl:'info',ic:'sheet',l:t('spk.w.set',{a:a.name}),s:t('spk.settled'),act:'go',v:'sources',prio:2})});L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}
+  if(GSY.res.spk)GSY.res.spk.ops.filter(o=>o.st==='pend'&&o.f>0&&(s.n||[]).includes(o.n)&&spkDue(o).st==='late').forEach(o=>L.push({lvl:'warn',ic:'cal',l:t('spk.w.late',{a:a.name}),s:spkDueT(o),act:'go',v:'sources',prio:6}));
+  if(s.st!=='gap'&&s.settled)L.push({lvl:'info',ic:'sheet',l:t('spk.w.set',{a:a.name}),s:t('spk.settled'),act:'go',v:'sources',prio:2})});L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}

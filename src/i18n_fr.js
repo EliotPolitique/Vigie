@@ -2744,5 +2744,10 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "spk.w.gapS":"Finary {f} · feuille {s}",
 "spk.w.fb":"{a} : ta feuille Spiko prend le relais de Finary",
 "spk.w.fbS":"Solde retenu {v}",
-"spk.w.set":"{a} : un dépôt est peut-être réglé"
+"spk.w.set":"{a} : un dépôt est peut-être réglé",
+"spk.due.wait":"Dépôt de {a} du {d} : validation attendue au plus tard le {v} avant {h}.",
+"spk.due.over":"Dépôt de {a} du {d} : il aurait dû être validé le {v} avant {h}. Regarde dans Spiko ; s'il est validé, passe sa ligne du Journal à « Réglé ».",
+"spk.due.late":"Dépôt de {a} du {d} : toujours en cours, en retard même pour un virement SEPA standard (validation attendue le {v}). Vérifie dans Spiko qu'il a bien été reçu.",
+"spk.dueS":"{p} : reçu avant {c} → pris en compte le jour ouvré même, sinon le suivant ; validé avant {h}.",
+"spk.w.late":"{a} : un dépôt Spiko tarde à être validé"
 };

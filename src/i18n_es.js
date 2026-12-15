@@ -2743,5 +2743,10 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "spk.w.gapS":"Finary {f} · hoja {s}",
 "spk.w.fb":"{a}: tu hoja Spiko sustituye a Finary",
 "spk.w.fbS":"Saldo usado {v}",
-"spk.w.set":"{a}: un depósito podría estar liquidado"
+"spk.w.set":"{a}: un depósito podría estar liquidado",
+"spk.due.wait":"Depósito de {a} del {d}: validación prevista a más tardar el {v} antes de las {h}.",
+"spk.due.over":"Depósito de {a} del {d}: debería haberse validado el {v} antes de las {h}. Mira en Spiko; si está validado, pon su fila en «Liquidado».",
+"spk.due.late":"Depósito de {a} del {d}: sigue en curso, con retraso incluso para una transferencia SEPA estándar (previsto el {v}). Comprueba en Spiko que llegó.",
+"spk.dueS":"{p}: recibido antes de las {c} → tramitado el mismo día hábil, si no el siguiente; validado antes de las {h}.",
+"spk.w.late":"{a}: un depósito Spiko tarda en validarse"
 };

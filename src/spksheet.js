@@ -57,6 +57,9 @@ function spkTol(a,Sv,S,d){const days=d?Math.max(0,daysBetween(d,today())):0;cons
 function spkJudge(a,fv,C){const tol=spkTol(a,C.Sv,C.S,C.d);
   if(C.Sp>0.004&&Math.abs(fv-C.Sv)<=tol)return {st:'pend',bal:r2(fv+C.Sp),tol};
   if(Math.abs(fv-C.S)<=tol)return {st:'ok',bal:fv,tol,settled:C.Sp>0.004&&Math.abs(fv-C.Sv)>tol};
+  /* V5.9.6 — désaccord : la source la plus récente l'emporte. Relevé de la feuille postérieur à la dernière synchronisation Finary réussie
+     (ex. dépôt validé chez Spiko après le dernier passage de Finary) → valeur de la feuille, signalée comme telle. */
+  const fd=a.fsync?String(a.fsync).slice(0,10):'';if(C.d&&fd&&C.d>fd)return {st:'newer',bal:C.S,tol};
   return {st:'gap',bal:fv,tol}}
 const spkStale=a=>!a.fid||!!a.fwarn||!a.fsync||daysBetween(String(a.fsync).slice(0,10),today())>5;
 function spkApply(R,rep){const g=gsyCfg();const mode=spkMode();const grp={};
@@ -93,7 +96,7 @@ EXT.A.spkMode=v=>{const g=gsyCfg();if(v==='sheet'&&g.spkMode!=='sheet'&&S.ui.con
 EXT.A.spkNew=v=>{const R=GSY.res.spk;const x=R&&R.acc.find(y=>y.k===v);if(!x)return;const a={id:uid(),name:'Spiko · '+x.n,inst:'Spiko',type:'savingsOther',cur:'EUR',balance:r2(x.tot),holdings:[],include:true,createdAt:today(),updatedAt:today(),opened:x.op||today(),src:'gsheet',gsAt:today()};
   D().accounts.push(a);gsyCfg().map['spk:'+v]=a.id;save();toast(t('gsy.debtMade',{n:a.name}));gsySync(true,{only:['spk']})};
 function spkStat(R){return t('spk.st',{n:R.acc.filter(x=>!x.arch).length,o:R.ops.length})}
-const spkPill=a=>{const s=a&&a.spk;if(!s)return '';const c={ok:'good',pend:'acc',gap:'warn',fb:'warn',solo:'acc',sheet:'good'}[s.st]||'';return `<span class="pill ${c}">${esc(t('spk.s.'+s.st))}</span>`};
+const spkPill=a=>{const s=a&&a.spk;if(!s)return '';const c={ok:'good',pend:'acc',gap:'warn',fb:'warn',solo:'acc',sheet:'good',newer:'acc'}[s.st]||'';return `<span class="pill ${c}">${esc(t('spk.s.'+s.st))}</span>`};
 function spkExtra(){const R=GSY.res.spk;const g=gsyCfg();const mode=spkMode();
   const head=`<div class="hrow" style="flex-wrap:wrap;gap:10px;margin-top:10px"><span class="note">${esc(t('spk.modeL'))}</span>${seg('spkMode',[['check',t('spk.m.check')],['sheet',t('spk.m.sheet')]],S.ui.confirm==='spkm'?'':mode,t('spk.modeL'))}</div>
     <p class="note" style="margin:6px 0 0">${esc(t(S.ui.confirm==='spkm'?'spk.m.confirm':'spk.mH.'+mode))}</p>`;
@@ -117,7 +120,7 @@ function spkRate(R){if(R.rt&&isFinite(R.rt.v)){const x=Math.abs(R.rt.v)<0.5?R.rt
   const [d1,n1]=L[L.length-1];let best=null;L.slice(0,-1).forEach(([d0,n0])=>{const j=daysBetween(d0,d1);if(j>=7&&(!best||Math.abs(j-31)<Math.abs(best.j-31)))best={d0,n0,j}});
   if(!best||!(best.n0>0))return null;const v=(Math.pow(n1/best.n0,365/best.j)-1)*100;return isFinite(v)?{v:+v.toFixed(2),src:'nav',d:d1,days:best.j}:null}
 function spkMsg(a){const s=a.spk;if(!s)return '';const M=v=>moneyT(v,2);
-  const L=s.st==='ok'?t('spk.m.ok',{a:a.name,v:M(s.fv!=null?s.fv:a.balance)}):s.st==='pend'?t('spk.m.pend',{a:a.name,f:M(s.fv||0),p:M(s.Sp),v:M(a.balance)}):s.st==='gap'?t('spk.m.gap',{a:a.name,f:M(s.fv||0),s:M(s.S),g:moneyT(Math.abs((s.fv||0)-s.S),2)}):s.st==='fb'?t('spk.m.fb',{a:a.name,v:M(s.S)}):s.st==='solo'?t('spk.m.solo',{a:a.name,v:M(s.S)}):t('spk.m.sheetS',{a:a.name,v:M(s.S)});
+  const L=s.st==='ok'?t('spk.m.ok',{a:a.name,v:M(s.fv!=null?s.fv:a.balance)}):s.st==='pend'?t('spk.m.pend',{a:a.name,f:M(s.fv||0),p:M(s.Sp),v:M(a.balance)}):s.st==='gap'?t('spk.m.gap',{a:a.name,f:M(s.fv||0),s:M(s.S),g:moneyT(Math.abs((s.fv||0)-s.S),2)}):s.st==='newer'?t('spk.m.newer',{a:a.name,f:M(s.fv||0),v:M(s.S),d:a.fsync?dateT(String(a.fsync).slice(0,10),'short'):'—',r:s.d?dateT(s.d,'short'):'—'}):s.st==='fb'?t('spk.m.fb',{a:a.name,v:M(s.S)}):s.st==='solo'?t('spk.m.solo',{a:a.name,v:M(s.S)}):t('spk.m.sheetS',{a:a.name,v:M(s.S)});
   const P=(GSY.res.spk&&GSY.res.spk.ops||[]).filter(o=>o.st==='pend'&&o.f>0&&(s.n||[]).includes(o.n));
   return `<b>${esc(t('spk.ctlT'))}</b> ${spkPill(a)}<p style="margin:6px 0 0">${esc(L)}${spkSetNow(a)?' '+esc(t('spk.settled')):''}</p>${s.rt?`<p class="note" style="margin:4px 0 0">${esc(t('spk.rate.'+s.rt.src,{v:numT(s.rt.v,2),d:dateT(s.rt.d,'short'),n:s.rt.days||''}))}</p>`:''}${P.map(o=>`<p class="note" style="margin:4px 0 0">${esc(spkDueT(o))}</p>`).join('')}`}
 {const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);if(!a||!a.spk)return h;return h.replace('<div class="pgmain">','<div class="pgmain"><div class="callout" style="margin:0 0 14px">'+spkMsg(a)+'</div>')}}

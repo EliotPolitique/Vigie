@@ -2769,5 +2769,7 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "spk.sp.mon":"Intérêts par mois",
 "spk.sp.monS":"dernier relevé le {d}",
 "spk.sp.n":"Intérêts capitalisés = colonne « Intérêts cumulés » de ta feuille (onglet Comptes), au centime près. Spiko ne verse rien sur ton compte bancaire : les intérêts font monter la valeur de tes parts. Ils comptent dans Revenus passifs (mois par mois) et ne sont imposés qu'au rachat des parts.",
-"spk.earn":"Il commence à rapporter le {d}."
+"spk.earn":"Il commence à rapporter le {d}.",
+"spk.s.newer":"Feuille plus récente",
+"spk.m.newer":"Finary affiche {f} pour {a}, mais sa dernière synchronisation date du {d} alors que ta feuille a un relevé du {r} : Vigie retient la feuille, {v}. Il reviendra au chiffre de Finary dès qu'ils concorderont."
 };

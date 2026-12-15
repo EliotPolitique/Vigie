@@ -2768,5 +2768,7 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "spk.sp.mon":"Zinsen pro Monat",
 "spk.sp.monS":"letzte Erfassung {d}",
 "spk.sp.n":"Thesaurierte Zinsen = Spalte „kumulierte Zinsen“ deines Blatts, auf den Cent. Spiko zahlt nichts aus: Die Zinsen erhöhen den Anteilswert. Sie zählen im passiven Einkommen und werden erst beim Verkauf besteuert.",
-"spk.earn":"Er bringt ab dem {d} Zinsen."
+"spk.earn":"Er bringt ab dem {d} Zinsen.",
+"spk.s.newer":"Blatt ist aktueller",
+"spk.m.newer":"Finary zeigt {f} für {a}, wurde aber zuletzt am {d} synchronisiert; dein Blatt hat einen Stand vom {r}: Vigie nutzt das Blatt, {v}, bis beide übereinstimmen."
 };

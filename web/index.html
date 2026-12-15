@@ -47255,7 +47255,7 @@ function spkAddBiz(d,n){let x=d;while(n>0){x=dAdd(x,1);if(spkBiz(x))n--}return x
 /* au plus tard : reçu après l'heure limite → pris en compte le jour ouvré suivant ; en retard au-delà de 2 jours ouvrés de plus (virement SEPA standard) */
 function spkDue(o){const C=spkCut(o.fund);const due=spkAddBiz(o.d,1+C.d);const late=spkAddBiz(due,2);const now=new Date();const hm=now.getHours()*60+now.getMinutes();const vm=C.val==='14 h'?840:1140;const td=today();
   return {C,due,late,st:td>late||(td===late&&hm>=vm)?'late':td>due||(td===due&&hm>=vm)?'over':'wait'}}
-function spkDueT(o){const D=spkDue(o);return t('spk.due.'+D.st,{a:moneyT(o.a,2),d:dateT(o.d,'short'),v:dateT(D.due,'short'),h:D.C.val,c:D.C.cut})+(D.C.e&&D.st!=='late'?' '+t('spk.earn',{d:dateT(spkAddBiz(D.due,D.C.e),'short')}):'')}
+function spkDueT(o){const D=spkDue(o);return t('spk.due.'+D.st,{a:moneyT(o.a,2),d:dateT(o.d,'short'),v:dateT(D.due,'short'),h:D.C.val,c:D.C.cut})+(D.C.e&&D.st!=='late'?' '+t('spk.earn',{d:dateT(spkAddBiz(D.due,D.C.e),'short')}).replace(/\.\.$/,'.'):'')}
 
 function spkMode(){return gsyCfg().spkMode==='sheet'?'sheet':'check'}
 const spkIs=a=>/spiko/i.test((a.inst||'')+' '+(a.name||''));

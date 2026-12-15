@@ -10,7 +10,7 @@
 IC.sheet='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>';
 const XLSX_MT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const GSY={busy:false,at:0,msg:'',err:{},res:{},rep:null,titles:{},started:false};
-const GSY_SRC=['pea','cto','liv','debt','mkt','cry'];const GSY_CSV=['mkt','cry'];
+const GSY_SRC=['pea','cto','liv','debt','spk','mkt','cry'];const GSY_CSV=['mkt','cry'];
 function gsyCfg(){const s=ST();if(!s.gsync||typeof s.gsync!=='object')s.gsync={};const g=s.gsync;['files','map','pru'].forEach(k=>{if(!g[k]||typeof g[k]!=='object')g[k]={}});return g}
 const gsyK=s=>norm(s).replace(/[^a-z0-9]/g,'');
 
@@ -168,7 +168,7 @@ function gsyDebtApply(R,rep){const g=gsyCfg();const L=[{k:'debt:main',l:GSY.titl
   GSY.debts.forEach(x=>{const id=g.map[x.k];const a=id&&D().accounts.find(y=>y.id===id);if(!a)return;const b0=+a.balance||0;a.balance=r2(Math.abs(x.v));if(Math.abs(b0-a.balance)>0.004)rep.liv.push({n:a.name,b0,b1:a.balance,tx:0});gsyDetach(a);a.updatedAt=today()})}
 function gsyApply(R){const rep={ops:[],pos:[],rm:[],created:[],liv:[],gap:[]};
   ['pea','cto'].forEach(src=>{const P=R[src];if(!P||!P.pos)return;const a=gsyInvAcc(src);if(!a){GSY.err[src]='noacc';return}gsyOrdersApply(a,P.orders||[],rep);gsyPosApply(src,a,P,rep)});
-  if(R.liv)gsyLivApply(R.liv,rep);if(R.debt)gsyDebtApply(R.debt,rep);
+  if(R.liv)gsyLivApply(R.liv,rep);if(R.debt)gsyDebtApply(R.debt,rep);if(R.spk&&typeof spkApply==='function')spkApply(R.spk,rep);
   rep.changed=rep.ops.length+rep.pos.length+rep.rm.length+rep.created.length+rep.liv.filter(x=>Math.abs(x.b0-x.b1)>0.004||x.tx).length;return rep}
 
 /* ---------- synchronisation ---------- */
@@ -240,10 +240,11 @@ function sourcesView(){
   const nFin=acc.filter(a=>a.fid).length,nSh=acc.filter(a=>a.src==='gsheet').length;
   const kp=`<div class="kpis k4" style="margin-bottom:16px">${[[t('gsy.k.sheet'),nSh,'good'],[t('gsy.k.fin'),nFin,nFin?'warn':'good'],[t('gsy.k.acc'),acc.length,''],[t('gsy.k.last'),GSY.at?liveAgoAt(GSY.at):g.at?dateT(g.at.slice(0,10),'short'):'—','']].map(([l,v,c])=>`<div class="kpi"><div class="eyebrow">${esc(l)}</div><div class="hero-v" style="font-size:22px"><span class="${c==='good'?'good':c==='warn'?'warn':''}">${esc(String(v))}</span></div></div>`).join('')}</div>`;
   const stat=src=>{const id=g.files[src];if(!id)return t('gsy.unlinked');if(GSY.err[src])return gsyErrT(GSY.err[src]);if(src==='mkt')return MK.rows.length?t('gsy.st.mkt',{n:MK.rows.length}):GSY.busy?t('live.busy'):t('gsy.wait');if(src==='cry')return MK.cry.length?t('gsy.st.cry',{n:MK.cry.length}):GSY.busy?t('live.busy'):t('gsy.wait');const R=GSY.res[src];if(!R)return GSY.busy?t('live.busy'):t('gsy.wait');
-    if(src==='liv')return t('gsy.st.liv',{n:R.rows.length});if(src==='debt')return t('gsy.st.debt',{n:(R.mv||[]).length});return t('gsy.st.inv',{p:R.pos.length,o:(R.orders||[]).length})};
+    if(src==='spk')return spkStat(R);if(src==='liv')return t('gsy.st.liv',{n:R.rows.length});if(src==='debt')return t('gsy.st.debt',{n:(R.mv||[]).length});return t('gsy.st.inv',{p:R.pos.length,o:(R.orders||[]).length})};
   const accSel=(k,types,cur)=>`<select data-f="gsyMap" data-k="${esc(k)}" style="width:auto;max-width:240px;min-height:34px" aria-label="${esc(t('gsy.target'))}"><option value="">${esc(t(types.includes('*debt')?'gsy.none':'gsy.auto'))}</option>${D().accounts.filter(a=>types.includes(a.type)||(types.includes('*debt')&&accCls(a)==='debt')).map(a=>`<option value="${a.id}"${a.id===cur?' selected':''}>${esc(a.name)}</option>`).join('')}</select>`;
   const srcCard=src=>{const id=g.files[src];const title=GSY.titles[src];let extra='';
     if((src==='pea'||src==='cto')&&id){const a=gsyInvAcc(src);extra=`<div class="hrow" style="flex-wrap:wrap;gap:10px;margin-top:10px"><span class="note">${esc(t('gsy.target'))}</span>${accSel(src,[src==='pea'?'pea':'cto','peapme'],g.map[src])}${a?`<span class="note">${esc(t('gsy.pruL'))}</span>${seg('gsyPru',[[a.id+'|ledger',t('gsy.pru.ledger')],[a.id+'|sheet',t('gsy.pru.sheet')]],a.id+'|'+(g.pru[a.id]||'ledger'),t('gsy.pruL'))}`:''}</div>`}
+    if(src==='spk'&&id)extra=spkExtra();
     if(src==='liv'&&GSY.res.liv){const ks=[...new Set(GSY.res.liv.rows.map(r=>gsyK(r.l)))].filter(k=>LIV_T[k]);extra=ks.length?`<div class="list" style="margin-top:8px">${ks.map(k=>{const r=GSY.res.liv.rows.find(x=>gsyK(x.l)===k);return `<div class="row"><div class="m"><b>${esc(r.l)}</b><span>${esc(typL(LIV_T[k]))}</span></div>${accSel('liv:'+k,[LIV_T[k]],g.map['liv:'+k])}</div>`}).join('')}</div>`:''}
     if(src==='debt'&&GSY.debts&&GSY.debts.length){extra=`<div class="list" style="margin-top:8px">${GSY.debts.map(x=>{const linked=g.map[x.k]&&D().accounts.find(a=>a.id===g.map[x.k]);return `<div class="row" style="flex-wrap:wrap"><div class="m" style="min-width:180px"><b>${esc(x.l)}</b><span>${esc(moneyT(x.v,2))}${linked?' · '+esc(t('gsy.linkedTo',{n:linked.name})):''}</span></div><div class="hrow" style="gap:8px">${accSel(x.k,['*debt'],g.map[x.k])}${linked?'':`<button class="btn sec sm" data-a="gsyDebtNew" data-v="${esc(x.k)}">${ico('plus')}${esc(t('gsy.debtNew'))}</button>`}</div></div>`}).join('')}</div><p class="note" style="margin:8px 0 0">${esc(t('gsy.debtNote'))}</p>`}
     return `<div class="card"><div class="ch"><div><h2>${esc(t('gsy.src.'+src))}</h2><p>${esc(t('gsy.srcS.'+src))}</p></div><div class="act">${id?`<a class="btn ghost sm" href="https://docs.google.com/spreadsheets/d/${esc(id)}/edit" target="_blank" rel="noopener">${esc(t('gs.open'))}</a><button class="btn ghost sm" data-a="gsyUnlink" data-v="${src}">${esc(t('gs.unlink'))}</button>`:''}</div></div>

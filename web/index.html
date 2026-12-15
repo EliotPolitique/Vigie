@@ -4497,7 +4497,41 @@ boot:'Ouverture de ton espace…',noData:'Pas encore de données',
 "fa.doneS":"Ces comptes ne contenaient que des positions supprimées : ils gonflaient ton patrimoine. Ils ne seront plus importés.",
 "fa.t":"Comptes archivés de Finary retirés",
 "fa.p":"Le {d}, Vigie a retiré {n} comptes « Compte historique archivé » créés par Finary ({v} de positions supprimées, qui n'existent plus). L'historique des jours concernés a été corrigé, et ces comptes ne seront plus importés.",
-"fa.undo":"Annuler : remettre ces comptes"
+"fa.undo":"Annuler : remettre ces comptes",
+"gsy.src.spk":"Spiko (journal)",
+"gsy.srcS.spk":"Ta feuille « Journal Spiko » : onglets Comptes, Journal et Suivi. Elle contrôle le solde donné par Finary et prend le relais s'il se tait.",
+"spk.st":"{n} compte(s) Spiko · {o} opération(s) au journal",
+"spk.modeL":"Rôle de la feuille",
+"spk.m.check":"Contrôle de Finary",
+"spk.m.sheet":"La feuille fait foi",
+"spk.mH.check":"Finary donne le solde ; ta feuille le vérifie, compte l'argent encore en transit et prend le relais si Finary est muet plus de 5 jours.",
+"spk.mH.sheet":"Le solde vient uniquement de ta feuille : pense à ajouter une ligne au Suivi régulièrement, sinon les intérêts n'apparaîtront pas.",
+"spk.m.confirm":"Clique encore sur « La feuille fait foi » pour confirmer : le compte sera détaché de Finary (tu pourras revenir au contrôle, mais il faudra le rattacher de nouveau à Finary).",
+"spk.val":"valeur {v}",
+"spk.pend":"{v} en cours",
+"spk.int":"intérêts {v}",
+"spk.at":"au {d}",
+"spk.tx.in":"Spiko · entrée ({n})",
+"spk.tx.out":"Spiko · sortie ({n})",
+"spk.ctlT":"Contrôle par ta feuille Spiko",
+"spk.s.ok":"Concordant",
+"spk.s.pend":"Argent en transit compté",
+"spk.s.gap":"Écart",
+"spk.s.fb":"Relais par la feuille",
+"spk.s.solo":"Solde de la feuille",
+"spk.s.sheet":"La feuille fait foi",
+"spk.m.ok":"Le solde Finary de {a} ({v}) correspond à ta feuille.",
+"spk.m.pend":"Finary affiche {f} pour {a}, mais ta feuille a {p} en cours de règlement que Spiko n'a pas encore valorisés : Vigie les compte, le solde retenu est {v}.",
+"spk.m.gap":"Finary affiche {f} pour {a}, ta feuille {s} (écart {g}, au-delà des intérêts courus). Vigie garde le chiffre de Finary : vérifie dans l'appli Spiko lequel est juste, puis corrige ta feuille (opération oubliée ?) ou passe la feuille en source.",
+"spk.m.fb":"Finary ne met plus {a} à jour (synchronisation en erreur ou ancienne de plus de 5 jours) : Vigie prend la valeur de ta feuille, {v}.",
+"spk.m.solo":"{a} n'est pas relié à Finary : son solde vient de ta feuille, {v}.",
+"spk.m.sheetS":"Le solde de {a} vient de ta feuille : {v}.",
+"spk.settled":"Spiko semble avoir réglé ton dépôt : passe sa ligne du Journal à « Réglé » et renseigne parts et valeur liquidative.",
+"spk.w.gap":"{a} : Finary et ta feuille Spiko ne concordent pas",
+"spk.w.gapS":"Finary {f} · feuille {s}",
+"spk.w.fb":"{a} : ta feuille Spiko prend le relais de Finary",
+"spk.w.fbS":"Solde retenu {v}",
+"spk.w.set":"{a} : un dépôt est peut-être réglé"
 };
 
 I18N.en={
@@ -7211,7 +7245,41 @@ boot:'Opening your space…',noData:'No data yet',
 "fa.doneS":"These accounts only held deleted positions: they inflated your net worth. They won't be imported again.",
 "fa.t":"Finary archived accounts removed",
 "fa.p":"On {d}, Vigie removed {n} “archived history” accounts created by Finary ({v} of deleted positions that no longer exist). The history of the affected days was corrected, and these accounts won't be imported again.",
-"fa.undo":"Undo: restore these accounts"
+"fa.undo":"Undo: restore these accounts",
+"gsy.src.spk":"Spiko (journal)",
+"gsy.srcS.spk":"Your “Spiko journal” sheet: Accounts, Journal and Tracking tabs. It checks the balance from Finary and takes over if Finary goes quiet.",
+"spk.st":"{n} Spiko account(s) · {o} journal entr(ies)",
+"spk.modeL":"Role of the sheet",
+"spk.m.check":"Check Finary",
+"spk.m.sheet":"Sheet is the source",
+"spk.mH.check":"Finary provides the balance; your sheet checks it, counts money still in transit and takes over if Finary is silent for more than 5 days.",
+"spk.mH.sheet":"The balance comes only from your sheet: add a Tracking row regularly, otherwise interest won't show.",
+"spk.m.confirm":"Click “Sheet is the source” again to confirm: the account will be detached from Finary (you can switch back, but you'll need to relink it to Finary).",
+"spk.val":"value {v}",
+"spk.pend":"{v} pending",
+"spk.int":"interest {v}",
+"spk.at":"as of {d}",
+"spk.tx.in":"Spiko · inflow ({n})",
+"spk.tx.out":"Spiko · outflow ({n})",
+"spk.ctlT":"Checked by your Spiko sheet",
+"spk.s.ok":"Matches",
+"spk.s.pend":"In-transit money counted",
+"spk.s.gap":"Mismatch",
+"spk.s.fb":"Sheet fallback",
+"spk.s.solo":"Sheet balance",
+"spk.s.sheet":"Sheet is the source",
+"spk.m.ok":"Finary's balance for {a} ({v}) matches your sheet.",
+"spk.m.pend":"Finary shows {f} for {a}, but your sheet has {p} pending settlement that Spiko hasn't valued yet: Vigie counts it, the balance used is {v}.",
+"spk.m.gap":"Finary shows {f} for {a}, your sheet {s} (gap {g}, beyond accrued interest). Vigie keeps Finary's figure: check in the Spiko app which is right, then fix your sheet or make it the source.",
+"spk.m.fb":"Finary no longer updates {a} (sync error or older than 5 days): Vigie uses your sheet's value, {v}.",
+"spk.m.solo":"{a} isn't linked to Finary: its balance comes from your sheet, {v}.",
+"spk.m.sheetS":"{a}'s balance comes from your sheet: {v}.",
+"spk.settled":"Spiko seems to have settled your deposit: set its Journal row to “Settled” and fill in units and NAV.",
+"spk.w.gap":"{a}: Finary and your Spiko sheet disagree",
+"spk.w.gapS":"Finary {f} · sheet {s}",
+"spk.w.fb":"{a}: your Spiko sheet is standing in for Finary",
+"spk.w.fbS":"Balance used {v}",
+"spk.w.set":"{a}: a deposit may be settled"
 };
 
 I18N.es={
@@ -9925,7 +9993,41 @@ boot:'Abriendo tu espacio…',noData:'Aún no hay datos',
 "fa.doneS":"Estas cuentas solo contenían posiciones eliminadas: inflaban tu patrimonio. No se volverán a importar.",
 "fa.t":"Cuentas archivadas de Finary eliminadas",
 "fa.p":"El {d}, Vigie eliminó {n} cuentas «historial archivado» creadas por Finary ({v} en posiciones eliminadas que ya no existen). Se corrigió el historial de los días afectados y no se volverán a importar.",
-"fa.undo":"Deshacer: restaurar estas cuentas"
+"fa.undo":"Deshacer: restaurar estas cuentas",
+"gsy.src.spk":"Spiko (diario)",
+"gsy.srcS.spk":"Tu hoja «Diario Spiko»: pestañas Cuentas, Diario y Seguimiento. Controla el saldo de Finary y toma el relevo si Finary deja de actualizarse.",
+"spk.st":"{n} cuenta(s) Spiko · {o} operación(es) en el diario",
+"spk.modeL":"Papel de la hoja",
+"spk.m.check":"Control de Finary",
+"spk.m.sheet":"La hoja manda",
+"spk.mH.check":"Finary da el saldo; tu hoja lo comprueba, cuenta el dinero aún en tránsito y toma el relevo si Finary calla más de 5 días.",
+"spk.mH.sheet":"El saldo viene solo de tu hoja: añade una fila de Seguimiento con regularidad o los intereses no aparecerán.",
+"spk.m.confirm":"Vuelve a pulsar «La hoja manda» para confirmar: la cuenta se separará de Finary (podrás volver, pero tendrás que volver a vincularla).",
+"spk.val":"valor {v}",
+"spk.pend":"{v} en curso",
+"spk.int":"intereses {v}",
+"spk.at":"a {d}",
+"spk.tx.in":"Spiko · entrada ({n})",
+"spk.tx.out":"Spiko · salida ({n})",
+"spk.ctlT":"Control con tu hoja Spiko",
+"spk.s.ok":"Coincide",
+"spk.s.pend":"Dinero en tránsito contado",
+"spk.s.gap":"Diferencia",
+"spk.s.fb":"Relevo por la hoja",
+"spk.s.solo":"Saldo de la hoja",
+"spk.s.sheet":"La hoja manda",
+"spk.m.ok":"El saldo de Finary de {a} ({v}) coincide con tu hoja.",
+"spk.m.pend":"Finary muestra {f} para {a}, pero tu hoja tiene {p} pendientes de liquidación: Vigie los cuenta, el saldo usado es {v}.",
+"spk.m.gap":"Finary muestra {f} para {a}, tu hoja {s} (diferencia {g}). Vigie mantiene la cifra de Finary: comprueba en la app Spiko cuál es correcta.",
+"spk.m.fb":"Finary ya no actualiza {a} (error o más de 5 días): Vigie usa el valor de tu hoja, {v}.",
+"spk.m.solo":"{a} no está vinculada a Finary: su saldo viene de tu hoja, {v}.",
+"spk.m.sheetS":"El saldo de {a} viene de tu hoja: {v}.",
+"spk.settled":"Spiko parece haber liquidado tu depósito: pon su fila del Diario en «Liquidado» y rellena participaciones y valor liquidativo.",
+"spk.w.gap":"{a}: Finary y tu hoja Spiko no coinciden",
+"spk.w.gapS":"Finary {f} · hoja {s}",
+"spk.w.fb":"{a}: tu hoja Spiko sustituye a Finary",
+"spk.w.fbS":"Saldo usado {v}",
+"spk.w.set":"{a}: un depósito podría estar liquidado"
 };
 
 I18N.de={
@@ -12639,7 +12741,41 @@ boot:'Dein Bereich wird geöffnet …',noData:'Noch keine Daten',
 "fa.doneS":"Diese Konten enthielten nur gelöschte Positionen und blähten dein Vermögen auf. Sie werden nicht mehr importiert.",
 "fa.t":"Archivierte Finary-Konten entfernt",
 "fa.p":"Am {d} hat Vigie {n} von Finary angelegte Konten „archivierte Historie“ entfernt ({v} an gelöschten, nicht mehr existierenden Positionen). Die Historie der betroffenen Tage wurde korrigiert, und diese Konten werden nicht mehr importiert.",
-"fa.undo":"Rückgängig: Konten wiederherstellen"
+"fa.undo":"Rückgängig: Konten wiederherstellen",
+"gsy.src.spk":"Spiko (Journal)",
+"gsy.srcS.spk":"Dein Blatt „Spiko-Journal“: Reiter Konten, Journal und Verlauf. Es prüft den Saldo von Finary und übernimmt, wenn Finary ausfällt.",
+"spk.st":"{n} Spiko-Konto/Konten · {o} Buchung(en) im Journal",
+"spk.modeL":"Rolle des Blatts",
+"spk.m.check":"Finary prüfen",
+"spk.m.sheet":"Blatt ist maßgeblich",
+"spk.mH.check":"Finary liefert den Saldo; dein Blatt prüft ihn, zählt Geld in Überweisung mit und übernimmt, wenn Finary länger als 5 Tage schweigt.",
+"spk.mH.sheet":"Der Saldo kommt nur aus deinem Blatt: trage regelmäßig eine Verlaufszeile ein, sonst fehlen die Zinsen.",
+"spk.m.confirm":"Klicke erneut auf „Blatt ist maßgeblich“: Das Konto wird von Finary getrennt (Rückkehr möglich, aber neu verknüpfen).",
+"spk.val":"Wert {v}",
+"spk.pend":"{v} in Bearbeitung",
+"spk.int":"Zinsen {v}",
+"spk.at":"Stand {d}",
+"spk.tx.in":"Spiko · Eingang ({n})",
+"spk.tx.out":"Spiko · Ausgang ({n})",
+"spk.ctlT":"Prüfung durch dein Spiko-Blatt",
+"spk.s.ok":"Stimmt",
+"spk.s.pend":"Geld in Überweisung gezählt",
+"spk.s.gap":"Abweichung",
+"spk.s.fb":"Blatt springt ein",
+"spk.s.solo":"Saldo aus Blatt",
+"spk.s.sheet":"Blatt maßgeblich",
+"spk.m.ok":"Der Finary-Saldo von {a} ({v}) stimmt mit deinem Blatt überein.",
+"spk.m.pend":"Finary zeigt {f} für {a}, dein Blatt hat aber {p} in Abwicklung: Vigie zählt sie mit, verwendeter Saldo {v}.",
+"spk.m.gap":"Finary zeigt {f} für {a}, dein Blatt {s} (Abweichung {g}). Vigie behält den Finary-Wert: prüfe in der Spiko-App, welcher stimmt.",
+"spk.m.fb":"Finary aktualisiert {a} nicht mehr (Fehler oder älter als 5 Tage): Vigie nutzt den Wert aus deinem Blatt, {v}.",
+"spk.m.solo":"{a} ist nicht mit Finary verknüpft: Saldo aus deinem Blatt, {v}.",
+"spk.m.sheetS":"Der Saldo von {a} kommt aus deinem Blatt: {v}.",
+"spk.settled":"Spiko scheint deine Einzahlung abgewickelt zu haben: setze die Journalzeile auf „Abgewickelt“ und trage Anteile und NAV ein.",
+"spk.w.gap":"{a}: Finary und dein Spiko-Blatt weichen ab",
+"spk.w.gapS":"Finary {f} · Blatt {s}",
+"spk.w.fb":"{a}: dein Spiko-Blatt ersetzt Finary",
+"spk.w.fbS":"Verwendeter Saldo {v}",
+"spk.w.set":"{a}: eine Einzahlung ist evtl. abgewickelt"
 };
 
 I18N["it"]={
@@ -45379,7 +45515,7 @@ EXT.A.tgClear=()=>{delete ST().alloc;save();render()};
 IC.sheet='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>';
 const XLSX_MT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const GSY={busy:false,at:0,msg:'',err:{},res:{},rep:null,titles:{},started:false};
-const GSY_SRC=['pea','cto','liv','debt','mkt','cry'];const GSY_CSV=['mkt','cry'];
+const GSY_SRC=['pea','cto','liv','debt','spk','mkt','cry'];const GSY_CSV=['mkt','cry'];
 function gsyCfg(){const s=ST();if(!s.gsync||typeof s.gsync!=='object')s.gsync={};const g=s.gsync;['files','map','pru'].forEach(k=>{if(!g[k]||typeof g[k]!=='object')g[k]={}});return g}
 const gsyK=s=>norm(s).replace(/[^a-z0-9]/g,'');
 
@@ -45537,7 +45673,7 @@ function gsyDebtApply(R,rep){const g=gsyCfg();const L=[{k:'debt:main',l:GSY.titl
   GSY.debts.forEach(x=>{const id=g.map[x.k];const a=id&&D().accounts.find(y=>y.id===id);if(!a)return;const b0=+a.balance||0;a.balance=r2(Math.abs(x.v));if(Math.abs(b0-a.balance)>0.004)rep.liv.push({n:a.name,b0,b1:a.balance,tx:0});gsyDetach(a);a.updatedAt=today()})}
 function gsyApply(R){const rep={ops:[],pos:[],rm:[],created:[],liv:[],gap:[]};
   ['pea','cto'].forEach(src=>{const P=R[src];if(!P||!P.pos)return;const a=gsyInvAcc(src);if(!a){GSY.err[src]='noacc';return}gsyOrdersApply(a,P.orders||[],rep);gsyPosApply(src,a,P,rep)});
-  if(R.liv)gsyLivApply(R.liv,rep);if(R.debt)gsyDebtApply(R.debt,rep);
+  if(R.liv)gsyLivApply(R.liv,rep);if(R.debt)gsyDebtApply(R.debt,rep);if(R.spk&&typeof spkApply==='function')spkApply(R.spk,rep);
   rep.changed=rep.ops.length+rep.pos.length+rep.rm.length+rep.created.length+rep.liv.filter(x=>Math.abs(x.b0-x.b1)>0.004||x.tx).length;return rep}
 
 /* ---------- synchronisation ---------- */
@@ -45609,10 +45745,11 @@ function sourcesView(){
   const nFin=acc.filter(a=>a.fid).length,nSh=acc.filter(a=>a.src==='gsheet').length;
   const kp=`<div class="kpis k4" style="margin-bottom:16px">${[[t('gsy.k.sheet'),nSh,'good'],[t('gsy.k.fin'),nFin,nFin?'warn':'good'],[t('gsy.k.acc'),acc.length,''],[t('gsy.k.last'),GSY.at?liveAgoAt(GSY.at):g.at?dateT(g.at.slice(0,10),'short'):'—','']].map(([l,v,c])=>`<div class="kpi"><div class="eyebrow">${esc(l)}</div><div class="hero-v" style="font-size:22px"><span class="${c==='good'?'good':c==='warn'?'warn':''}">${esc(String(v))}</span></div></div>`).join('')}</div>`;
   const stat=src=>{const id=g.files[src];if(!id)return t('gsy.unlinked');if(GSY.err[src])return gsyErrT(GSY.err[src]);if(src==='mkt')return MK.rows.length?t('gsy.st.mkt',{n:MK.rows.length}):GSY.busy?t('live.busy'):t('gsy.wait');if(src==='cry')return MK.cry.length?t('gsy.st.cry',{n:MK.cry.length}):GSY.busy?t('live.busy'):t('gsy.wait');const R=GSY.res[src];if(!R)return GSY.busy?t('live.busy'):t('gsy.wait');
-    if(src==='liv')return t('gsy.st.liv',{n:R.rows.length});if(src==='debt')return t('gsy.st.debt',{n:(R.mv||[]).length});return t('gsy.st.inv',{p:R.pos.length,o:(R.orders||[]).length})};
+    if(src==='spk')return spkStat(R);if(src==='liv')return t('gsy.st.liv',{n:R.rows.length});if(src==='debt')return t('gsy.st.debt',{n:(R.mv||[]).length});return t('gsy.st.inv',{p:R.pos.length,o:(R.orders||[]).length})};
   const accSel=(k,types,cur)=>`<select data-f="gsyMap" data-k="${esc(k)}" style="width:auto;max-width:240px;min-height:34px" aria-label="${esc(t('gsy.target'))}"><option value="">${esc(t(types.includes('*debt')?'gsy.none':'gsy.auto'))}</option>${D().accounts.filter(a=>types.includes(a.type)||(types.includes('*debt')&&accCls(a)==='debt')).map(a=>`<option value="${a.id}"${a.id===cur?' selected':''}>${esc(a.name)}</option>`).join('')}</select>`;
   const srcCard=src=>{const id=g.files[src];const title=GSY.titles[src];let extra='';
     if((src==='pea'||src==='cto')&&id){const a=gsyInvAcc(src);extra=`<div class="hrow" style="flex-wrap:wrap;gap:10px;margin-top:10px"><span class="note">${esc(t('gsy.target'))}</span>${accSel(src,[src==='pea'?'pea':'cto','peapme'],g.map[src])}${a?`<span class="note">${esc(t('gsy.pruL'))}</span>${seg('gsyPru',[[a.id+'|ledger',t('gsy.pru.ledger')],[a.id+'|sheet',t('gsy.pru.sheet')]],a.id+'|'+(g.pru[a.id]||'ledger'),t('gsy.pruL'))}`:''}</div>`}
+    if(src==='spk'&&id)extra=spkExtra();
     if(src==='liv'&&GSY.res.liv){const ks=[...new Set(GSY.res.liv.rows.map(r=>gsyK(r.l)))].filter(k=>LIV_T[k]);extra=ks.length?`<div class="list" style="margin-top:8px">${ks.map(k=>{const r=GSY.res.liv.rows.find(x=>gsyK(x.l)===k);return `<div class="row"><div class="m"><b>${esc(r.l)}</b><span>${esc(typL(LIV_T[k]))}</span></div>${accSel('liv:'+k,[LIV_T[k]],g.map['liv:'+k])}</div>`}).join('')}</div>`:''}
     if(src==='debt'&&GSY.debts&&GSY.debts.length){extra=`<div class="list" style="margin-top:8px">${GSY.debts.map(x=>{const linked=g.map[x.k]&&D().accounts.find(a=>a.id===g.map[x.k]);return `<div class="row" style="flex-wrap:wrap"><div class="m" style="min-width:180px"><b>${esc(x.l)}</b><span>${esc(moneyT(x.v,2))}${linked?' · '+esc(t('gsy.linkedTo',{n:linked.name})):''}</span></div><div class="hrow" style="gap:8px">${accSel(x.k,['*debt'],g.map[x.k])}${linked?'':`<button class="btn sec sm" data-a="gsyDebtNew" data-v="${esc(x.k)}">${ico('plus')}${esc(t('gsy.debtNew'))}</button>`}</div></div>`}).join('')}</div><p class="note" style="margin:8px 0 0">${esc(t('gsy.debtNote'))}</p>`}
     return `<div class="card"><div class="ch"><div><h2>${esc(t('gsy.src.'+src))}</h2><p>${esc(t('gsy.srcS.'+src))}</p></div><div class="act">${id?`<a class="btn ghost sm" href="https://docs.google.com/spreadsheets/d/${esc(id)}/edit" target="_blank" rel="noopener">${esc(t('gs.open'))}</a><button class="btn ghost sm" data-a="gsyUnlink" data-v="${src}">${esc(t('gs.unlink'))}</button>`:''}</div></div>
@@ -46973,6 +47110,103 @@ EXT.boot.push(d=>{setTimeout(()=>{if(S.data!==d||S.demo||ST().finArchKeep)return
 {const _sv=EXT.V.sources;EXT.V.sources=function(){const h=_sv();const b=(ST().finArch||[])[0];if(!b)return h;
   return `<div class="callout" style="margin:0 0 14px"><b>${esc(t('fa.t'))}</b><p style="margin:6px 0 10px">${esc(t('fa.p',{n:b.n,v:moneyT(b.v,0),d:dateT(b.at.slice(0,10))}))}</p><button class="btn ghost sm" data-a="finArchUndo">${esc(t('fa.undo'))}</button></div>`+h}}
 
+/* ================= V5.9 — Ta feuille « Journal Spiko » comme seconde source du compte Spiko =================
+   La feuille est lue comme les autres (export .xlsx par le connecteur Google Drive) : onglets Comptes, Journal et Suivi.
+   Deux modes :
+   - « contrôle » (par défaut) : Finary reste la source du solde ; la feuille le vérifie à chaque lecture.
+       · solde Finary ≈ valeur de la feuille et un dépôt « En cours » → Vigie ajoute l'argent en transit (sinon il disparaît de ton patrimoine) ;
+       · solde Finary ≈ valeur + en cours → concordant (et si un dépôt est encore « En cours », Vigie te propose de le passer à « Réglé ») ;
+       · sinon → écart signalé, Finary garde la main, rien n'est écrasé ;
+       · Finary muet depuis plus de 5 jours, en erreur ou absent → la feuille prend le relais.
+   - « la feuille fait foi » : le solde vient de la feuille, le compte est détaché de Finary (comme tes autres feuilles).
+   Les opérations du Journal deviennent des mouvements du compte (sans doublon) ; les virements entre deux comptes Spiko
+   rattachés au même compte Vigie s'annulent et ne sont pas importés. */
+const SPK_FLOW={depot:1,retrait:-1,virementinternesortant:-1,virementinterneentrant:1,echangedefonds:0,interets:0};
+async function spkParse(B){
+  const C=await xlSheet(B,k=>k==='comptes'),J=await xlSheet(B,k=>k==='journal'),V=await xlSheet(B,k=>k==='suivi');
+  if(!C&&!J&&!V)return null;const acc={},ops=[],sv={};
+  const A=n=>{const k=gsyK(n);return acc[k]=acc[k]||{k,n,st:'',inv:NaN,pend:NaN,val:NaN,int:NaN,d:null}};
+  if(C){const H=gsyHdr(C.rows,['nom','statut']);if(H){const c=k=>H.m[k];
+    for(let i=H.i+1;i<C.rows.length;i++){const r=C.rows[i]||[];const n=String(r[c('nom')]??'').trim();if(!n)continue;const x=A(n);
+      x.st=gsyK(r[c('statut')]||'');x.inv=xNum(r[c('netinvesti')]);x.pend=xNum(r[c('encours')]);x.val=xNum(r[c('valeuractuelle')]);x.int=xNum(r[c('interetscumules')]);x.d=xDate(r[c('datedelavaleur')]);x.op=xDate(r[c('datedouverture')])}}}
+  if(J){const H=gsyHdr(J.rows,['date','compte','typedoperation','montant']);if(H){const c=k=>H.m[k];
+    for(let i=H.i+1;i<J.rows.length;i++){const r=J.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const ty=gsyK(r[c('typedoperation')]||'');const a=Math.abs(xNum(r[c('montant')]));
+      if(!d||!n||!ty||!isFinite(a)||!(ty in SPK_FLOW))continue;const st=gsyK(r[c('statut')]||'');if(/^annul|^rejet|^echou/.test(st))continue;
+      ops.push({d,n,k:gsyK(n),ty,a,f:SPK_FLOW[ty]*a,st:/^regl/.test(st)?'ok':'pend',ref:String(r[c('referencespiko')]??'').trim(),i})}}}
+  if(V){const H=gsyHdr(V.rows,['date','compte','valeur']);if(H){const c=k=>H.m[k];
+    for(let i=H.i+1;i<V.rows.length;i++){const r=V.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const v=xNum(r[c('valeur')]);if(!d||!n||!isFinite(v))continue;
+      const k=gsyK(n);if(!sv[k]||sv[k].d<=d)sv[k]={d,n,v,q:xNum(r[c('nbdeparts')]),nav:xNum(r[c('valeurliquidative')]),int:xNum(r[c('interetscumules')])}}}}
+  /* si l'onglet Comptes n'a pas ses colonnes calculées, on les refait à partir du Suivi et du Journal */
+  Object.values(sv).forEach(s=>{const x=A(s.n);if(!isFinite(x.val)){x.val=s.v;x.d=s.d}if(!isFinite(x.int)&&isFinite(s.int))x.int=s.int;x.nav=s.nav;x.q=s.q;x.sd=s.d});
+  ops.forEach(o=>{const x=A(o.n);x._p=(x._p||0)+(o.st==='pend'?o.f:0);x._i=(x._i||0)+(o.st==='ok'?o.f:0)});
+  Object.values(acc).forEach(x=>{if(!isFinite(x.pend))x.pend=x._p||0;if(!isFinite(x.inv))x.inv=x._i||0;if(!isFinite(x.val))x.val=0;x.tot=r2((x.val||0)+(x.pend||0));x.arch=/^archiv|^clos|^ferm/.test(x.st)});
+  return {acc:Object.values(acc),ops}}
+GSY_PARSE.spk=spkParse;
+function spkMode(){return gsyCfg().spkMode==='sheet'?'sheet':'check'}
+const spkIs=a=>/spiko/i.test((a.inst||'')+' '+(a.name||''));
+function spkAccFor(x,R){const g=gsyCfg();const mk='spk:'+x.k;const id=g.map[mk];let a=id&&D().accounts.find(y=>y.id===id);if(a)return a;
+  const L=D().accounts.filter(y=>spkIs(y)&&y.include!==false&&!(typeof isClosed==='function'&&isClosed(y)));
+  a=L.find(y=>gsyK(y.name).includes(x.k))||null;
+  if(!a&&(/principal/.test(x.k)||R.acc.filter(z=>!z.arch).length===1))a=L.find(y=>accCls(y)!=='invest')||L[0]||null;
+  if(a&&!Object.entries(g.map).some(([k,v])=>k!==mk&&k.startsWith('spk:')&&v===a.id&&!/principal/.test(x.k)))g.map[mk]=a.id;else a=null;return a}
+/* tolérance : 1 € ou 0,5 %, plus les intérêts courus depuis la date de la valeur de la feuille */
+function spkTol(a,Sv,S,d){const days=d?Math.max(0,daysBetween(d,today())):0;const rate=(+a.rate||3)/100;return Math.max(1,0.005*Math.abs(S))+Math.abs(Sv)*rate*days/365}
+function spkJudge(a,fv,C){const tol=spkTol(a,C.Sv,C.S,C.d);
+  if(C.Sp>0.004&&Math.abs(fv-C.Sv)<=tol)return {st:'pend',bal:r2(fv+C.Sp),tol};
+  if(Math.abs(fv-C.S)<=tol)return {st:'ok',bal:fv,tol,settled:C.Sp>0.004&&Math.abs(fv-C.Sv)>tol};
+  return {st:'gap',bal:fv,tol}}
+const spkStale=a=>!a.fid||!!a.fwarn||!a.fsync||daysBetween(String(a.fsync).slice(0,10),today())>5;
+function spkApply(R,rep){const g=gsyCfg();const mode=spkMode();const grp={};
+  R.acc.filter(x=>!x.arch).forEach(x=>{const a=spkAccFor(x,R);if(!a)return;(grp[a.id]=grp[a.id]||{a,xs:[]}).xs.push(x)});
+  Object.values(grp).forEach(({a,xs})=>{const ks=new Set(xs.map(x=>x.k));
+    const C={S:r2(sum(xs.map(x=>x.tot))),Sv:r2(sum(xs.map(x=>x.val||0))),Sp:r2(sum(xs.map(x=>x.pend||0))),I:r2(sum(xs.map(x=>isFinite(x.int)?x.int:0))),d:xs.map(x=>x.d).filter(Boolean).sort().pop()||null,n:xs.map(x=>x.n)};
+    /* mouvements du Journal → mouvements du compte */
+    const mine=R.ops.filter(o=>ks.has(o.k)&&o.f!==0);const inner=new Set();
+    mine.forEach(o=>{if(!/^virementinterne/.test(o.ty)||inner.has(o))return;const tw=mine.find(p=>p!==o&&!inner.has(p)&&/^virementinterne/.test(p.ty)&&p.f===-o.f&&p.d===o.d);if(tw){inner.add(o);inner.add(tw)}});
+    const used=new Set();let added=0;
+    mine.filter(o=>!inner.has(o)).forEach(o=>{const id='gs-spk-'+hash(a.id+'|'+(o.ref||o.d+'|'+o.f+'|'+o.i));if(D().txs.some(x=>x.id===id))return;
+      const tw=D().txs.find(x=>x.acc===a.id&&!used.has(x.id)&&!String(x.id).startsWith('gs-spk-')&&Math.abs(x.a-o.f)<0.005&&Math.abs(daysBetween(x.d,o.d))<=4);if(tw){used.add(tw.id);return}
+      D().txs.push({id,d:o.d,a:r2(o.f),l:t('spk.tx.'+(o.f>0?'in':'out'),{n:o.n})+(o.ref?' · '+o.ref:''),c:'transfer',acc:a.id,mc:1,src:'gsheet'});added++});
+    const b0=+a.balance||0;let st,bal=b0,J=null;
+    if(mode==='sheet'){bal=C.S;st='sheet';gsyDetach(a)}
+    else if(spkStale(a)){bal=C.S;st=a.fid?'fb':'solo'}
+    else{const fv=isFinite(+a.fval)?+a.fval:b0;J=spkJudge(a,fv,C);if(!isFinite(+a.fval))J.settled=false;st=J.st;bal=J.bal}
+    if(Math.abs(bal-b0)>=0.005){a.balance=r2(bal);a.balAt=today();a.updatedAt=today()}
+    a.spk={st,S:C.S,Sv:C.Sv,Sp:C.Sp,I:C.I,d:C.d,n:C.n,fv:isFinite(+a.fval)?+a.fval:null,tol:J?r2(J.tol):null,settled:!!(J&&J.settled),at:today()};
+    rep.liv.push({n:a.name,b0,b1:+a.balance||0,tx:added})});
+  /* comptes Spiko qui ne sont plus rattachés : on retire le contrôle */
+  D().accounts.forEach(a=>{if(a.spk&&!grp[a.id])delete a.spk})}
+/* Finary garde la main en mode contrôle, mais l'argent en transit reste compté */
+{const _fb=finBalApply;finBalApply=function(a,nv,force){a.fval=nv;
+  if(a.spk&&spkMode()==='check'&&a.spk.st!=='sheet'&&isFinite(nv)){const J=spkJudge(a,nv,{S:a.spk.S,Sv:a.spk.Sv,Sp:a.spk.Sp,d:a.spk.d});a.spk.st=J.st;a.spk.settled=!!J.settled;a.spk.fv=nv;a.spk.tol=r2(J.tol);nv=J.bal}
+  return _fb(a,nv,force)}}
+
+/* ---------- interface ---------- */
+EXT.A.spkMode=v=>{const g=gsyCfg();if(v==='sheet'&&g.spkMode!=='sheet'&&S.ui.confirm!=='spkm'){S.ui.confirm='spkm';render();return}S.ui.confirm=null;g.spkMode=v==='sheet'?'sheet':'check';save();gsySync(true,{only:['spk']})};
+EXT.A.spkNew=v=>{const R=GSY.res.spk;const x=R&&R.acc.find(y=>y.k===v);if(!x)return;const a={id:uid(),name:'Spiko · '+x.n,inst:'Spiko',type:'savingsOther',cur:'EUR',balance:r2(x.tot),holdings:[],include:true,createdAt:today(),updatedAt:today(),opened:x.op||today(),src:'gsheet',gsAt:today()};
+  D().accounts.push(a);gsyCfg().map['spk:'+v]=a.id;save();toast(t('gsy.debtMade',{n:a.name}));gsySync(true,{only:['spk']})};
+function spkStat(R){return t('spk.st',{n:R.acc.filter(x=>!x.arch).length,o:R.ops.length})}
+const spkPill=a=>{const s=a&&a.spk;if(!s)return '';const c={ok:'good',pend:'acc',gap:'warn',fb:'warn',solo:'acc',sheet:'good'}[s.st]||'';return `<span class="pill ${c}">${esc(t('spk.s.'+s.st))}</span>`};
+function spkExtra(){const R=GSY.res.spk;const g=gsyCfg();const mode=spkMode();
+  const head=`<div class="hrow" style="flex-wrap:wrap;gap:10px;margin-top:10px"><span class="note">${esc(t('spk.modeL'))}</span>${seg('spkMode',[['check',t('spk.m.check')],['sheet',t('spk.m.sheet')]],S.ui.confirm==='spkm'?'':mode,t('spk.modeL'))}</div>
+    <p class="note" style="margin:6px 0 0">${esc(t(S.ui.confirm==='spkm'?'spk.m.confirm':'spk.mH.'+mode))}</p>`;
+  if(!R)return head;
+  const rows=R.acc.filter(x=>!x.arch).map(x=>{const id=g.map['spk:'+x.k];const a=id&&D().accounts.find(y=>y.id===id);
+    const det=[t('spk.val',{v:moneyT(x.val||0,2)}),x.pend>0.004?t('spk.pend',{v:moneyT(x.pend,2)}):'',isFinite(x.int)&&x.int>0?t('spk.int',{v:moneyT(x.int,2)}):'',x.d?t('spk.at',{d:dateT(x.d,'short')}):''].filter(Boolean).join(' · ');
+    const opts=D().accounts.filter(y=>!TYP[y.type]||!TYP[y.type].h||spkIs(y));
+    return `<div class="row" style="flex-wrap:wrap;align-items:flex-start;gap:8px"><div class="m" style="min-width:180px;flex:1"><b>${esc(x.n)}</b><span style="white-space:normal">${esc(det)}</span></div>
+      <div class="hrow" style="gap:8px;flex-wrap:wrap">${a?spkPill(a):''}<select data-f="gsyMap" data-k="spk:${esc(x.k)}" style="width:auto;max-width:220px;min-height:34px" aria-label="${esc(t('gsy.target'))}"><option value="">${esc(t('gsy.auto'))}</option>${opts.map(y=>`<option value="${y.id}"${y.id===id?' selected':''}>${esc(y.name)}</option>`).join('')}</select>${!a&&x.tot>0.004?`<button class="btn sec sm" data-a="spkNew" data-v="${esc(x.k)}">${ico('plus')}${esc(t('gsy.debtNew'))}</button>`:''}</div></div>`}).join('');
+  const accs=D().accounts.filter(a=>a.spk);
+  return head+`<div class="list" style="margin-top:8px">${rows}</div>`+accs.map(a=>`<div class="callout" style="margin-top:10px">${spkMsg(a)}</div>`).join('')}
+function spkMsg(a){const s=a.spk;if(!s)return '';const M=v=>moneyT(v,2);
+  const L=s.st==='ok'?t('spk.m.ok',{a:a.name,v:M(s.fv!=null?s.fv:a.balance)}):s.st==='pend'?t('spk.m.pend',{a:a.name,f:M(s.fv||0),p:M(s.Sp),v:M(a.balance)}):s.st==='gap'?t('spk.m.gap',{a:a.name,f:M(s.fv||0),s:M(s.S),g:moneyT(Math.abs((s.fv||0)-s.S),2)}):s.st==='fb'?t('spk.m.fb',{a:a.name,v:M(s.S)}):s.st==='solo'?t('spk.m.solo',{a:a.name,v:M(s.S)}):t('spk.m.sheetS',{a:a.name,v:M(s.S)});
+  return `<b>${esc(t('spk.ctlT'))}</b> ${spkPill(a)}<p style="margin:6px 0 0">${esc(L)}${s.settled?' '+esc(t('spk.settled')):''}</p>`}
+{const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);if(!a||!a.spk)return h;return h.replace('<div class="pgmain">','<div class="pgmain"><div class="callout" style="margin:0 0 14px">'+spkMsg(a)+'</div>')}}
+{const _wi=watchItems;watchItems=function(){const L=_wi();try{if(gsyCfg().files.spk)D().accounts.filter(a=>a.spk).forEach(a=>{const s=a.spk;
+  if(s.st==='gap')L.push({lvl:'warn',ic:'alert',l:t('spk.w.gap',{a:a.name}),s:t('spk.w.gapS',{f:moneyT(s.fv||0,2),s:moneyT(s.S,2)}),act:'acc',v:a.id,prio:7});
+  else if(s.st==='fb')L.push({lvl:'info',ic:'sheet',l:t('spk.w.fb',{a:a.name}),s:t('spk.w.fbS',{v:moneyT(s.S,2)}),act:'acc',v:a.id,prio:4});
+  else if(s.settled)L.push({lvl:'info',ic:'sheet',l:t('spk.w.set',{a:a.name}),s:t('spk.settled'),act:'go',v:'sources',prio:2})});L.sort((x,y)=>y.prio-x.prio)}catch(e){}return L}}
+
 /* ================= état ================= */
 const S={data:null,real:null,demo:false,phase:'boot',cap:{sample:undefined,downloads:undefined},
   ui:{view:'home',period:'1Y',cls:'all',ovl:null,confirm:null}};
@@ -47009,7 +47243,7 @@ async function loadData(){
       for(const y of years){const s=await STORE.db.doc(P('tx-'+y)).get();if(s.exists){const r=own((s.data()||{}).rows)||[];STORE.last['tx-'+y]=JSON.stringify({rows:r});raw.txs.push(...r)}}
       raw.iops=[];for(const y of (m.ioYears||[])){const s=await STORE.db.doc(P('io-'+y)).get();if(s.exists){const r=own((s.data()||{}).rows)||[];STORE.last['io-'+y]=JSON.stringify({rows:r});raw.iops.push(...r)}}
       /* corrections ponctuelles déposées par l'assistant (dates d'ouverture…) : appliquées une fois au chargement */
-      try{const pt=await STORE.db.doc(P('patch')).get();if(pt.exists){const q=own(pt.data())||{};/* comptes ajoutés (ex. ancien compte clos, opérations seules) */(Array.isArray(q.accAdd)?q.accAdd:[]).forEach(x=>{if(!x||typeof x.id!=='string'||!/^[\w-]{4,40}$/.test(x.id)||!TYP[x.type]||(raw.accounts||[]).some(a=>a.id===x.id))return;const o={id:x.id,name:String(x.name||'').slice(0,60)||typL(x.type),inst:String(x.inst||'').slice(0,60),type:x.type,cur:/^[A-Z]{3}$/.test(x.cur||'')?x.cur:'EUR',balance:isFinite(+x.balance)?Math.round(+x.balance*100)/100:0,holdings:[],include:x.include!==false,createdAt:today(),updatedAt:today()};['opened','closed'].forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(x[k]||''))o[k]=x[k]});if(typeof x.note==='string')o.note=x.note.slice(0,200);(raw.accounts=raw.accounts||[]).push(o)});(raw.accounts||[]).forEach(a=>{const c=(q.acc||{})[a.id];if(c)['opened','inst','closed'].forEach(k=>{if(typeof c[k]==='string'&&/^[\w .:\-À-ÿ!·]{1,60}$/.test(c[k]))a[k]=c[k]});if(c&&typeof c.name==='string'&&c.name.trim()&&c.name.length<=60)a.name=c.name.trim();if(c&&isFinite(+c.balance)&&c.balance!==null&&c.balance!=='')a.balance=Math.round(+c.balance*100)/100;if(c&&c.fjump&&isFinite(+c.fjump.v)&&isFinite(+c.fjump.prev)){a.balance=Math.round(+c.fjump.prev*100)/100;a.fjump={v:+c.fjump.v,prev:a.balance,at:new Date().toISOString()};delete a.fjumpOk}});(Array.isArray(q.txAdd)?q.txAdd:[]).forEach(x=>{if(x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')&&isFinite(+x.a)&&(raw.accounts||[]).some(a=>a.id===x.acc)&&!raw.txs.some(y=>y.id===x.id)){raw.txs.push({id:x.id,d:x.d,a:+x.a,l:String(x.l||'').slice(0,80),c:'transfer',acc:x.acc,adj:1,mc:1,note:String(x.note||'').slice(0,200)});const yy=x.d.slice(0,4);if(!(m.txYears||[]).includes(yy))(m.txYears=m.txYears||[]).push(yy)}});if(Array.isArray(q.incTxt))STORE.incPend=q.incTxt.map(x=>typeof x==='string'?{t:x}:x).filter(x=>x&&typeof x.t==='string'&&x.t.length<60000).slice(0,400).map(x=>({t:x.t,n:String(x.n||'').slice(0,80)}));if(Array.isArray(q.trCsv))STORE.trPend=q.trCsv.filter(x=>typeof x==='string'&&x.length<400000).slice(0,24);(Array.isArray(q.txImp)?q.txImp:[]).forEach(x=>{if(x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')&&isFinite(+x.a)&&(raw.accounts||[]).some(a=>a.id===x.acc)&&!raw.txs.some(y=>y.id===x.id)){const l=String(x.l||'').slice(0,80);let c='otherOut';if(x.c&&CAT[x.c])c=x.c;else try{c=categorize(l,+x.a,raw.rules||[])||c}catch(e){}const o={id:x.id,d:x.d,a:+x.a,l,c,acc:x.acc,src:'import'};if(x.s&&(SUBS[c]||[]).includes(x.s))o.s=x.s;if(x.c&&CAT[x.c])o.mc=1;raw.txs.push(o);const yy=x.d.slice(0,4);if(!(m.txYears||[]).includes(yy))(m.txYears=m.txYears||[]).push(yy)}});if(q.gsync&&q.gsync.files&&typeof q.gsync.files==='object'){raw.settings=raw.settings||{};const g=raw.settings.gsync=(raw.settings.gsync&&typeof raw.settings.gsync==='object')?raw.settings.gsync:{};g.files=g.files||{};Object.entries(q.gsync.files).forEach(([k,v])=>{if(['pea','cto','liv','debt','mkt','cry'].includes(k)&&/^[A-Za-z0-9_-]{20,}$/.test(String(v)))g.files[k]=String(v)})}/* V5.6.3 — rattachement d'un compte à un compte Finary : finLink {fidFinary: idCompteVigie} */if(q.finLink&&typeof q.finLink==='object'){raw.settings=raw.settings||{};const F=raw.settings.finary=raw.settings.finary||{};F.map=F.map||{};Object.entries(q.finLink).forEach(([fid,id])=>{if(!/^[0-9a-f-]{36}$/.test(fid)||typeof id!=='string')return;const a=(raw.accounts||[]).find(x=>x.id===id);if(!a)return;(raw.accounts||[]).forEach(x=>{if(x!==a&&x.fid===fid)delete x.fid});Object.keys(F.map).forEach(k=>{if(k!==fid&&F.map[k]===id)F.map[k]='__skip'});F.map[fid]=id;a.fid=fid})}/* accDel : retirer un compte vide créé en double (aucune opération, aucun journal, solde nul, aucune ligne) */if(Array.isArray(q.accDel)){const usedT=new Set([].concat(raw.txs||[],raw.iops||[]).map(x=>x&&x.acc));raw.accounts=(raw.accounts||[]).filter(x=>!(q.accDel.includes(x.id)&&!usedT.has(x.id)&&!(+x.balance)&&!(x.holdings||[]).length&&!(+x.cash)))}if(Array.isArray(q.detach)){raw.settings=raw.settings||{};const F=raw.settings.finary=raw.settings.finary||{map:{}};F.map=F.map||{};q.detach.forEach(id=>{const a=(raw.accounts||[]).find(x=>x.id===id);if(!a)return;Object.keys(F.map).forEach(k=>{if(F.map[k]===id)F.map[k]='__skip'});delete a.fid;delete a.fsync;delete a.fwarn;(a.holdings||[]).forEach(h=>{delete h.fin;delete h.fhid;if(h.liveSrc==='Finary'){delete h.liveSrc;delete h.liveAt}});if(!a.src)a.src='manual'})}if(q.fe&&typeof q.fe==='object')Object.entries(q.fe).forEach(([id,c])=>{const a=(raw.accounts||[]).find(x=>x.id===id);if(!a||!c)return;(a.holdings||[]).filter(h=>h.kind==='fe').forEach(h=>{if(isFinite(+c.rate)&&+c.rate>0&&+c.rate<20)h.feRate=+c.rate;if(/^\d{4}-\d{2}-\d{2}$/.test(c.from||''))h.feFrom=c.from})});if(/^[A-Za-z0-9_-]{20,}$/.test(String(q.bkFolder||''))){raw.settings=raw.settings||{};const b=raw.settings.backup=(raw.settings.backup&&typeof raw.settings.backup==='object')?raw.settings.backup:{};if(!b.folder)b.folder=String(q.bkFolder)}STORE.patched=1}}catch(e){}
+      try{const pt=await STORE.db.doc(P('patch')).get();if(pt.exists){const q=own(pt.data())||{};/* comptes ajoutés (ex. ancien compte clos, opérations seules) */(Array.isArray(q.accAdd)?q.accAdd:[]).forEach(x=>{if(!x||typeof x.id!=='string'||!/^[\w-]{4,40}$/.test(x.id)||!TYP[x.type]||(raw.accounts||[]).some(a=>a.id===x.id))return;const o={id:x.id,name:String(x.name||'').slice(0,60)||typL(x.type),inst:String(x.inst||'').slice(0,60),type:x.type,cur:/^[A-Z]{3}$/.test(x.cur||'')?x.cur:'EUR',balance:isFinite(+x.balance)?Math.round(+x.balance*100)/100:0,holdings:[],include:x.include!==false,createdAt:today(),updatedAt:today()};['opened','closed'].forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(x[k]||''))o[k]=x[k]});if(typeof x.note==='string')o.note=x.note.slice(0,200);(raw.accounts=raw.accounts||[]).push(o)});(raw.accounts||[]).forEach(a=>{const c=(q.acc||{})[a.id];if(c)['opened','inst','closed'].forEach(k=>{if(typeof c[k]==='string'&&/^[\w .:\-À-ÿ!·]{1,60}$/.test(c[k]))a[k]=c[k]});if(c&&typeof c.name==='string'&&c.name.trim()&&c.name.length<=60)a.name=c.name.trim();if(c&&isFinite(+c.balance)&&c.balance!==null&&c.balance!=='')a.balance=Math.round(+c.balance*100)/100;if(c&&c.fjump&&isFinite(+c.fjump.v)&&isFinite(+c.fjump.prev)){a.balance=Math.round(+c.fjump.prev*100)/100;a.fjump={v:+c.fjump.v,prev:a.balance,at:new Date().toISOString()};delete a.fjumpOk}});(Array.isArray(q.txAdd)?q.txAdd:[]).forEach(x=>{if(x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')&&isFinite(+x.a)&&(raw.accounts||[]).some(a=>a.id===x.acc)&&!raw.txs.some(y=>y.id===x.id)){raw.txs.push({id:x.id,d:x.d,a:+x.a,l:String(x.l||'').slice(0,80),c:'transfer',acc:x.acc,adj:1,mc:1,note:String(x.note||'').slice(0,200)});const yy=x.d.slice(0,4);if(!(m.txYears||[]).includes(yy))(m.txYears=m.txYears||[]).push(yy)}});if(Array.isArray(q.incTxt))STORE.incPend=q.incTxt.map(x=>typeof x==='string'?{t:x}:x).filter(x=>x&&typeof x.t==='string'&&x.t.length<60000).slice(0,400).map(x=>({t:x.t,n:String(x.n||'').slice(0,80)}));if(Array.isArray(q.trCsv))STORE.trPend=q.trCsv.filter(x=>typeof x==='string'&&x.length<400000).slice(0,24);(Array.isArray(q.txImp)?q.txImp:[]).forEach(x=>{if(x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')&&isFinite(+x.a)&&(raw.accounts||[]).some(a=>a.id===x.acc)&&!raw.txs.some(y=>y.id===x.id)){const l=String(x.l||'').slice(0,80);let c='otherOut';if(x.c&&CAT[x.c])c=x.c;else try{c=categorize(l,+x.a,raw.rules||[])||c}catch(e){}const o={id:x.id,d:x.d,a:+x.a,l,c,acc:x.acc,src:'import'};if(x.s&&(SUBS[c]||[]).includes(x.s))o.s=x.s;if(x.c&&CAT[x.c])o.mc=1;raw.txs.push(o);const yy=x.d.slice(0,4);if(!(m.txYears||[]).includes(yy))(m.txYears=m.txYears||[]).push(yy)}});if(q.gsync&&q.gsync.files&&typeof q.gsync.files==='object'){raw.settings=raw.settings||{};const g=raw.settings.gsync=(raw.settings.gsync&&typeof raw.settings.gsync==='object')?raw.settings.gsync:{};g.files=g.files||{};Object.entries(q.gsync.files).forEach(([k,v])=>{if(['pea','cto','liv','debt','mkt','cry'].includes(k)&&/^[A-Za-z0-9_-]{20,}$/.test(String(v)))g.files[k]=String(v)})}/* V5.6.3 — rattachement d'un compte à un compte Finary : finLink {fidFinary: idCompteVigie} */if(q.finLink&&typeof q.finLink==='object'){raw.settings=raw.settings||{};const F=raw.settings.finary=raw.settings.finary||{};F.map=F.map||{};Object.entries(q.finLink).forEach(([fid,id])=>{if(!/^[0-9a-f-]{36}$/.test(fid)||typeof id!=='string')return;const a=(raw.accounts||[]).find(x=>x.id===id);if(!a)return;(raw.accounts||[]).forEach(x=>{if(x!==a&&x.fid===fid)delete x.fid});Object.keys(F.map).forEach(k=>{if(k!==fid&&F.map[k]===id)F.map[k]='__skip'});F.map[fid]=id;a.fid=fid})}/* accDel : retirer un compte vide créé en double (aucune opération, aucun journal, solde nul, aucune ligne) */if(q.gsyFiles&&typeof q.gsyFiles==='object'){raw.settings=raw.settings||{};const G=raw.settings.gsync=raw.settings.gsync&&typeof raw.settings.gsync==='object'?raw.settings.gsync:{};G.files=G.files&&typeof G.files==='object'?G.files:{};Object.entries(q.gsyFiles).forEach(([k,v])=>{if(/^(pea|cto|liv|debt|spk|mkt|cry)$/.test(k)&&typeof v==='string'&&/^[\w-]{20,80}$/.test(v))G.files[k]=v})}if(Array.isArray(q.accDel)){const usedT=new Set([].concat(raw.txs||[],raw.iops||[]).map(x=>x&&x.acc));raw.accounts=(raw.accounts||[]).filter(x=>!(q.accDel.includes(x.id)&&!usedT.has(x.id)&&!(+x.balance)&&!(x.holdings||[]).length&&!(+x.cash)))}if(Array.isArray(q.detach)){raw.settings=raw.settings||{};const F=raw.settings.finary=raw.settings.finary||{map:{}};F.map=F.map||{};q.detach.forEach(id=>{const a=(raw.accounts||[]).find(x=>x.id===id);if(!a)return;Object.keys(F.map).forEach(k=>{if(F.map[k]===id)F.map[k]='__skip'});delete a.fid;delete a.fsync;delete a.fwarn;(a.holdings||[]).forEach(h=>{delete h.fin;delete h.fhid;if(h.liveSrc==='Finary'){delete h.liveSrc;delete h.liveAt}});if(!a.src)a.src='manual'})}if(q.fe&&typeof q.fe==='object')Object.entries(q.fe).forEach(([id,c])=>{const a=(raw.accounts||[]).find(x=>x.id===id);if(!a||!c)return;(a.holdings||[]).filter(h=>h.kind==='fe').forEach(h=>{if(isFinite(+c.rate)&&+c.rate>0&&+c.rate<20)h.feRate=+c.rate;if(/^\d{4}-\d{2}-\d{2}$/.test(c.from||''))h.feFrom=c.from})});if(/^[A-Za-z0-9_-]{20,}$/.test(String(q.bkFolder||''))){raw.settings=raw.settings||{};const b=raw.settings.backup=(raw.settings.backup&&typeof raw.settings.backup==='object')?raw.settings.backup:{};if(!b.folder)b.folder=String(q.bkFolder)}STORE.patched=1}}catch(e){}
       const d=raw;
       STORE.lastIo=(m.ioYears||[]).slice();
       STORE.last.main=JSON.stringify(m);

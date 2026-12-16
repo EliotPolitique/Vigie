@@ -14,7 +14,7 @@ function watchItems(){const L=[];const add=(lvl,ic,l,s,act,v,prio)=>L.push({lvl,
   try{const F=forecast(45);if(F.firstNeg)add('bad','cash',t('dh.w.neg',{d:dateT(F.firstNeg.d,'short')}),t('dh.w.negS',{v:moneyT(F.low.v,0)}),'go','daily',9)}catch(e){}
   try{const ym=td.slice(0,7);const mg=aggTx(monthTx(ym));const bud=D().budgets||{};Object.keys(bud).filter(k=>bud[k]>0&&(mg.cat[k]||0)>bud[k]).forEach(k=>add('warn','alert',t('dh.w.bud',{c:catL(k)}),t('dh.w.budS',{s:moneyT(mg.cat[k],0),b:moneyT(bud[k],0)}),'go','budget',6))}catch(e){}
   try{D().accounts.filter(a=>a.type==='pea'&&a.include!==false).forEach(a=>{const cap=accCap(a),paid=accPaid(a);if(cap&&paid!=null&&paid/cap>=0.85)add(paid>=cap?'warn':'info','savings',t('dh.w.cap',{a:a.name,p:pctT(paid/cap,0)}),t('dh.w.capS',{v:moneyT(Math.max(0,cap-paid),0)}),'acc',a.id,5)})}catch(e){}
-  try{D().accounts.filter(a=>a.fwarn).forEach(a=>add('warn','refresh',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'','finOpen','',8))}catch(e){}
+  try{D().accounts.filter(a=>a.fwarn&&!isClosed(a)).forEach(a=>add('warn','refresh',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'','finOpen','',8))}catch(e){}
   try{const ev=divCalendar(14);if(ev.length){const tot=sum(ev.map(e=>e.amt));add('good','coins',t('dh.w.div',{n:ev.length,v:moneyT(tot,2)}),ev.slice(0,3).map(e=>e.name.split(' ').slice(0,3).join(' ')+' · '+dateT(e.d,'short')).join(' · '),'go','income',3)}}catch(e){}
   try{const sg=signals().filter(s=>s.kind==='alert'&&!L.some(x=>x.l===s.text));sg.slice(0,2).forEach(s=>add('warn','alert',s.text,'',s.act,s.v,4))}catch(e){}
   return L.sort((a,b)=>b.prio-a.prio)}

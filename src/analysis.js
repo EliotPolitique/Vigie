@@ -160,7 +160,7 @@ function signals(){
   const F=ST().finary;
   if(FIN.st==='off')add('alert',t('sg.finOff'),'finOpen','',9);
   const fc=finCheck();if(fc&&!fc.ok)add('alert',t('sg.finGap',{d:moneyT(Math.abs(fc.diff),2)}),'finOpen','',8);
-  D().accounts.filter(a=>a.fwarn).forEach(a=>add('alert',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'acc',a.id,7));
+  D().accounts.filter(a=>a.fwarn&&!isClosed(a)).forEach(a=>add('alert',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'acc',a.id,7));
   const noPx=[];invAccs().forEach(a=>a.holdings.forEach(h=>{if(h.kind!=='fe'&&!(+h.price>0)&&(+h.qty||0)>0)noPx.push(h.name)}));
   if(noPx.length)add('alert',t('sg.noPx',{n:noPx.length,l:noPx.slice(0,3).join(', ')}),'go','recon',7);
   const stale=D().accounts.filter(a=>!a.fid&&a.include!==false&&Math.abs(accGross(a))>0.004&&(a.balAt||a.updatedAt||'')<dAdd(today(),-45));

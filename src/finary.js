@@ -90,6 +90,8 @@ async function finSync(opt){
       }
       if(map==='__skip'||map==='__skip0')continue;
       let a=map==='__new'?null:D().accounts.find(x=>x.id===map);
+      /* V5.9.7 — compte clos : Finary ne le met plus à jour (solde figé, connexion souvent en erreur après la clôture) */
+      if(a&&isClosed(a)){a.fwarn=null;continue}
       if(!a){const base=at.name||typL(type);a={id:uid(),name:info.name&&!norm(base).includes(norm(info.name).split(' ')[0])?info.name+' · '+base:base,inst:info.name||'',type,cur:at.currency||ST().cur,balance:0,holdings:[],include:true,createdAt:today(),updatedAt:today()};if((TYP[type]||{}).h)a.cash=0;D().accounts.push(a);F.map[fid]=a.id;created++}
       a.fid=fid;a.fname=at.name;if(info.name&&!a.inst)a.inst=info.name;if(info.logo)a.logo=info.logo;
       const c=info.conn;a.fsync=c&&c.last_successful_sync_at||at.updated_at||null;a.fstate=c?c.sync_status:'manual';

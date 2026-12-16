@@ -43003,6 +43003,8 @@ async function finSync(opt){
       }
       if(map==='__skip'||map==='__skip0')continue;
       let a=map==='__new'?null:D().accounts.find(x=>x.id===map);
+      /* V5.9.7 — compte clos : Finary ne le met plus à jour (solde figé, connexion souvent en erreur après la clôture) */
+      if(a&&isClosed(a)){a.fwarn=null;continue}
       if(!a){const base=at.name||typL(type);a={id:uid(),name:info.name&&!norm(base).includes(norm(info.name).split(' ')[0])?info.name+' · '+base:base,inst:info.name||'',type,cur:at.currency||ST().cur,balance:0,holdings:[],include:true,createdAt:today(),updatedAt:today()};if((TYP[type]||{}).h)a.cash=0;D().accounts.push(a);F.map[fid]=a.id;created++}
       a.fid=fid;a.fname=at.name;if(info.name&&!a.inst)a.inst=info.name;if(info.logo)a.logo=info.logo;
       const c=info.conn;a.fsync=c&&c.last_successful_sync_at||at.updated_at||null;a.fstate=c?c.sync_status:'manual';
@@ -43317,7 +43319,7 @@ function signals(){
   const F=ST().finary;
   if(FIN.st==='off')add('alert',t('sg.finOff'),'finOpen','',9);
   const fc=finCheck();if(fc&&!fc.ok)add('alert',t('sg.finGap',{d:moneyT(Math.abs(fc.diff),2)}),'finOpen','',8);
-  D().accounts.filter(a=>a.fwarn).forEach(a=>add('alert',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'acc',a.id,7));
+  D().accounts.filter(a=>a.fwarn&&!isClosed(a)).forEach(a=>add('alert',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'acc',a.id,7));
   const noPx=[];invAccs().forEach(a=>a.holdings.forEach(h=>{if(h.kind!=='fe'&&!(+h.price>0)&&(+h.qty||0)>0)noPx.push(h.name)}));
   if(noPx.length)add('alert',t('sg.noPx',{n:noPx.length,l:noPx.slice(0,3).join(', ')}),'go','recon',7);
   const stale=D().accounts.filter(a=>!a.fid&&a.include!==false&&Math.abs(accGross(a))>0.004&&(a.balAt||a.updatedAt||'')<dAdd(today(),-45));
@@ -45380,7 +45382,7 @@ function watchItems(){const L=[];const add=(lvl,ic,l,s,act,v,prio)=>L.push({lvl,
   try{const F=forecast(45);if(F.firstNeg)add('bad','cash',t('dh.w.neg',{d:dateT(F.firstNeg.d,'short')}),t('dh.w.negS',{v:moneyT(F.low.v,0)}),'go','daily',9)}catch(e){}
   try{const ym=td.slice(0,7);const mg=aggTx(monthTx(ym));const bud=D().budgets||{};Object.keys(bud).filter(k=>bud[k]>0&&(mg.cat[k]||0)>bud[k]).forEach(k=>add('warn','alert',t('dh.w.bud',{c:catL(k)}),t('dh.w.budS',{s:moneyT(mg.cat[k],0),b:moneyT(bud[k],0)}),'go','budget',6))}catch(e){}
   try{D().accounts.filter(a=>a.type==='pea'&&a.include!==false).forEach(a=>{const cap=accCap(a),paid=accPaid(a);if(cap&&paid!=null&&paid/cap>=0.85)add(paid>=cap?'warn':'info','savings',t('dh.w.cap',{a:a.name,p:pctT(paid/cap,0)}),t('dh.w.capS',{v:moneyT(Math.max(0,cap-paid),0)}),'acc',a.id,5)})}catch(e){}
-  try{D().accounts.filter(a=>a.fwarn).forEach(a=>add('warn','refresh',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'','finOpen','',8))}catch(e){}
+  try{D().accounts.filter(a=>a.fwarn&&!isClosed(a)).forEach(a=>add('warn','refresh',t('sg.accWarn',{a:a.name,w:t('fin.w.'+a.fwarn)}),'','finOpen','',8))}catch(e){}
   try{const ev=divCalendar(14);if(ev.length){const tot=sum(ev.map(e=>e.amt));add('good','coins',t('dh.w.div',{n:ev.length,v:moneyT(tot,2)}),ev.slice(0,3).map(e=>e.name.split(' ').slice(0,3).join(' ')+' · '+dateT(e.d,'short')).join(' · '),'go','income',3)}}catch(e){}
   try{const sg=signals().filter(s=>s.kind==='alert'&&!L.some(x=>x.l===s.text));sg.slice(0,2).forEach(s=>add('warn','alert',s.text,'',s.act,s.v,4))}catch(e){}
   return L.sort((a,b)=>b.prio-a.prio)}

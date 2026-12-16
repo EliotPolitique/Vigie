@@ -47231,6 +47231,8 @@ EXT.boot.push(d=>{setTimeout(()=>{if(S.data!==d||S.demo||ST().finArchKeep)return
    - « la feuille fait foi » : le solde vient de la feuille, le compte est détaché de Finary (comme tes autres feuilles).
    Les opérations du Journal deviennent des mouvements du compte (sans doublon) ; les virements entre deux comptes Spiko
    rattachés au même compte Vigie s'annulent et ne sont pas importés. */
+/* V5.9.8 — « 08cd748b-608b-… » (identifiant de l'ordre) et « 08CD748 » (référence de virement) désignent la même opération */
+const spkRef=v=>{const x=String(v??'').trim();return /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(x)?x.slice(0,7).toUpperCase():x.toUpperCase()};
 const SPK_FLOW={depot:1,retrait:-1,virementinternesortant:-1,virementinterneentrant:1,echangedefonds:0,interets:0};
 async function spkParse(B){
   const C=await xlSheet(B,k=>k==='comptes'),J=await xlSheet(B,k=>k==='journal'),V=await xlSheet(B,k=>k==='suivi');
@@ -47242,7 +47244,7 @@ async function spkParse(B){
   if(J){const H=gsyHdr(J.rows,['date','compte','typedoperation','montant']);if(H){const c=k=>H.m[k];
     for(let i=H.i+1;i<J.rows.length;i++){const r=J.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const ty=gsyK(r[c('typedoperation')]||'');const a=Math.abs(xNum(r[c('montant')]));
       if(!d||!n||!ty||!isFinite(a)||!(ty in SPK_FLOW))continue;const st=gsyK(r[c('statut')]||'');if(/^annul|^rejet|^echou/.test(st))continue;
-      ops.push({d,n,k:gsyK(n),ty,a,fund:String(r[c('fonds')]??'').trim(),f:SPK_FLOW[ty]*a,st:/^regl/.test(st)?'ok':'pend',ref:String(r[c('referencespiko')]??'').trim(),i})}}}
+      ops.push({d,n,k:gsyK(n),ty,a,fund:String(r[c('fonds')]??'').trim(),f:SPK_FLOW[ty]*a,st:/^regl/.test(st)?'ok':'pend',ref:spkRef(r[c('referencespiko')]),i})}}}
   if(V){const H=gsyHdr(V.rows,['date','compte','valeur']);if(H){const c=k=>H.m[k];const tc=Object.keys(H.m).find(k=>/^(taux|rendement)/.test(k));
     for(let i=H.i+1;i<V.rows.length;i++){const r=V.rows[i]||[];const d=xDate(r[c('date')]);const n=String(r[c('compte')]??'').trim();const v=xNum(r[c('valeur')]);const nv=xNum(r[c('valeurliquidative')]);if(d&&isFinite(nv)&&nv>0)navs.push({d,nav:nv});const tx=tc?xNum(r[H.m[tc]]):NaN;if(d&&isFinite(tx)&&tx!==0&&(!rt||rt.d<=d))rt={d,v:Math.abs(tx)<0.5?tx*100:tx};if(!d||!n||!isFinite(v))continue;
       const k=gsyK(n);const ci=xNum(r[c('interetscumules')]);if(isFinite(ci))(hist[k]=hist[k]||{})[d]=ci;if(!sv[k]||sv[k].d<=d)sv[k]={d,n,v,q:xNum(r[c('nbdeparts')]),nav:xNum(r[c('valeurliquidative')]),int:xNum(r[c('interetscumules')])}}}}
@@ -47291,6 +47293,8 @@ function spkApply(R,rep){const g=gsyCfg();const mode=spkMode();const grp={};
     /* mouvements du Journal → mouvements du compte */
     const mine=R.ops.filter(o=>ks.has(o.k)&&o.f!==0);const inner=new Set();
     mine.forEach(o=>{if(!/^virementinterne/.test(o.ty)||inner.has(o))return;const tw=mine.find(p=>p!==o&&!inner.has(p)&&/^virementinterne/.test(p.ty)&&p.f===-o.f&&p.d===o.d);if(tw){inner.add(o);inner.add(tw)}});
+    const want=new Set(mine.filter(o=>!inner.has(o)).map(o=>'gs-spk-'+hash(a.id+'|'+(o.ref||o.d+'|'+o.f+'|'+o.i))));
+    D().txs=D().txs.filter(x=>!(x.acc===a.id&&String(x.id).startsWith('gs-spk-')&&!want.has(x.id)));
     const used=new Set();let added=0;
     mine.filter(o=>!inner.has(o)).forEach(o=>{const id='gs-spk-'+hash(a.id+'|'+(o.ref||o.d+'|'+o.f+'|'+o.i));if(D().txs.some(x=>x.id===id))return;
       const tw=D().txs.find(x=>x.acc===a.id&&!used.has(x.id)&&!String(x.id).startsWith('gs-spk-')&&Math.abs(x.a-o.f)<0.005&&Math.abs(daysBetween(x.d,o.d))<=4);if(tw){used.add(tw.id);return}
@@ -47366,10 +47370,10 @@ function spkSpaceHTML(a){const V=a&&a.spkView;if(!V||!V.accs||!V.accs.length)ret
   const mon=spkMonthly(a).slice(-12).reverse();const g=gsyCfg();const id=g.files.spk;
   const k=(l,v,c)=>`<div class="kpi"><div class="eyebrow">${esc(l)}</div><div class="hero-v" style="font-size:20px"><span class="${c||''}">${v}</span></div></div>`;
   return `<div class="card" style="margin:0 0 14px"><div class="ch"><div><h2>${esc(t('spk.sp.t'))}</h2><p>${esc(t('spk.sp.s',{d:last?dateT(last,'short'):'—'}))}</p></div><div class="act">${id?`<a class="btn ghost sm" href="https://docs.google.com/spreadsheets/d/${esc(id)}/edit" target="_blank" rel="noopener">${esc(t('gs.open'))}</a>`:''}</div></div>
-  <div class="kpis k4" style="margin:0 0 12px">${k(t('spk.sp.val'),esc(M(Vl)))}${k(t('spk.sp.int'),'+'+esc(M(I)),'good')}${k(t('spk.sp.inv'),esc(M(Iv)))}${k(t('spk.sp.pend'),esc(M(Pd)))}</div>
+  <div class="kpis k4" style="margin:0 0 12px">${k(t('spk.sp.val'),esc(M(Vl)))}${k(t('spk.sp.int'),'+'+esc(ciX(I,Math.abs(I)<1?4:2)),'good')}${k(t('spk.sp.inv'),esc(M(Iv)))}${k(t('spk.sp.pend'),esc(M(Pd)))}</div>
   <p class="note" style="margin:0 0 10px">${[rt?t('spk.sp.rate',{v:numT(rt.v,2)}):'',Nt!=null?t('spk.sp.net',{v:M(Nt)}):'',q&&q.nav?t('spk.sp.nav',{v:numT(q.nav,6)}):''].filter(Boolean).map(esc).join(' · ')}</p>
-  <div class="list">${L.map(x=>`<div class="row" style="flex-wrap:wrap;gap:10px"><div class="m" style="min-width:160px;flex:1"><b>${esc(x.n)}</b><span>${esc([x.type,x.parent?t('spk.sp.sub',{p:x.parent}):'',x.mine?'':t('spk.sp.unl')].filter(Boolean).join(' · '))}</span></div><div style="text-align:right"><div>${esc(M(x.val+x.pend))}</div><div class="note"><span class="good">+${esc(M(x.int))}</span>${x.q!=null?' · '+esc(t('spk.sp.parts',{q:numT(x.q,5)})):''}</div></div></div>`).join('')}</div>
-  ${mon.length?`<div class="sec-t" style="margin-top:12px"><h2>${esc(t('spk.sp.mon'))}</h2></div><div class="list">${mon.map(x=>`<div class="row"><div class="m"><b style="font-weight:500">${esc(monthT(x.m))}</b><span>${esc(t('spk.sp.monS',{d:dateT(x.d,'short')}))}</span></div><span class="${x.v>=0?'good':'bad'}">${x.v>=0?'+':''}${esc(moneyT(x.v,x.v<1?4:2))}</span></div>`).join('')}</div>`:''}
+  <div class="list">${L.map(x=>`<div class="row" style="flex-wrap:wrap;gap:10px"><div class="m" style="min-width:160px;flex:1"><b>${esc(x.n)}</b><span>${esc([x.type,x.parent?t('spk.sp.sub',{p:x.parent}):'',x.mine?'':t('spk.sp.unl')].filter(Boolean).join(' · '))}</span></div><div style="text-align:right"><div>${esc(M(x.val+x.pend))}</div><div class="note"><span class="good">+${esc(ciX(x.int,Math.abs(x.int)<1?4:2))}</span>${x.q!=null?' · '+esc(t('spk.sp.parts',{q:numT(x.q,5)})):''}</div></div></div>`).join('')}</div>
+  ${mon.length?`<div class="sec-t" style="margin-top:12px"><h2>${esc(t('spk.sp.mon'))}</h2></div><div class="list">${mon.map(x=>`<div class="row"><div class="m"><b style="font-weight:500">${esc(monthT(x.m))}</b><span>${esc(t('spk.sp.monS',{d:dateT(x.d,'short')}))}</span></div><span class="${x.v>=0?'good':'bad'}">${x.v>=0?'+':''}${esc(ciX(x.v,Math.abs(x.v)<1?4:2))}</span></div>`).join('')}</div>`:''}
   <p class="note" style="margin:10px 0 0">${esc(t('spk.sp.n'))}</p></div>`}
 {const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);const c=spkSpaceHTML(a);return c?h.replace('<div class="pgmain">','<div class="pgmain">'+c):h}}
 

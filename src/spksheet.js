@@ -154,3 +154,23 @@ function spkSpaceHTML(a){const V=a&&a.spkView;if(!V||!V.accs||!V.accs.length)ret
   ${mon.length?`<div class="sec-t" style="margin-top:12px"><h2>${esc(t('spk.sp.mon'))}</h2></div><div class="list">${mon.map(x=>`<div class="row"><div class="m"><b style="font-weight:500">${esc(monthT(x.m))}</b><span>${esc(t('spk.sp.monS',{d:dateT(x.d,'short')}))}</span></div><span class="${x.v>=0?'good':'bad'}">${x.v>=0?'+':''}${esc(ciX(x.v,Math.abs(x.v)<1?4:2))}</span></div>`).join('')}</div>`:''}
   <p class="note" style="margin:10px 0 0">${esc(t('spk.sp.n'))}</p></div>`}
 {const _ap=EXT.V.acct;EXT.V.acct=function(){const h=_ap();const a=D().accounts.find(x=>x.id===S.ui.accId);const c=spkSpaceHTML(a);return c?h.replace('<div class="pgmain">','<div class="pgmain">'+c):h}}
+
+/* ---------- V5.9.9 — Spiko dans « Livrets et épargne » : intérêts gagnés chaque jour, pas la règle des quinzaines ---------- */
+function spkDaily(a){const S=a.spkInt||{};const ks=Object.keys(S);const dates=[...new Set(ks.flatMap(k=>S[k].map(p=>p[0])))].sort();const last={};const out=[];let prev=0;
+  dates.forEach(d=>{ks.forEach(k=>{const p=S[k].find(x=>x[0]===d);if(p)last[k]=p[1]});const c=sum(Object.values(last));out.push({d,c,inc:c-prev});prev=c});return out}
+function spkLivCard(a){const V=a.spkView;const r=+a.rate||0;const X=v=>ciX(v,Math.abs(v)<1?4:2);
+  const top=`<div class="hrow" style="justify-content:space-between"><b>${esc(a.name)}</b><span class="muted" title="${esc(t('spk.lv.rateT'))}">${esc(pctT(r/100,2))}</span></div>`;
+  if(!V)return `<div class="envacc">${top}<p class="note" style="margin:8px 0 0">${esc(t('spk.lv.noSheet'))}</p></div>`;
+  const mine=V.accs.filter(x=>x.mine);const I=sum(mine.map(x=>+x.int||0));const B=+accValue(a)||0;
+  const D=spkDaily(a);const lastD=D.filter(x=>Math.abs(x.inc)>1e-9).slice(-1)[0];const mo=today().slice(0,7);const M=sum(D.filter(x=>x.d.slice(0,7)===mo).map(x=>x.inc));
+  const open=a.opened||(D[0]&&D[0].d)||null;const y=B*r/100;
+  const head=`<div class="lvint"><div><span class="muted">${esc(t('spk.lv.acc',{d:open?dateT(open):'—'}))}</span><b>${esc(X(I))}</b></div>
+    <div class="lvsub"><span>${esc(t('spk.lv.month',{m:monthT(mo),v:X(M)}))}</span>${lastD?`<span>${esc(t('spk.lv.last',{d:dateT(lastD.d,'short'),v:X(lastD.inc)}))}</span>`:''}</div></div>`;
+  const how=`<p class="note" style="margin:6px 0 0">${esc(t('spk.lv.rule'))}</p>${r?`<p class="note" style="margin:4px 0 0">${esc(t('spk.lv.proj',{m:moneyT(y/12,2),y:moneyT(y,2),r:pctT(r/100,2)}))}</p>`:''}`;
+  const rows=D.slice(-31).reverse().map(x=>`<tr><td>${esc(dateT(x.d,'short'))}</td><td>${x.inc>=0?'+':''}${esc(ciX(x.inc,4))}</td><td>${esc(ciX(x.c,4))}</td></tr>`).join('');
+  const det=`<details class="lvd"><summary>${esc(t('spk.lv.how'))}</summary>
+    <ol class="notes" style="margin-top:8px"><li>${esc(t('spk.lv.r1'))}</li><li>${esc(t('spk.lv.r2'))}</li><li>${esc(t('spk.lv.r3'))}</li><li>${esc(t('spk.lv.r4'))}</li></ol>
+    ${rows?`<p class="lab" style="margin:12px 0 4px">${esc(t('spk.lv.tabT'))}</p><div class="tw" style="box-shadow:none"><table class="lvt"><thead><tr><th>${esc(t('spk.lv.th1'))}</th><th>${esc(t('spk.lv.th2'))}</th><th>${esc(t('spk.lv.th3'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+    <p class="note" style="margin-top:8px">${esc(t('spk.lv.fin'))}</p></details>`;
+  return `<div class="envacc">${top}${head}${how}${det}</div>`}
+{const _lc=livCardHTML;livCardHTML=function(a){return a&&(a.spkView||spkIs(a))?spkLivCard(a):_lc(a)}}

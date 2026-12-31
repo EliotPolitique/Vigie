@@ -210,7 +210,7 @@ function accForm(id,preType){
     ${f('inst',t('f.inst'),`<input id="af-inst" name="inst" value="${esc(a.inst||'')}" maxlength="60" placeholder="${esc(t('f.instPh'))}">`)}
     ${ty.h?f('cash',t('f.cash'),num('cash',a.cash)):f('balance',t(ty.cls==='debt'?'f.remaining':ty.cls==='realestate'||ty.cls==='other'?'f.estValue':'f.balance'),num('balance',a.balance))}
     ${f('cur',t('f.cur'),`<select id="af-cur" name="cur">${curOpts(a.cur||ST().cur)}</select>`)}
-    ${ty.rate||k==='term'||k==='savingsOther'?f('rate',t('f.rateOv'),num('rate',a.rate,'0.01',ty.rate?String(ST().rates[ty.rate]):'')):''}
+    ${ty.rate||k==='term'||k==='savingsOther'||k==='mmf'?f('rate',t('f.rateOv'),num('rate',a.rate,'0.01',ty.rate?String(ST().rates[ty.rate]):'')):''}
     ${ty.cls!=='debt'&&!ty.loan&&k!=='property'&&k!=='valuables'?f('opened',t('f.opened'),`<input id="af-opened" name="opened" type="date" value="${esc(a.opened||'')}">`):''}
     ${ty.cls==='realestate'&&k!=='property'?f('rent',t('f.rent'),num('rent',a.rent)):''}
     ${ty.loan?f('loanRate',t('f.loanRate'),num('loanRate',a.loanRate))+f('monthly',t('f.monthly'),num('monthly',a.monthly))+f('end',t('f.end'),`<input id="af-end" name="end" type="date" value="${esc(a.end||'')}">`):''}

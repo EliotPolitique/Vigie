@@ -107,6 +107,7 @@ const CLS={};CLASSES.forEach(c=>CLS[c.k]=c);
 const TYPES=[
  {k:'checking',cls:'cash',ic:'cash'},
  {k:'card',cls:'cash',ic:'budget'},
+ {k:'mmf',cls:'cash',ic:'savings',env:'pfu'},
  {k:'livretA',cls:'savings',ic:'savings',rate:'livretA',cap:22950,env:'exempt'},
  {k:'ldds',cls:'savings',ic:'savings',rate:'ldds',cap:12000,env:'exempt'},
  {k:'lep',cls:'savings',ic:'savings',rate:'lep',cap:10000,env:'exempt'},

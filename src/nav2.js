@@ -2,6 +2,7 @@
 const ENVS=[
  {k:'pea',types:['pea','peapme']},{k:'cto',types:['cto']},{k:'av',types:['av']},{k:'per',types:['per','percol']},{k:'pee',types:['pee']},
  {k:'scpi',types:['scpi','opci']},{k:'crypto',types:['wallet']},{k:'metals',types:['metals']},{k:'crowd',types:['crowd']},{k:'unlisted',types:['unlisted']},
+ {k:'mmf',types:['mmf']},
  {k:'livrets',types:['livretA','ldds','lep','livretJeune','pel','cel','term','savingsOther']}
 ];
 const ENV={};ENVS.forEach(e=>ENV[e.k]=e);
@@ -9,7 +10,7 @@ function envIc(k){const e=ENV[k];return (TYP[e.types[0]]||{}).ic||'bars'}
 function envAccs(k){const e=ENV[k];return e?D().accounts.filter(a=>a.include!==false&&e.types.includes(a.type)):[]}
 function envList(){return ENVS.filter(e=>envAccs(e.k).length)}
 function envVal(k){return sum(envAccs(k).map(accValue))}
-function dailyAccs(){return D().accounts.filter(a=>a.include!==false&&accCls(a)==='cash')}
+function dailyAccs(){return D().accounts.filter(a=>a.include!==false&&accCls(a)==='cash'&&a.type!=='mmf')}
 function curEnv(){const L=envList();return L.some(e=>e.k===S.ui.env)?S.ui.env:(L[0]||{}).k}
 function curDacc(){const L=dailyAccs();return L.some(a=>a.id===S.ui.dacc)?S.ui.dacc:''}
 
